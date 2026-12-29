@@ -321,6 +321,90 @@
   .btn-ready{background:var(--ink);color:white;font-weight:600;}
   .order-row{display:flex;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid var(--border);}
   .order-row:last-child{border-bottom:none;}
+
+  /* December 2026: compact house page, collapsible inspection lists, group to dos, contractors */
+  .qsec{background:white;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;}
+  .qsec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:13px 14px;font-size:12px;text-transform:uppercase;letter-spacing:.7px;font-weight:600;color:var(--ink-light);}
+  .qsec>summary::-webkit-details-marker{display:none;}
+  .qsec>summary .qn{margin-left:auto;font-size:13px;color:var(--ink);background:var(--cream);border:1px solid var(--border);border-radius:20px;padding:1px 10px;letter-spacing:0;}
+  .qsec>summary .qn.hot{background:var(--copper);color:white;border-color:var(--copper);}
+  .qsec>summary::after{content:'▾';font-size:13px;color:var(--ink-faint);transition:transform .15s;}
+  .qsec[open]>summary::after{transform:rotate(180deg);}
+  .qsec>.qbody{padding:0 12px 6px;}
+  .info3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px;}
+  .info3>div{margin:0;min-width:0;}
+  .info3 .full-card,.info3 .hnotes{height:100%;margin-bottom:0;}
+  .info3 .contact-row{padding:6px 0;}
+  .info3 .contact-btns .btn{padding:8px 10px;font-size:13px;}
+  .info3 .project-num{font-size:17px;}
+  @media(max-width:760px){.info3{grid-template-columns:1fr;}}
+  .wd-chip{position:relative;display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:white;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;}
+  .wd-chip.past{background:var(--amber-light);border-color:#E6D3B0;color:var(--gold-text);}
+  .wd-chip input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;}
+  .wd-chip .x{position:relative;z-index:2;border:none;background:none;font-size:13px;color:var(--gold-text);cursor:pointer;padding:0 0 0 4px;}
+  .item-done-note{font-size:13px;color:var(--ink-light);margin-top:3px;white-space:pre-wrap;}
+  .note-item.ok{color:var(--green);}
+  .who-chips{display:inline-flex;flex-wrap:wrap;gap:4px;}
+  .trow{display:flex;gap:12px;align-items:flex-start;background:white;border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;}
+  .trow-name{width:110px;flex-shrink:0;font-weight:600;font-size:15px;padding-top:4px;}
+  .trow-name small{display:block;font-weight:400;font-size:12px;color:var(--ink-faint);}
+  .trow-items{flex:1;display:flex;flex-wrap:wrap;gap:8px;min-width:0;}
+  .tcard{background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:8px 10px;width:250px;max-width:100%;display:flex;gap:8px;align-items:flex-start;}
+  .tcard.done{opacity:.75;}
+  .tcard .cl-box{width:24px;height:24px;font-size:13px;}
+  .tcard .cl-text{font-size:14px;}
+  @media(max-width:600px){.trow{flex-direction:column;gap:6px;}.trow-name{width:auto;padding-top:0;}.tcard{width:100%;}}
+  .today-card .tperson{padding:8px 0;border-bottom:1px solid var(--border);}
+  .today-card .tperson:last-child{border-bottom:none;}
+  .today-card .tperson-name{font-weight:600;font-size:14px;margin-bottom:2px;display:flex;justify-content:space-between;}
+  .today-card .tline{font-size:13px;color:var(--ink-light);padding:2px 0;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;}
+  .today-card .tline.done{text-decoration:line-through;color:var(--ink-faint);}
+  .cw-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--border);font-size:14px;flex-wrap:wrap;}
+  .cw-row:first-of-type{border-top:none;}
+  .lang-switch{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+  .lang-switch button{border:none;background:white;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer;color:var(--ink-light);}
+  .lang-switch button.on{background:var(--copper);color:white;}
+  .cj-card{background:white;border:1px solid var(--border);border-radius:12px;padding:13px 14px;margin-bottom:10px;}
+  .cj-day{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--ink-light);font-weight:600;margin-bottom:4px;}
+  .cj-addr{font-size:17px;font-weight:600;line-height:1.3;}
+  .cj-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .cj-btns .btn{padding:11px 14px;font-size:14px;}
+  .cj-note{background:var(--gold-pale);color:var(--ink);border-radius:9px;padding:9px 11px;font-size:14px;margin-top:10px;white-space:pre-wrap;}
+  .cj-note b{color:var(--gold-text);}
+  .paid-banner{background:var(--green-light);color:var(--green);border:1px solid #C6D4BC;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:600;margin-bottom:12px;}
+  .paid-banner small{display:block;font-weight:400;font-size:13px;margin-top:2px;}
+  .rep-home{background:white;border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px;}
+  .rep-home-top{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;}
+  .rep-home .form-group{margin-bottom:8px;}
+  .num-row{display:flex;align-items:center;gap:8px;padding:4px 0;}
+  .num-row label{flex:1;font-size:15px;}
+  .num-row input{width:72px;text-align:center;font-size:16px;padding:8px;border:1px solid var(--border);border-radius:8px;}
+  .x-row{display:flex;gap:6px;margin-bottom:6px;align-items:center;}
+  .x-row input{padding:8px;border:1px solid var(--border);border-radius:8px;font-size:15px;}
+  .x-row .xn{width:62px;text-align:center;flex:none;}
+  .x-row .xd{flex:1;min-width:0;}
+  .ph-pick{display:flex;flex-wrap:wrap;gap:6px;}
+  .ph-pick label{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--border);border-radius:20px;font-size:14px;cursor:pointer;background:white;user-select:none;}
+  .ph-pick input{display:none;}
+  .ph-pick label.on{background:var(--copper-light);border-color:var(--copper);color:var(--copper-text);font-weight:600;}
+  .mode-pick{display:flex;gap:8px;margin-bottom:12px;}
+  .mode-pick button{flex:1;padding:13px 8px;font-size:15px;border-radius:10px;border:1px solid var(--border);background:white;cursor:pointer;font-weight:600;color:var(--ink);}
+  .mode-pick button.on{background:var(--copper);border-color:var(--copper);color:white;}
+  .drop-box{border:2px dashed #C9C4B6;border-radius:12px;padding:24px 14px;text-align:center;font-size:15px;color:var(--ink-light);background:white;cursor:pointer;}
+  .pay-table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;}
+  .pay-table col.c1{width:auto;}.pay-table col.c2{width:70px;}.pay-table col.c3{width:118px;}.pay-table col.c4{width:96px;}
+  @media(max-width:600px){.pay-table col.c2{width:52px;}.pay-table col.c3{width:96px;}.pay-table col.c4{width:76px;}.pay-table .cnt{width:46px;}.pay-table .rate{width:64px;}}
+  .pay-table td{padding:5px 4px;vertical-align:middle;border-bottom:1px solid var(--border);}
+  .pay-table td.r{text-align:right;white-space:nowrap;}
+  .pay-table input{padding:6px;border:1px solid var(--border);border-radius:7px;font-size:14px;}
+  .pay-table .cnt{width:58px;text-align:center;}
+  .pay-table .rate{width:78px;text-align:right;}
+  .pay-table .desc{width:100%;min-width:90px;}
+  .pay-sub{display:flex;justify-content:space-between;font-weight:600;font-size:14px;padding:6px 4px 0;}
+  .pay-grand{display:flex;justify-content:space-between;font-family:'DM Serif Display',serif;font-size:22px;padding:12px 2px 4px;border-top:2px solid var(--border);margin-top:8px;}
+  .st-row{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+  .st-row:last-child{border-bottom:none;}
+  .st-row .q-main{min-width:140px;}
   @media(max-width:700px){#page-inspections .master-table-wrap{display:none;}.insp-cards{display:block;}.action-row .btn-ready{flex-basis:100%;padding:14px 10px;font-size:15px;}}
   @media(max-width:600px){.form-row{flex-direction:column;gap:0;}.jobs-grid{grid-template-columns:1fr;}.header-sub{display:none;}.hide-sm{display:none;}}
   @media print{.header,.tab-bar,.banner,.no-print,.toast{display:none!important;}body{background:white;}.main{padding:0;}.page{display:none!important;}#page-reports{display:block!important;}}
@@ -347,6 +431,7 @@
 <div class="page" id="page-mylist"><div class="main"><div class="container" id="mylist-body"></div></div></div>
 
 <div class="page" id="page-inspections"><div class="main"><div class="container">
+  <div id="insp-top"></div>
   <div id="insp-queue"></div>
   <div class="toolbar">
     <input class="search-input" id="insp-search" placeholder="Search address, city, project #..." oninput="inspSearch=this.value;renderInspections()">
@@ -393,6 +478,9 @@
 
 <div class="page" id="page-service"><div class="main"><div class="container" id="service-body"></div></div></div>
 
+<div class="page" id="page-cjobs"><div class="main"><div class="container" id="cjobs-body"></div></div></div>
+<div class="page" id="page-creport"><div class="main"><div class="container" id="creport-body"></div></div></div>
+<div class="page" id="page-contractors"><div class="main"><div class="container" id="contractors-body"></div></div></div>
 <div class="page" id="page-team"><div class="main"><div class="container" id="team-body"></div></div></div>
 <div class="page" id="page-reports"><div class="main"><div class="container" id="reports-body"></div></div></div>
 
@@ -412,6 +500,7 @@
 <input type="file" id="photo-input" accept="image/*" multiple style="display:none" onchange="photoFilesPicked(this)">
 <input type="file" id="svc-file-input" accept="image/*,application/pdf" multiple style="display:none" onchange="svcFilesPicked(this)">
 <input type="file" id="note-photo-input" accept="image/*" multiple style="display:none" onchange="notePhotosPicked(this)">
+<input type="file" id="cj-file-input" accept="image/*,application/pdf" multiple style="display:none" onchange="cjFilesPicked(this)">
 <div class="toast" id="toast"></div>
 
 <script>
@@ -426,7 +515,7 @@ const LOGO_SRC='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbgAAAD6CAMAAADk86
 const DOC_ICONS = ['🏗️','📐','📦','📎'];
 const STATUS_LABELS = {active:'Active',complete:'Complete',pending:'Pending',warranty:'Warranty'};
 
-const S = {token:'',me:null,jobs:[],tasks:[],timeOff:[],contacts:[],settings:{inspLinks:{},checklistTemplate:[],groupOrder:[]},users:[],team:[],photoCounts:{},setupOpen:false};
+const S = {token:'',me:null,jobs:[],tasks:[],timeOff:[],contacts:[],settings:{inspLinks:{},checklistTemplate:[],groupOrder:[]},users:[],team:[],photoCounts:{},setupOpen:false,cjobs:[],creports:[],cRates:{}};
 let queue=[],flushing=false,currentJobId=null,workDate='',tab='',lastSync=0,renderPending=false;
 let jobFilter='all',jobSearch='',inspSearch='',inspFilter='all',completedSearch='',teamDate='',pbSearch='';
 const photoCache={},uploads=[];
@@ -447,9 +536,16 @@ function tsDate(ts){if(!ts)return '';const d=new Date(ts);return isNaN(d)?'':iso
 function genId(p){let s='';while(s.length<12)s+=Math.random().toString(36).slice(2);return p+s.slice(0,12);}
 function getInitials(n){return String(n||'?').split(' ').map(w=>w[0]||'').join('').toUpperCase().slice(0,2);}
 function isOwner(){return !!S.me&&S.me.role==='owner';}
+function isContractor(){return !!S.me&&S.me.role==='contractor';}
 function getJob(id){return S.jobs.find(j=>j.id===id);}
 function userName(id){const u=(S.users.length?S.users:S.team).find(x=>x.id===id);return u?u.name:'';}
 function activeUsers(){return (S.users||[]).filter(u=>u.active);}
+// The crew and the owners (to dos, time off, the work log). Contractors have their own screens.
+function staff(){return activeUsers().filter(u=>u.role!=='contractor');}
+function contractorsList(){return activeUsers().filter(u=>u.role==='contractor');}
+function taskIds(t){return t.assigneeIds&&t.assigneeIds.length?t.assigneeIds:(t.assigneeId?[t.assigneeId]:[]);}
+function itemIds(it){return it.assignees&&it.assignees.length?it.assignees:(it.assignee?[it.assignee]:[]);}
+function namesOf(ids){return ids.map(id=>id===(S.me&&S.me.id)?'You':userName(id)).filter(Boolean);}
 function safeUrl(u){return /^https?:\/\//i.test(String(u||''))?String(u):'';}
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
@@ -483,8 +579,14 @@ function applyResponse(d){
   if(d.setupOpen!=null)S.setupOpen=d.setupOpen;
   if(d.timeOff)S.timeOff=d.timeOff;
   if(d.deleted){S.jobs=S.jobs.filter(j=>j.id!==d.deleted);S.tasks.forEach(t=>{if(t.jobId===d.deleted)t.jobId='';});}
+  if(d.removed)S.tasks=S.tasks.filter(t=>t.id!==d.removed);
+  if(d.cjob){const i=S.cjobs.findIndex(x=>x.id===d.cjob.id);if(i>=0)S.cjobs[i]=d.cjob;else S.cjobs.push(d.cjob);}
+  if(d.cjobRemoved)S.cjobs=S.cjobs.filter(x=>x.id!==d.cjobRemoved);
+  if(d.report){const i=S.creports.findIndex(x=>x.id===d.report.id);if(i>=0)S.creports[i]=d.report;else S.creports.push(d.report);}
+  if(d.reportRemoved)S.creports=S.creports.filter(x=>x.id!==d.reportRemoved);
+  if(d.cRates)S.cRates=d.cRates;
 }
-function saveCache(){lsSet('pjt2_cache',JSON.stringify({jobs:S.jobs,tasks:S.tasks,timeOff:S.timeOff,contacts:S.contacts,settings:S.settings,users:S.users,team:S.team,photoCounts:S.photoCounts}));}
+function saveCache(){lsSet('pjt2_cache',JSON.stringify({jobs:S.jobs,tasks:S.tasks,timeOff:S.timeOff,contacts:S.contacts,settings:S.settings,users:S.users,team:S.team,photoCounts:S.photoCounts,cjobs:S.cjobs,creports:S.creports,cRates:S.cRates}));}
 function saveQueue(){lsSet('pjt2_queue',JSON.stringify(queue));updateQueueBanner();}
 function updateQueueBanner(){
   const b=$('queue-banner');
@@ -532,7 +634,7 @@ async function sync(manual){
   setSyncStatus('saving','Loading...');
   try{
     const d=await api('load');
-    S.me=d.me;S.jobs=d.jobs;S.tasks=d.tasks;S.timeOff=d.timeOff||[];S.contacts=d.contacts||[];S.settings=d.settings;S.users=d.users||[];S.team=d.team||[];S.photoCounts=d.photoCounts||{};S.setupOpen=!!d.setupOpen;
+    S.me=d.me;S.jobs=d.jobs;S.tasks=d.tasks;S.timeOff=d.timeOff||[];S.contacts=d.contacts||[];S.settings=d.settings;S.users=d.users||[];S.team=d.team||[];S.photoCounts=d.photoCounts||{};S.setupOpen=!!d.setupOpen;S.cjobs=d.cjobs||[];S.creports=d.creports||[];S.cRates=d.cRates||{};
     lsSet('pjt2_me',JSON.stringify(S.me));saveCache();lastSync=Date.now();
     setSyncStatus('saved','✓ Up to date');
     safeRender();
@@ -589,11 +691,11 @@ async function doSetup(id){
 }
 function loggedIn(d){
   S.token=d.token;S.me=d.me;queue=queue.filter(o=>o.u===d.me.id);saveQueue();lsSet('pjt2_token',S.token);lsSet('pjt2_me',JSON.stringify(S.me));
-  $('login').classList.remove('open');tab='';S.jobs=[];S.tasks=[];S.contacts=[];render();sync(true);
+  $('login').classList.remove('open');tab='';S.jobs=[];S.tasks=[];S.contacts=[];S.cjobs=[];S.creports=[];render();sync(true);
 }
 function openMeMenu(){
-  openModal({title:S.me?S.me.name:'',body:'<p style="font-size:14px;color:var(--ink-light)">Logged in as <b>'+esc(S.me.name)+'</b> on this device.</p>'+(isOwner()?'<p class="form-hint" style="margin-top:8px">To change your own PIN, go to Team & To Dos.</p>':''),
-    buttons:[{label:'Log out of this device',cls:'btn-outline',fn:async()=>{if(queue.length&&!confirm(queue.length+' change(s) on this device have not been sent yet and will be lost if you log out now. Log out anyway?'))return;closeModal();queue=[];saveQueue();try{await api('logout');}catch(e){}S.token='';S.me=null;lsDel('pjt2_token');lsDel('pjt2_me');lsDel('pjt2_cache');showLogin();}},{label:'Close',cls:'btn-primary',fn:closeModal}]});
+  openModal({title:S.me?S.me.name:'',body:'<p style="font-size:14px;color:var(--ink-light)">'+T('Logged in as')+' <b>'+esc(S.me.name)+'</b>.</p>'+(isOwner()?'<p class="form-hint" style="margin-top:8px">To change your own PIN, go to Team & To Dos.</p>':'')+(isContractor()?'<div style="margin-top:12px"><div class="form-label">'+T('Language')+'</div>'+langSwitch()+'</div>':''),
+    buttons:[{label:isContractor()?T('Log out'):'Log out of this device',cls:'btn-outline',fn:async()=>{if(queue.length&&!confirm(queue.length+' change(s) on this device have not been sent yet and will be lost if you log out now. Log out anyway?'))return;closeModal();queue=[];saveQueue();try{await api('logout');}catch(e){}S.token='';S.me=null;lsDel('pjt2_token');lsDel('pjt2_me');lsDel('pjt2_cache');showLogin();}},{label:T('Close'),cls:'btn-primary',fn:closeModal}]});
 }
 
 // ---------- modal
@@ -612,6 +714,7 @@ document.addEventListener('focusout',()=>{if(renderPending)setTimeout(()=>{if(re
 
 // ---------- tabs and top level render
 function tabsFor(){
+  if(isContractor())return [['cjobs','🏠 '+T('My jobs')],['creport','🧾 '+T('Weekly report')]];
   const mine=myListItems().filter(x=>!x.done&&x.date&&x.date<=todayStr()).length;
   const fails=S.jobs.filter(j=>j.status!=='complete'&&openFails(j).length).length;
   const toSet=isOwner()?allReqs().filter(x=>!x.r.setDate).length:0;
@@ -619,7 +722,7 @@ function tabsFor(){
   const myBadge=mine?'<span class="tab-count">'+mine+'</span>':'';
   const svcOpen=allSvc().filter(x=>!x.t.done).length;
   const svcTab=['service','🛠 Service and warranty'+(svcOpen?'<span class="tab-count">'+svcOpen+'</span>':'')];
-  if(isOwner())return [['inspections','📋 Inspections'+failBadge],['jobs','🏠 Houses'],svcTab,['team','👷 Team & To Dos'+(pendingTimeOff().length?'<span class="tab-count">'+pendingTimeOff().length+'</span>':'')],['phonebook','📞 Phone Book'],['reports','📊 Reports'],['completed','✅ Completed'],['mylist','📝 My List'+myBadge]];
+  if(isOwner())return [['inspections','📋 Inspections'+failBadge],['jobs','🏠 Houses'],svcTab,['team','👷 Team & To Dos'+(pendingTimeOff().length?'<span class="tab-count">'+pendingTimeOff().length+'</span>':'')],['contractors','🧾 Contractors'+(crepWaiting()?'<span class="tab-count">'+crepWaiting()+'</span>':'')],['phonebook','📞 Phone Book'],['reports','📊 Reports'],['completed','✅ Completed'],['mylist','📝 My List'+myBadge]];
   return [['mylist','📝 My List'+myBadge],['jobs','🏠 Houses'],svcTab,['inspections','📋 Inspections'+failBadge],['phonebook','📞 Phone Book'],['completed','✅ Completed']];
 }
 function switchTab(t){tab=t;workDate='';render();window.scrollTo(0,0);}
@@ -636,6 +739,7 @@ function renderPages(){
   if(!tabs.some(t=>t[0]===tab))tab=tabs[0][0];
   $('tab-bar').innerHTML=tabs.map(t=>'<button class="tab-btn'+(t[0]===tab?' active':'')+'" onclick="switchTab(\''+t[0]+'\')">'+t[1]+'</button>').join('');
   $('me-btn').textContent=S.me.name;
+  document.querySelector('.header-actions .btn-ghost').textContent='⟳ '+T('Sync');
   $('header-sub').textContent='Plumbing Job Tracker';
   document.querySelectorAll('.owner-only').forEach(el=>{el.style.display=isOwner()?'':'none';});
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+tab));
@@ -648,13 +752,17 @@ function renderPages(){
   document.querySelectorAll('.grp-toggle').forEach(el=>{el.textContent=showGroups?'Hide builder names':'Show builder names';});
   if(tab==='team')renderTeam();
   if(tab==='reports')renderReports();
-  if(currentJobId)renderDetail();
+  if(tab==='cjobs')renderCJobs();
+  if(tab==='creport')renderCReport();
+  if(tab==='contractors')renderContractors();
+  if(currentJobId&&!isContractor())renderDetail();
   updateQueueBanner();
 }
 
 // ---------- shared pieces
 function itemDone(it){return (it.entries||[]).reduce((s,e)=>s+(Number(e.n)||0),0);}
-function checklistProgress(job){const c=job.checklist||[];let total=0,done=0;c.forEach(it=>{const q=Number(it.qty)||1;total+=q;done+=Math.min(q,itemDone(it));});return {total,done};}
+function itemFinished(it){return itemDone(it)>=(Number(it.qty)||1);}
+function checklistProgress(job){const c=job.checklist||[];return {total:c.length,done:c.filter(itemFinished).length};}
 function latestInsp(job,key){let best=null,bi=-1;(job.inspLog||[]).forEach((e,i)=>{if(e.key!==key)return;if(!best||e.date>best.date||(e.date===best.date&&i>bi)){best=e;bi=i;}});return best;}
 function openFails(job){return INSP_KEYS.map((k,i)=>{const l=latestInsp(job,k);return l&&l.result==='fail'?{key:k,label:INSP_LABELS[i],entry:l}:null;}).filter(Boolean);}
 function cityKey(c){return String(c||'').toUpperCase().replace(/\s+/g,' ').trim();}
@@ -705,10 +813,12 @@ function mapsUrl(job){
   if(job.pin)return apple?'https://maps.apple.com/?ll='+encodeURIComponent(job.pin)+'&q='+encodeURIComponent(job.address):'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(job.pin);
   return apple?'https://maps.apple.com/?q='+encodeURIComponent(addr):'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(addr);
 }
+// The day work is saved for. It is today unless you are catching up on another day.
 function workDateBar(){
   const d=wd(),past=d!==todayStr();
-  return '<div class="wd'+(past?' past':'')+'"><span>'+(past?'⚠ Logging work for':'Logging work for')+'</span><input type="date" value="'+d+'" max="'+todayStr()+'" onchange="setWorkDate(this.value)">'+
-    (past?'<b>'+esc(fmtDay(d))+'</b><button class="btn btn-sm btn-outline" onclick="setWorkDate(\'\')">Back to today</button>':'<span class="muted">Today. Change this when you are catching up on another day.</span>')+'</div>';
+  return '<span class="wd-chip'+(past?' past':'')+'" title="The day your check offs and visits are saved for">📅 '+(past?esc(fmtDay(d)):'Today')+
+    '<input type="date" aria-label="Day the work was done" value="'+d+'" max="'+todayStr()+'" onclick="try{this.showPicker()}catch(e){}" onchange="setWorkDate(this.value)">'+
+    (past?'<button class="x" title="Back to today" aria-label="Back to today" onclick="event.stopPropagation();setWorkDate(\'\')">✕</button>':'')+'</span>';
 }
 function setWorkDate(v){workDate=v&&v<todayStr()?v:'';render();}
 function entryWho(e){
@@ -717,64 +827,99 @@ function entryWho(e){
   return s;
 }
 function checklistRow(job,it,showHouse){
-  const q=Number(it.qty)||1,d=Math.min(q,itemDone(it)),done=d>=q;
-  const mine=(it.entries||[]).filter(e=>isOwner()||e.by===S.me.id);
-  const grouped=[];(it.entries||[]).forEach(e=>{const g=q>1&&grouped.find(x=>x.by===e.by&&x.byName===e.byName&&x.date===e.date&&tsDate(x.ts)===tsDate(e.ts));if(g)g.n+=Number(e.n)||0;else grouped.push(Object.assign({},e,{n:Number(e.n)||0}));});
-  const who=grouped.map(e=>(q>1?esc(String(e.n))+' by ':'')+entryWho(e)).join(', ');
-  let box;
-  if(q===1)box='<div class="cl-box'+(done?' on':'')+'" role="checkbox" aria-checked="'+done+'" onclick="'+(done?'uncheckItem':'checkItem')+'(\''+job.id+'\',\''+it.id+'\')">'+(done?'✓':'')+'</div>';
-  else box='<div class="cl-box'+(done?' on':d?' part':'')+'">'+(done?'✓':d||'')+'</div>';
+  const done=itemFinished(it);
+  const box='<div class="cl-box'+(done?' on':'')+'" role="checkbox" aria-checked="'+done+'" onclick="'+(done?'uncheckItem':'checkItem')+'(\''+job.id+'\',\''+it.id+'\')">'+(done?'✓':'')+'</div>';
+  const who=(it.entries||[]).map(e=>entryWho(e)).join(', ');
   let side='';
-  if(q>1){
-    side='<span class="cl-count">'+d+' of '+q+'</span>'+(mine.length&&d?'<button class="icon-btn" title="Undo one" onclick="uncheckItem(\''+job.id+'\',\''+it.id+'\')">−</button>':'')+(done?'':'<button class="btn btn-sm btn-green" onclick="checkItem(\''+job.id+'\',\''+it.id+'\')">+1</button>');
-  }
   if(!done)side+='<button class="btn btn-sm btn-outline cant-btn" onclick="openCantModal(\''+job.id+'\',\''+it.id+'\')">Couldn\'t finish</button>';
   if(isOwner()&&!showHouse)side+='<button class="icon-btn" title="Edit" onclick="openItemModal(\''+job.id+'\',\''+it.id+'\')">✎</button>';
   let chips='';
-  if(it.assignee){const n=it.assignee===S.me.id?'You':userName(it.assignee);chips+='<span class="chip chip-blue">'+esc(n||'Assigned')+(it.due?' · due '+esc(whenText(it.due,it.time)):it.time?' · '+esc(fmtTime(it.time)):'')+'</span>';}
-  else if(it.due||it.time)chips+='<span class="chip chip-grey">'+(it.due?'due ':'')+esc(whenText(it.due,it.time))+'</span>';
+  const ids=itemIds(it);
+  if(ids.length)chips+=isOwner()?groupLine(ids,true):groupLine(ids,false)||'<span class="chip chip-blue">You</span>';
+  if(it.due)chips+='<span class="chip chip-grey">due '+esc(whenText(it.due,it.time))+'</span>';
   if(it.due&&!done&&it.due<todayStr())chips+='<span class="chip chip-red">past due</span>';
   const bn=!done&&it.blocked?(job.crewNotes||[]).find(n=>n.id===it.blocked):null;
   if(bn)chips+='<span class="chip chip-amber">⚠ Couldn\'t finish ('+esc(bn.byName)+', '+esc(fmtShort(bn.date))+'): '+esc(bn.text)+'</span>';
   const house=showHouse?'<span class="house-link" onclick="openDetail(\''+job.id+'\')">'+esc(job.address)+'</span>':'';
-  return '<div class="cl-row'+(done?' done':'')+'">'+box+'<div class="cl-main"><div class="cl-text">'+esc(it.text)+'</div><div class="cl-sub">'+house+chips+(who?'<span>'+who+'</span>':'')+'</div></div><div class="cl-side">'+side+'</div></div>';
+  // The note and photos added when it was checked off
+  let extra='';
+  (it.entries||[]).forEach(e=>{
+    if(e.note)extra+='<div class="item-done-note">'+esc(e.note)+'</div>';
+    const ph=e.noteId?notePhotoList(e.noteId,job.id):[];
+    if(ph.length)extra+='<div class="note-photos">'+ph.map(p=>'<div class="photo-thumb sm" onclick="viewPhoto(\''+p.id+'\',\''+job.id+'\')">'+(p.thumb?'<img alt="" src="data:image/jpeg;base64,'+p.thumb+'">':'')+'</div>').join('')+'</div>';
+  });
+  return '<div class="cl-row'+(done?' done':'')+'">'+box+'<div class="cl-main"><div class="cl-text">'+esc(it.text)+'</div><div class="cl-sub">'+house+chips+(who?'<span>'+who+'</span>':'')+'</div>'+extra+'</div><div class="cl-side">'+side+'</div></div>';
 }
 function checkItem(jobId,itemId){
   const job=getJob(jobId);const it=job&&job.checklist.find(x=>x.id===itemId);if(!it)return;
-  const entryId=genId('e_'),date=wd();
-  mutate('jobOp',{jobId,op:'check',args:{itemId,entryId,n:1,date}},()=>{it.entries.push({id:entryId,by:S.me.id,byName:S.me.name,date,n:1});it.blocked='';});
+  openDoneModal({title:it.text,sub:job.address,photos:true,onDone:(note,files)=>{
+    const entryId=genId('e_'),date=wd(),noteId=(note||files.length)?genId('n_'):'';
+    const left=Math.max(1,(Number(it.qty)||1)-itemDone(it));
+    mutate('jobOp',{jobId,op:'check',args:{itemId,entryId,date,note,noteId}},()=>{
+      it.entries.push({id:entryId,by:S.me.id,byName:S.me.name,date,n:left,note,noteId});it.blocked='';
+      if(noteId)(job.crewNotes=job.crewNotes||[]).push({id:noteId,text:note,by:S.me.id,byName:S.me.name,date,ts:new Date().toISOString(),doneItem:it.text});
+    });
+    if(files.length){notePhotos=files;sendNotePhotos(jobId,noteId);}
+  }});
 }
 function uncheckItem(jobId,itemId){
   const job=getJob(jobId);const it=job&&job.checklist.find(x=>x.id===itemId);if(!it)return;
   const mine=it.entries.filter(e=>isOwner()||e.by===S.me.id);const e=mine[mine.length-1];
   if(!e){toast('Only the person who checked this off, or an owner, can undo it.',true);return;}
   if(!confirm('Undo "'+it.text+'"'+(e.byName?' ('+e.byName+', '+fmtShort(e.date)+')':'')+'?'))return;
-  mutate('jobOp',{jobId,op:'uncheck',args:{itemId,entryId:e.id}},()=>{it.entries=it.entries.filter(x=>x!==e);});
+  mutate('jobOp',{jobId,op:'uncheck',args:{itemId,entryId:e.id}},()=>{it.entries=it.entries.filter(x=>x!==e);if(e.noteId)job.crewNotes=(job.crewNotes||[]).filter(n=>n.id!==e.noteId);});
 }
 
 // ---------- My List
 function myListItems(){
   if(!S.me)return [];
   const out=[];
-  S.tasks.filter(t=>t.assigneeId===S.me.id).forEach(t=>out.push({type:'task',id:t.id,date:t.date,time:t.time,done:t.done,doneDate:t.doneDate,text:t.text,job:t.jobId?getJob(t.jobId):null,task:t}));
+  S.tasks.filter(t=>taskIds(t).includes(S.me.id)).forEach(t=>out.push({type:'task',id:t.id,date:t.date,time:t.time,done:t.done,doneDate:t.doneDate,text:t.text,job:t.jobId?getJob(t.jobId):null,task:t}));
   S.jobs.forEach(j=>(j.tickets||[]).forEach(t=>{if(t.assignee===S.me.id&&(j.status!=='complete'||!t.done))out.push({type:'ticket',id:t.id,date:t.date||'',time:t.time,done:!!t.done,doneDate:t.doneDate,text:t.text,job:j,ticket:t});}));
-  S.jobs.filter(j=>j.status!=='complete').forEach(j=>(j.checklist||[]).forEach(it=>{if(it.assignee===S.me.id){const done=itemDone(it)>=(Number(it.qty)||1);const last=(it.entries||[]).slice(-1)[0];out.push({type:'item',id:it.id,date:it.due||'',time:it.time,done,doneDate:last?last.date:'',text:it.text,job:j,item:it});}}));
+  S.jobs.filter(j=>j.status!=='complete').forEach(j=>(j.checklist||[]).forEach(it=>{if(itemIds(it).includes(S.me.id)){const done=itemFinished(it);const last=(it.entries||[]).slice(-1)[0];out.push({type:'item',id:it.id,date:it.due||'',time:it.time,done,doneDate:last?last.date:'',text:it.text,job:j,item:it});}}));
   return out.sort(byTime);
 }
-function taskRow(t,ownerView){
+// The people on a to do, shown on the item. Each person only sees the to dos he is on.
+function groupLine(ids,ownerView){
+  const others=ids.filter(id=>id!==S.me.id);
+  if(ownerView)return ids.length?'<span class="who-chips">'+ids.map(id=>'<span class="chip chip-blue">'+esc(userName(id)||'?')+'</span>').join('')+'</span>':'';
+  return others.length?'<span class="chip chip-blue">with '+esc(namesOf(others).join(', '))+'</span>':'';
+}
+function taskRow(t,ownerView,showWho){
   const job=t.jobId?getJob(t.jobId):null;
   const late=!t.done&&t.date<todayStr();
   return '<div class="cl-row'+(t.done?' done':'')+'"><div class="cl-box'+(t.done?' on':'')+'" role="checkbox" aria-checked="'+!!t.done+'" onclick="toggleTask(\''+t.id+'\')">'+(t.done?'✓':'')+'</div><div class="cl-main"><div class="cl-text">'+esc(t.text)+'</div><div class="cl-sub">'+
     (job?'<span class="house-link" onclick="openDetail(\''+job.id+'\')">'+esc(job.address)+'</span>':'')+
+    (showWho!==false?groupLine(taskIds(t),ownerView&&showWho):'')+
     (t.time?'<span class="chip chip-grey">🕘 '+esc(fmtTime(t.time))+'</span>':'')+
     (late?'<span class="chip chip-red">from '+esc(fmtShort(t.date))+'</span>':'')+
-    (t.done?'<span>Done '+esc(fmtShort(t.doneDate))+(ownerView&&t.doneTs&&tsDate(t.doneTs)!==t.doneDate?' (entered '+esc(fmtShort(tsDate(t.doneTs)))+')':'')+'</span>':'')+
-    '</div></div>'+(ownerView?'<div class="cl-side"><button class="icon-btn" title="Edit" onclick="openTaskModal(\''+t.id+'\')">✎</button></div>':'')+'</div>';
+    (t.done?'<span>Done '+esc(fmtShort(t.doneDate))+(t.doneByName?' by '+esc(t.doneByName):'')+(ownerView&&t.doneTs&&tsDate(t.doneTs)!==t.doneDate?' (entered '+esc(fmtShort(tsDate(t.doneTs)))+')':'')+'</span>':'')+
+    '</div>'+(t.done&&t.doneNote?'<div class="item-done-note">'+esc(t.doneNote)+'</div>':'')+'</div>'+(ownerView?'<div class="cl-side"><button class="icon-btn" title="Edit" onclick="openTaskModal(\''+t.id+'\')">✎</button></div>':'')+'</div>';
 }
 function toggleTask(id){
   const t=S.tasks.find(x=>x.id===id);if(!t)return;
-  const done=!t.done,date=wd();
-  mutate('taskToggle',{id,done,date},()=>{t.done=done;t.doneDate=done?date:'';t.doneByName=done?S.me.name:'';});
+  if(t.done){
+    if(!confirm('Mark "'+t.text+'" as not done?'))return;
+    mutate('taskToggle',{id,done:false},()=>{t.done=false;t.doneDate='';t.doneByName='';t.doneNote='';});
+    return;
+  }
+  const job=t.jobId?getJob(t.jobId):null;
+  openDoneModal({title:t.text,sub:job?job.address:'',photos:!!job,onDone:(note,files)=>{
+    const date=wd(),noteId=files.length?genId('n_'):'';
+    mutate('taskToggle',{id,done:true,date,note,noteId},()=>{t.done=true;t.doneDate=date;t.doneByName=S.me.name;t.doneNote=note;});
+    if(files.length&&job){notePhotos=files;sendNotePhotos(job.id,noteId);}
+  }});
+}
+// Checking something off: an optional note and photos, then Done.
+function openDoneModal(o){
+  notePhotos=[];notePhotoTarget='done';
+  openModal({title:'Done',body:'<p style="font-size:15px;margin-bottom:2px"><b>'+esc(o.title)+'</b></p>'+(o.sub?'<p class="muted" style="margin-bottom:10px">'+esc(o.sub)+'</p>':'<div style="height:8px"></div>')+
+    '<div class="form-group"><label class="form-label">Note (optional)</label><textarea class="form-textarea" id="done-note" rows="2" placeholder="Anything the office should know"></textarea></div>'+
+    (o.photos?'<div class="form-group"><button class="btn btn-outline btn-sm" onclick="pickNotePhotos(\'done\')">📷 Add photos (optional)</button> <span class="muted" id="done-photo-count"></span></div>':''),
+    onClose:()=>{if(notePhotoTarget==='done'){notePhotos=[];notePhotoTarget='';}},
+    buttons:[{label:'Cancel',fn:closeModal},{label:'✓ Done',cls:'btn-green',fn:()=>{
+      const note=$('done-note').value.trim();const files=notePhotos.slice();
+      notePhotos=[];notePhotoTarget='';closeModal();o.onDone(note,files);}}]});
 }
 function renderMyList(){
   const today=todayStr(),week=addDays(today,7);
@@ -785,7 +930,7 @@ function renderMyList(){
   const todays=items.filter(x=>x.date===today||(x.done&&x.doneDate===today&&x.date!==today&&x.date));
   const soon=items.filter(x=>x.date>today&&x.date<=week).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:byTime(a,b));
   const undated=items.filter(x=>!x.date&&!x.done);
-  let h='<div class="section-title">'+esc(S.me.name)+'\'s list</div>'+workDateBar();
+  let h='<div class="toolbar" style="margin-bottom:10px"><div class="section-title" style="margin:0">'+esc(S.me.name)+'\'s list</div>'+workDateBar()+'</div>';
   h+=sec('Past due',overdue,'red')+sec('Today · '+esc(fmtDay(today)),todays)+sec('Assigned to you',undated);
   if(soon.length){
     h+='<div class="list-card"><div class="list-head">Coming up this week</div>';
@@ -811,7 +956,7 @@ function renderQueue(){
   const addr=x=>'<span class="house-link" onclick="openDetail(\''+x.job.id+'\')">'+esc(x.job.address)+'</span>';
   let h='';
   {
-    h+='<div class="list-card"><div class="list-head">🔔 Ready for inspection, to be set<span>'+toSet.length+'</span></div>';
+    h+=qsecOpen('set','🔔 Ready for inspection, to be set',toSet.length,own&&toSet.length);
     // One row per house; each of that house's inspections sits inside it with its own buttons.
     h+=groupByHouse(toSet).map(g=>{
       const askers=[...new Set(g.items.map(x=>x.r.byName||''))].filter(Boolean).join(', ');
@@ -821,10 +966,10 @@ function renderQueue(){
             :x.r.by===S.me.id?'<button class="btn btn-outline" onclick="delReq(\''+x.job.id+'\',\''+x.r.id+'\')">Cancel</button>':'<span class="chip chip-amber">waiting to be set</span>')+'</div></div>').join('')+
         '</div></div>';
     }).join('')||'<div class="muted" style="padding:10px 2px">Nothing waiting to be set.</div>';
-    h+='</div>';
+    h+='</div></details>';
   }
   {
-    h+='<div class="list-card"><div class="list-head">⏳ Set, waiting on results<span>'+pend.length+'</span></div>';
+    h+=qsecOpen('pend','⏳ Set, waiting on results',pend.length,false);
     // Grouped by the day it was set for, then one row per house with all its inspections inside.
     const days=[];pend.forEach(x=>{let g=days.find(z=>z.d===x.r.setDate);if(!g){g={d:x.r.setDate,items:[]};days.push(g);}g.items.push(x);});
     days.forEach(dg=>{
@@ -842,13 +987,13 @@ function renderQueue(){
       });
     });
     if(!pend.length)h+='<div class="muted" style="padding:10px 2px">No inspections waiting on results.</div>';
-    h+='</div>';
+    h+='</div></details>';
   }
   // Results typed in today stay here for the whole day, even when the inspection date was a day or two before.
   const res=[];
   S.jobs.forEach(j=>(j.inspLog||[]).forEach(e=>{if(e.enteredDate===today)res.push({job:j,e});}));
   res.sort((a,b)=>(a.e.result===b.e.result?houseSort(a.job,b.job):a.e.result==='fail'?-1:1));
-  h+='<div class="list-card"><div class="list-head">📣 Today\'s results<span>'+res.length+'</span></div>';
+  h+=qsecOpen('res','📣 Today\'s results',res.length,false);
   h+=res.map(x=>{
     const crew=((x.job.crew||{})[x.e.key]||[]).map(c=>c.name).filter(Boolean);
     const fail=x.e.result==='fail';
@@ -857,8 +1002,14 @@ function renderQueue(){
       (fail&&x.e.note?'<div class="q-sub" style="color:var(--red)">Why: '+esc(x.e.note)+'</div>':(!fail&&x.e.note?'<div class="q-sub">'+esc(x.e.note)+'</div>':''))+
       '</div><span class="chip '+(fail?'chip-red':'chip-green')+'">'+(fail?'✕ Failed':'✓ Passed')+'</span></div>';
   }).join('')||'<div class="muted" style="padding:10px 2px">No results entered yet today. Passed and failed inspections show here for the rest of the day you enter them.</div>';
-  h+='</div>';
+  h+='</div></details>';
   $('insp-queue').innerHTML=h;
+}
+// The three inspection lists start closed each time the app opens, showing only the title and the count.
+// Tap one to open it. It stays the way you left it until the app is opened again.
+const qOpen={};
+function qsecOpen(key,title,n,hot){
+  return '<details class="qsec"'+(qOpen[key]?' open':'')+' ontoggle="qOpen[\''+key+'\']=this.open"><summary>'+title+'<span class="qn'+(hot?' hot':'')+'">'+n+'</span></summary><div class="qbody">';
 }
 function inspCellParts(h,k){
   const l=latestInsp(h,k),r=reqFor(h,k);
@@ -909,6 +1060,7 @@ function openReadyModal(){
     }}]});
 }
 function renderInspections(){
+  renderInspTop();
   renderQueue();
   const all=listSort(S.jobs.filter(j=>j.status!=='complete'));
   let f=all;
@@ -988,27 +1140,27 @@ function renderDetail(){
   let h='';
   const fails=openFails(job);
   if(fails.length)h+='<div class="fail-box">'+fails.map(f=>'<div><b>✕ '+esc(f.label)+' inspection failed '+esc(fmtShort(f.entry.date))+'</b>'+(f.entry.note?': '+esc(f.entry.note):'')+'</div>').join('')+'</div>';
-  h+=houseNotesCard(job,own);
-  h+='<div class="action-row">'+(job.status==='complete'?'':'<button class="btn btn-ready" onclick="openReadyModal()">🔔 Ready for Inspection</button>')+'<a class="btn btn-outline" href="'+esc(mapsUrl(job))+'" target="_blank" rel="noopener">📍 Open in Maps</a><button class="btn btn-outline" onclick="openLogModal()">+ Log Visit</button>'+
-    (own?'<button class="btn btn-outline" onclick="openJobModal(\''+job.id+'\')">✎ Edit</button><button class="btn '+(job.status==='complete'?'btn-outline':'btn-green')+'" onclick="toggleComplete()">'+(job.status==='complete'?'↩ Reactivate':'✓ Mark Complete')+'</button>'+(job.status==='complete'?'<button class="btn btn-outline" onclick="openForWarranty()">🛠 Open for warranty</button>':''):'')+'</div>';
-  // project number and city inspection
+  // One row on top: house notes, project number, builder contact. They stack on a phone.
   const iu=inspUrlFor(job);
-  h+='<div class="full-card"><div class="full-card-title">Project number</div><div class="project-row">'+
+  const cons=contactsFor(job);
+  h+='<div class="info3"><div>'+(houseNotesCard(job,own)||'<div class="hnotes"><div class="hnotes-title">📌 House notes</div><div class="muted">No house notes.</div></div>')+'</div>'+
+    '<div><div class="full-card"><div class="full-card-title">Project number</div><div class="project-row">'+
     (job.permit?'<span class="project-num" id="project-num">'+esc(job.permit)+'</span><button class="btn btn-outline btn-sm" onclick="copyProject()">Copy</button>':'<span class="muted">No project number yet.</span>'+(own?'<button class="btn btn-outline btn-sm" onclick="openJobModal(\''+job.id+'\')">Add it</button>':''))+
     (iu?'<a class="btn btn-primary btn-sm" href="'+esc(iu)+'" target="_blank" rel="noopener" onclick="copyProject(true)">City Inspection ↗</a>':own?'<button class="btn btn-outline btn-sm" onclick="openInspLinkModal()">+ Add city inspection link</button>':'')+
     (iu&&own?'<button class="icon-btn" title="Change link" onclick="openInspLinkModal()">✎</button>':'')+'</div>'+
-    (iu&&job.permit?'<div class="form-hint">City Inspection copies the project number and opens the city site, so you can paste it there.</div>':'')+'</div>';
-  // builder contact
-  const cons=contactsFor(job);
-  h+='<div class="full-card"><div class="full-card-title">📞 Builder contact'+(own?'<button class="btn btn-outline btn-sm" onclick="openJobModal(\''+job.id+'\')">Change</button>':'')+'</div>'+
-    (cons.map(c=>contactRow(c,false)).join('')||'<div class="muted" style="padding:2px 0">'+(own?'No contact for this house yet. Add one in the Phone Book with the same builder and neighborhood as this house, or tap Change to pick one.':'No contact saved for this house yet.')+'</div>')+'</div>';
-  h+=workDateBar();
+    (iu&&job.permit?'<div class="form-hint">City Inspection copies the number and opens the city site.</div>':'')+'</div></div>'+
+    '<div><div class="full-card"><div class="full-card-title">📞 Builder contact'+(own?'<button class="btn btn-outline btn-sm" onclick="openJobModal(\''+job.id+'\')">Change</button>':'')+'</div>'+
+    (cons.map(c=>contactRow(c,false)).join('')||'<div class="muted" style="padding:2px 0">'+(own?'No contact yet. Add one in the Phone Book with the same builder and neighborhood, or tap Change.':'No contact saved for this house yet.')+'</div>')+'</div></div></div>';
+  // Buttons. Only Brenda and Teodoro get Edit and Mark complete.
+  h+='<div class="action-row">'+(job.status==='complete'?'':'<button class="btn btn-ready" onclick="openReadyModal()">🔔 Ready for Inspection</button>')+'<a class="btn btn-outline" href="'+esc(mapsUrl(job))+'" target="_blank" rel="noopener">📍 Open in Maps</a><button class="btn btn-outline" onclick="openLogModal()">📝 Log visit</button>'+
+    (own?'<button class="btn btn-outline" onclick="openJobModal(\''+job.id+'\')">✎ Edit</button><button class="btn '+(job.status==='complete'?'btn-outline':'btn-green')+'" onclick="toggleComplete()">'+(job.status==='complete'?'↩ Reactivate':'✓ Mark Complete')+'</button>'+(job.status==='complete'?'<button class="btn btn-outline" onclick="openForWarranty()">🛠 Open for warranty</button>':''):'')+
+    workDateBar()+'</div>';
   // checklist
   const p=checklistProgress(job);
   if(own||(job.checklist||[]).length)h+='<div class="full-card"><div class="full-card-title">✅ To do list '+(p.total?'<span>'+p.done+' of '+p.total+' done</span>':'')+'</div>'+
     ((job.checklist||[]).map(it=>checklistRow(job,it,false)).join('')||'<div class="muted" style="padding:6px 0">Nothing on the list for this house. Add your own to dos below.</div>')+
-    (own?'<div class="add-row"><input class="form-input" id="new-item-text" placeholder="Add a to do for this house..." onkeydown="if(event.key===\'Enter\')addItem()"><button class="btn btn-primary" onclick="addItem()">Add</button><button class="btn btn-outline" onclick="openItemModal(\''+job.id+'\')">Add with details</button></div>':
-      '<div class="form-hint" style="margin-top:8px">Check off anything you finished, even if it was not assigned to you. If you could not finish something, tap Couldn\'t finish and say why.</div>')+'</div>';
+    (own?'<div class="add-row"><input class="form-input" id="new-item-text" placeholder="Add a to do for this house..." onkeydown="if(event.key===\'Enter\')addItem()"><button class="btn btn-primary" onclick="addItem()">Add</button><button class="btn btn-outline" onclick="openItemModal(\''+job.id+'\')">Add with who and when</button></div>':
+      '<div class="form-hint" style="margin-top:8px">Check off anything you finished, even if it was not assigned to you. You can add a note and photos. If you could not finish something, tap Couldn\'t finish and say why. For work that is not on this list, tap Log visit.</div>')+'</div>';
   // inspections
   h+='<div class="full-card"><div class="full-card-title">🔍 Inspections'+(own?'':'<span>Entered by the office</span>')+'</div><table class="insp-table"><tbody>'+INSP_KEYS.map((k,i)=>{
     const entries=(job.inspLog||[]).filter(e=>e.key===k).slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
@@ -1021,14 +1173,15 @@ function renderDetail(){
     const crewLine=crew.length||own&&(l||rq)?'<div class="insp-hist crew-line">'+(crew.length?'👷 Worked on it: '+esc(crew.map(c=>c.name).join(', ')):'<span class="muted">No crew picked</span>')+(own&&(l||rq||crew.length)?' <a href="#" onclick="openCrewModal(\''+job.id+'\',\''+k+'\');return false">'+(crew.length?'change':'add who worked on it')+'</a>':'')+'</div>':'';
     return '<tr><td class="insp-type">'+INSP_LABELS[i]+'</td><td>'+status+rqLine+crewLine+hist+'</td>'+(own?'<td style="text-align:right"><div class="q-btns" style="justify-content:flex-end"><button class="btn btn-sm btn-outline" onclick="openSetModal(\''+job.id+'\',\''+(rq?rq.id:'')+'\',\''+k+'\')">'+(rq&&rq.setDate?'Change date':'Set date')+'</button><button class="btn btn-sm btn-green" onclick="openInspModal(\''+k+'\',\'pass\')">Passed</button><button class="btn btn-sm btn-red" onclick="openInspModal(\''+k+'\',\'fail\')">Failed</button></div></td>':'')+'</tr>';
   }).join('')+'</tbody></table></div>';
-  // notes from the crew
+  // notes and visits
   h+=crewNotesCard(job,own);
+  if(own)h+=cworkCard(job);
   // plans
   h+=plansCard(job,own);
   // service and warranty at the bottom
   h+=ticketsCard(job);
   if(S.me&&S.me.id==='u_brenda')h+='<div class="del-house"><button class="btn btn-sm del-house-btn" onclick="deleteHouse()">🗑 Delete house</button><span class="muted">Only for a house added by mistake.</span></div>';
-  const keep={};['new-item-text','new-ticket-text','photo-phase','note-text'].forEach(id=>{const el=$(id);if(el)keep[id]=el.value;});
+  const keep={};['new-item-text','new-ticket-text','photo-phase'].forEach(id=>{const el=$(id);if(el)keep[id]=el.value;});
   $('detail-body').innerHTML=h;
   Object.keys(keep).forEach(id=>{const el=$(id);if(el&&keep[id]!=null)el.value=keep[id];});
   renderUploads();renderPhotos();
@@ -1040,21 +1193,29 @@ function copyText(text){
 }
 function fallbackCopy(text){try{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok;}catch(e){return false;}}
 function copyProject(quiet){const job=getJob(currentJobId);if(!job||!job.permit)return;copyText(job.permit).then(ok=>{toast(ok?'Project number '+job.permit+' copied'+(quiet?'. Paste it on the city page.':''):'Could not copy. Press and hold the number to copy it.',!ok);});}
-function addItem(){const el=$('new-item-text');const text=el.value.trim();if(!text)return;el.value='';jobOp('itemAdd',{itemId:genId('c_'),text,qty:1});}
 function addStarter(){jobOp('starter');}
-function userOptions(sel,blank){return (blank!=null?'<option value="">'+esc(blank)+'</option>':'')+activeUsers().map(u=>'<option value="'+esc(u.id)+'"'+(u.id===sel?' selected':'')+'>'+esc(u.name)+'</option>').join('');}
+function userOptions(sel,blank){return (blank!=null?'<option value="">'+esc(blank)+'</option>':'')+staff().map(u=>'<option value="'+esc(u.id)+'"'+(u.id===sel?' selected':'')+'>'+esc(u.name)+'</option>').join('');}
+function addItem(){const el=$('new-item-text');const text=el.value.trim();if(!text)return;el.value='';jobOp('itemAdd',{itemId:genId('c_'),text,assignees:[]});}
+// Pick one person or a group. Tap a name to pick it, tap again to take it off.
+function peoplePicker(cur){
+  return '<div class="crew-pick" id="who-pick">'+staff().filter(u=>u.role!=='owner').concat(staff().filter(u=>u.role==='owner')).map(u=>crewChip(u.id,u.name,cur.includes(u.id))).join('')+'</div>';
+}
+function pickedWho(){return [...document.querySelectorAll('#who-pick input:checked')].map(x=>x.value);}
 function openItemModal(jobId,itemId){
   const job=getJob(jobId);const it=itemId?job.checklist.find(x=>x.id===itemId):null;
-  openModal({title:it?'Edit checklist item':'Add checklist item',body:
+  openModal({title:it?'Edit to do':'Add to do',body:
+    '<p class="muted" style="margin-bottom:10px">'+esc(job.address)+'</p>'+
     '<div class="form-group"><label class="form-label">What needs to be done</label><input class="form-input" id="it-text" data-focus value="'+esc(it?it.text:($('new-item-text')?$('new-item-text').value:''))+'"></div>'+
-    '<div class="form-row"><div class="form-group"><label class="form-label">How many</label><input class="form-input" id="it-qty" type="number" min="1" max="99" value="'+(it?Number(it.qty)||1:1)+'"><div class="form-hint">Use more than 1 for counts, like 5 toilets.</div></div>'+
-    '<div class="form-group"><label class="form-label">Assign to (optional)</label><select class="form-select" id="it-assignee">'+userOptions(it?it.assignee:'','Nobody, anyone can do it')+'</select></div></div>'+
-    '<div class="form-row"><div class="form-group"><label class="form-label">Due date (optional)</label><input class="form-input" id="it-due" type="date" value="'+esc(it?it.due||'':'')+'"></div><div class="form-group"><label class="form-label">Time (optional)</label><input class="form-input" id="it-time" type="time" value="'+esc(it?it.time||'':'')+'"></div></div><div class="form-hint" style="margin-bottom:10px">Only the person assigned sees the assignment. Everyone sees the item and who checked it off. Add a time only when they must be there at a set time.</div>',
+    '<div class="form-group"><label class="form-label">Who\'s going (optional)</label>'+peoplePicker(it?itemIds(it):[])+'<div class="form-hint">Pick one or more. Each one sees it on his list, with who he is going with.</div></div>'+
+    '<div class="form-group"><label class="form-label">Day (optional)</label><input class="form-input" id="it-due" type="date" value="'+esc(it?it.due||'':'')+'"></div>',
     buttons:(it?[{label:'Delete',cls:'btn-red',fn:()=>{if(!confirm('Delete "'+it.text+'" from this house?'))return;closeModal();mutate('jobOp',{jobId,op:'itemDel',args:{itemId}});}}]:[]).concat([{label:'Cancel',fn:closeModal},{label:'Save',cls:'btn-primary',fn:()=>{
-      const args={itemId:it?it.id:genId('c_'),text:$('it-text').value.trim(),qty:Number($('it-qty').value)||1,assignee:$('it-assignee').value,due:$('it-due').value,time:$('it-time').value};
+      const args={itemId:it?it.id:genId('c_'),text:$('it-text').value.trim(),assignees:pickedWho(),due:$('it-due').value};
       if(!args.text){toast('Type what needs to be done.',true);return;}
       if(!it&&$('new-item-text'))$('new-item-text').value='';
-      closeModal();mutate('jobOp',{jobId,op:it?'itemEdit':'itemAdd',args});}}])});
+      closeModal();mutate('jobOp',{jobId,op:it?'itemEdit':'itemAdd',args},()=>{
+        if(it){it.text=args.text;it.assignees=args.assignees;it.assignee=args.assignees[0]||'';it.due=args.due;}
+        else job.checklist.push({id:args.itemId,text:args.text,qty:1,assignees:args.assignees,assignee:args.assignees[0]||'',due:args.due,entries:[]});
+      });}}])});
 }
 function openInspModal(key,result,jobId){
   jobId=jobId||currentJobId;const job=getJob(jobId);if(!job)return;
@@ -1131,44 +1292,46 @@ function openCrewModal(jobId,key){
 
 // ---------- Crew notes (anyone can add, everyone sees them, with photos)
 let notePhotos=[],notePhotoTarget='';
-function notePhotoList(noteId){return (photoCache[currentJobId]||[]).filter(p=>p.phase==='note:'+noteId);}
+function notePhotoList(noteId,jobId){return (photoCache[jobId||currentJobId]||[]).filter(p=>p.phase==='note:'+noteId);}
+// Notes and visits: everything the crew wrote on this house, newest first, with their photos.
 function crewNotesCard(job,own){
   const notes=(job.crewNotes||[]).slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(String(a.ts||a.id)<String(b.ts||b.id)?1:-1));
-  let h='<div class="full-card"><div class="full-card-title">Crew notes</div>';
-  h+='<div class="note-add"><textarea class="form-textarea" id="note-text" rows="2" placeholder="Example: shower head missing in the master bath"></textarea>'+
-    '<div class="note-add-btns"><button class="btn btn-outline btn-sm" onclick="pickNotePhotos(\'new\')">📷 Add photos</button><span class="muted" id="note-photo-count">'+(notePhotoTarget==='new'&&notePhotos.length?notePhotos.length+' photo'+(notePhotos.length===1?'':'s')+' added':'')+'</span><button class="btn btn-primary btn-sm" style="margin-left:auto" onclick="addCrewNote()">Save note</button></div></div><div id="upload-list"></div>';
+  let h='<div class="full-card"><div class="full-card-title">📝 Notes and visits<button class="btn btn-outline btn-sm" onclick="openLogModal()">+ Log visit</button></div><div id="upload-list"></div>';
   h+=notes.map(n=>{
     const ph=notePhotoList(n.id);
     return '<div class="note-row"><div class="log-avatar">'+esc(getInitials(n.byName))+'</div><div class="note-main">'+
       (n.itemText?'<div class="note-item">⚠ Couldn\'t finish: '+esc(n.itemText)+'</div>':'')+
-      '<div class="note-text">'+esc(n.text)+'</div>'+
+      (n.doneItem?'<div class="note-item ok">✓ Done: '+esc(n.doneItem)+'</div>':'')+
+      (n.visit?'<div class="note-item ok">Visit</div>':'')+
+      (n.text?'<div class="note-text">'+esc(n.text)+'</div>':'')+
       (ph.length?'<div class="note-photos">'+ph.map(p=>'<div class="photo-thumb sm" onclick="viewPhoto(\''+p.id+'\')">'+(p.thumb?'<img alt="" src="data:image/jpeg;base64,'+p.thumb+'">':'')+'</div>').join('')+'</div>':'')+
-      '<div class="note-who">'+esc(n.byName)+' · '+esc(fmtShort(n.date))+((own||n.by===S.me.id)?' · <a href="#" onclick="delCrewNote(\''+n.id+'\');return false">remove</a>':'')+'</div></div></div>';
-  }).join('')||'<div class="muted" style="padding:6px 0">No notes yet.</div>';
+      '<div class="note-who">'+esc(n.byName)+' · '+esc(fmtShort(n.date))+(n.enteredBy&&own?' · entered by '+esc(n.enteredBy):'')+((own||n.by===S.me.id)&&!n.doneItem?' · <a href="#" onclick="delCrewNote(\''+n.id+'\');return false">remove</a>':'')+'</div></div></div>';
+  }).join('')||'<div class="muted" style="padding:6px 0">Nothing yet. Tap Log visit to write what was done here, with photos.</div>';
+  return h+'</div>';
+}
+// Contractors who did a phase here, from their weekly reports after the check was marked ready. Owners only.
+function cworkCard(job){
+  const w=(job.cwork||[]).slice().sort((a,b)=>a.week<b.week?-1:1);
+  const order=['ground','topout','trim'];
+  const sends=(S.cjobs||[]).filter(c=>c.jobId===job.id);
+  if(!w.length&&!sends.length)return '';
+  let h='<div class="full-card"><div class="full-card-title">🧾 Contractors on this house</div>';
+  h+=order.map(k=>{const l=w.filter(x=>x.phase===k);return '<div class="cw-row"><span>'+esc(C_PHASES[k])+'</span><span'+(l.length?'':' class="muted"')+'>'+(l.length?l.map(x=>esc(x.name)+' · week of '+esc(fmtShort(x.week))).join('<br>'):'Not yet')+'</span></div>';}).join('');
+  const other=w.filter(x=>!order.includes(x.phase));
+  if(other.length)h+='<div class="cw-row"><span>Other</span><span>'+other.map(x=>esc(x.name)+' · week of '+esc(fmtShort(x.week))).join('<br>')+'</span></div>';
+  if(sends.length)h+='<div class="form-hint" style="margin-top:6px">Sent here: '+esc(sends.sort((a,b)=>a.date<b.date?-1:1).map(c=>c.contractorName+' '+fmtShort(c.date)).join(', '))+'. They can see the plans below.</div>';
   return h+'</div>';
 }
 function pickNotePhotos(target){if(notePhotoTarget!==target)notePhotos=[];notePhotoTarget=target;const i=$('note-photo-input');i.value='';i.click();}
 function notePhotosPicked(input){
   notePhotos=notePhotos.concat([...input.files]).slice(0,8);
   const msg=notePhotos.length?notePhotos.length+' photo'+(notePhotos.length===1?'':'s')+' added':'';
-  const el=$(notePhotoTarget==='new'?'note-photo-count':'cant-photo-count');if(el)el.textContent=msg;
+  const el=$({visit:'visit-photo-count',cant:'cant-photo-count',done:'done-photo-count'}[notePhotoTarget]||'note-photo-count');if(el)el.textContent=msg;
 }
 function sendNotePhotos(jobId,noteId){
   notePhotos.forEach(file=>uploads.push({id:genId('p_'),jobId,file,name:file.name,phase:'note:'+noteId,date:wd(),state:'waiting'}));
   notePhotos=[];notePhotoTarget='';
   renderUploads();runUploads();
-}
-function addCrewNote(){
-  const job=getJob(currentJobId);if(!job)return;
-  const text=$('note-text').value.trim();
-  if(!text){toast('Type the note first.',true);return;}
-  const id=genId('n_'),date=wd();
-  $('note-text').value='';
-  const hasPhotos=notePhotoTarget==='new'&&notePhotos.length;
-  if(!hasPhotos){notePhotos=[];notePhotoTarget='';}
-  mutate('jobOp',{jobId:job.id,op:'noteAdd',args:{id,text,date}},()=>{(job.crewNotes=job.crewNotes||[]).push({id,text,by:S.me.id,byName:S.me.name,date,ts:new Date().toISOString()});});
-  if(hasPhotos)sendNotePhotos(job.id,id);
-  toast('Note saved');
 }
 function delCrewNote(id){
   const job=getJob(currentJobId);if(!job)return;
@@ -1309,17 +1472,30 @@ async function openPlan(id){
 function addFixture(){const el=$('fixture-name');const name=el.value.trim();if(!name)return;const phase=$('fixture-phase').value;el.value='';jobOp('fixtureAdd',{id:genId('f_'),name,phase,date:wd()});}
 function delFixture(id){if(!confirm('Remove this fixture?'))return;jobOp('fixtureDel',{id});}
 function delLog(id){if(!confirm('Remove this visit from the log?'))return;jobOp('logDel',{id});}
+// Log visit: one button for work that was not on the to do list. A note, photos, who and the day.
+// It shows in Notes and visits and goes on the work log and the reports.
 function openLogModal(){
+  const job=getJob(currentJobId);if(!job)return;
   const own=isOwner();
-  openModal({title:'Log work visit',body:
-    '<div class="form-row"><div class="form-group"><label class="form-label">Worker</label>'+(own?'<select class="form-select" id="log-worker">'+activeUsers().map(u=>'<option'+(u.id===S.me.id?' selected':'')+'>'+esc(u.name)+'</option>').join('')+'</select>':'<input class="form-input" value="'+esc(S.me.name)+'" disabled>')+'</div>'+
-    '<div class="form-group"><label class="form-label">Date</label><input class="form-input" id="log-date" type="date" max="'+todayStr()+'" value="'+wd()+'"></div></div>'+
-    '<div class="form-group"><label class="form-label">Phase</label><select class="form-select" id="log-phase">'+PHASES.map(x=>'<option>'+x+'</option>').join('')+'<option>General</option></select></div>'+
-    '<div class="form-group"><label class="form-label">Notes</label><textarea class="form-textarea" id="log-notes" data-focus placeholder="What was done..."></textarea></div>',
+  notePhotos=[];notePhotoTarget='visit';
+  const names=staff().map(u=>u.name).concat(helperNames()).concat(contractorsList().map(u=>u.name));
+  openModal({title:'Log visit',body:'<p style="font-size:14px;margin-bottom:10px"><b>'+esc(job.address)+'</b></p>'+
+    '<div class="form-row"><div class="form-group"><label class="form-label">Who</label>'+(own?'<input class="form-input" id="log-worker" list="log-workers" value="'+esc(S.me.name)+'">'+dataList('log-workers',[...new Set(names)]):'<input class="form-input" value="'+esc(S.me.name)+'" disabled>')+'</div>'+
+    '<div class="form-group"><label class="form-label">Day</label><input class="form-input" id="log-date" type="date" max="'+todayStr()+'" value="'+wd()+'"></div></div>'+
+    '<div class="form-group"><label class="form-label">What was done</label><textarea class="form-textarea" id="log-notes" data-focus rows="3" placeholder="Example: fixed the leak under the kitchen sink"></textarea></div>'+
+    '<div class="form-group"><button class="btn btn-outline btn-sm" onclick="pickNotePhotos(\'visit\')">📷 Add photos</button> <span class="muted" id="visit-photo-count"></span></div>',
+    onClose:()=>{if(notePhotoTarget==='visit'){notePhotos=[];notePhotoTarget='';}},
     buttons:[{label:'Cancel',fn:closeModal},{label:'Save',cls:'btn-primary',fn:()=>{
-      const args={id:genId('l_'),date:$('log-date').value||todayStr(),phase:$('log-phase').value,notes:$('log-notes').value.trim()};
-      if(own)args.worker=$('log-worker').value;
-      closeModal();jobOp('logAdd',args);}}]});
+      const text=$('log-notes').value.trim();const files=notePhotos.slice();
+      if(!text&&!files.length){toast('Write what was done, or add a photo.',true);return;}
+      const id=genId('n_'),date=$('log-date').value||todayStr();
+      const worker=own?($('log-worker').value.trim()||S.me.name):S.me.name;
+      const wu=staff().concat(contractorsList()).find(u=>u.name.toLowerCase()===worker.toLowerCase());
+      notePhotos=[];notePhotoTarget='';closeModal();
+      mutate('jobOp',{jobId:job.id,op:'noteAdd',args:{id,text,date,visit:true,worker,hasPhotos:files.length>0}},()=>{(job.crewNotes=job.crewNotes||[]).push({id,text,by:wu?wu.id:S.me.id,byName:wu?wu.name:worker,date,ts:new Date().toISOString(),visit:true});});
+      if(files.length){notePhotos=files;sendNotePhotos(job.id,id);}
+      toast('Visit saved');
+    }}]});
 }
 function toggleComplete(){
   const job=getJob(currentJobId);if(!job)return;
@@ -1688,11 +1864,12 @@ function renderUploads(){
   el.innerHTML=list.map(u=>'<div class="up-row"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(u.name||'Photo')+'</span>'+
     (u.state==='done'?'<span class="ok">✓ Uploaded</span>':u.state==='failed'?'<span class="bad">✕ '+esc(u.error||'Failed')+'</span><button class="btn btn-sm btn-primary" onclick="retryUpload(\''+u.id+'\')">Retry</button>':u.state==='sending'?'<span class="muted">Uploading...</span>':'<span class="muted">Waiting</span>')+'</div>').join('');
 }
-async function viewPhoto(id){
-  const p=(photoCache[currentJobId]||[]).find(x=>x.id===id);if(!p)return;
+async function viewPhoto(id,jobId){
+  const pj=jobId||currentJobId;
+  const p=(photoCache[pj]||[]).find(x=>x.id===id);if(!p)return;
   const meta='<div class="muted" style="margin-top:8px;text-align:center">'+esc(p.userName)+' · '+esc(fmtDate(p.date))+(p.phase?' · '+esc(/^note:/.test(p.phase)?'Crew note':p.phase):'')+(isOwner()&&p.ts&&tsDate(p.ts)!==p.date?' · uploaded '+esc(fmtShort(tsDate(p.ts))):'')+'</div>';
   const buttons=[{label:'Close',cls:'btn-primary',fn:closeModal}];
-  if(isOwner())buttons.unshift({label:'Delete photo',cls:'btn-red',fn:async()=>{if(!confirm('Delete this photo for everyone? It moves to the Drive trash.'))return;closeModal();try{await api('photoDel',{opId:genId('o_'),id});photoCache[currentJobId]=(photoCache[currentJobId]||[]).filter(x=>x.id!==id);S.photoCounts[currentJobId]=photoCache[currentJobId].length;renderPhotos();toast('Photo deleted');}catch(e){toast(e.message,true);}}});
+  if(isOwner())buttons.unshift({label:'Delete photo',cls:'btn-red',fn:async()=>{if(!confirm('Delete this photo for everyone? It moves to the Drive trash.'))return;closeModal();try{await api('photoDel',{opId:genId('o_'),id});photoCache[pj]=(photoCache[pj]||[]).filter(x=>x.id!==id);S.photoCounts[pj]=photoCache[pj].length;renderPhotos();safeRender2();toast('Photo deleted');}catch(e){toast(e.message,true);}}});
   openModal({title:'Photo',body:'<div class="viewer" id="viewer">'+(p.thumb?'<img alt="" style="width:100%;filter:blur(2px)" src="data:image/jpeg;base64,'+p.thumb+'">':'<div class="muted">Loading...</div>')+'</div>'+meta+'<div id="viewer-link" style="text-align:center;margin-top:6px"></div>',buttons});
   try{const d=await api('photoGet',{id},90000);const v=$('viewer');if(v&&modalOpen()){v.innerHTML='<img alt="Job photo" src="data:image/jpeg;base64,'+d.data+'">';if(d.url&&safeUrl(d.url))$('viewer-link').innerHTML='<a href="'+esc(d.url)+'" target="_blank" rel="noopener">Open in Google Drive ↗</a>';}}
   catch(e){const v=$('viewer-link');if(v)v.innerHTML='<span class="muted">Full size photo could not load'+(e.code==='offline'?' (no signal)':'')+'.</span>';}
@@ -1702,24 +1879,33 @@ async function viewPhoto(id){
 function renderTeam(){
   if(!isOwner()){$('team-body').innerHTML='';return;}
   const today=todayStr();const d=teamDate||today;
-  const people=activeUsers().slice().sort((a,b)=>(a.role===b.role?0:a.role==='employee'?-1:1));
-  const jobOpts='<option value="">No house</option>'+listSort(S.jobs.filter(j=>j.status!=='complete')).map(j=>'<option value="'+j.id+'">'+esc(j.address)+'</option>').join('');
-  let h=teamTimeOffCard()+'<div class="section-title">Daily to do lists</div><div class="toolbar no-print" style="justify-content:flex-start"><button class="btn btn-outline" onclick="setTeamDate(\''+addDays(d,-1)+'\')">◀</button><input type="date" class="search-input" style="max-width:170px;flex:none" value="'+d+'" onchange="setTeamDate(this.value)"><button class="btn btn-outline" onclick="setTeamDate(\''+addDays(d,1)+'\')">▶</button>'+(d!==today?'<button class="btn btn-outline" onclick="setTeamDate(\'\')">Today</button>':'')+'<b>'+esc(fmtDay(d))+'</b><span class="muted">Each person sees only their own list.</span></div><div class="team-grid">';
+  const people=staff().slice().sort((a,b)=>(a.role===b.role?0:a.role==='employee'?-1:1));
+  let h=teamTimeOffCard()+'<div class="toolbar" style="margin-bottom:8px"><div class="section-title" style="margin:0">Daily to do lists</div><button class="btn btn-primary" onclick="openTaskModal()">+ Add to do</button></div>'+
+    '<div class="toolbar no-print" style="justify-content:flex-start"><button class="btn btn-outline" onclick="setTeamDate(\''+addDays(d,-1)+'\')">◀</button><input type="date" class="search-input" style="max-width:170px;flex:none" value="'+d+'" onchange="setTeamDate(this.value)"><button class="btn btn-outline" onclick="setTeamDate(\''+addDays(d,1)+'\')">▶</button>'+(d!==today?'<button class="btn btn-outline" onclick="setTeamDate(\'\')">Today</button>':'')+'<b>'+esc(fmtDay(d))+'</b><span class="muted">Each person sees only the to dos he is on.</span></div>';
+  // One row per person: the name on the left and his to dos going across.
+  const card=(box,done,text,sub,edit)=>'<div class="tcard'+(done?' done':'')+'">'+box+'<div class="cl-main"><div class="cl-text">'+text+'</div><div class="cl-sub">'+sub+'</div></div>'+(edit||'')+'</div>';
   people.forEach(u=>{
-    const mine=S.tasks.filter(t=>t.assigneeId===u.id);
+    const mine=S.tasks.filter(t=>taskIds(t).includes(u.id));
     const late=d===today?mine.filter(t=>!t.done&&t.date<today):[];
     const day=mine.filter(t=>t.date===d).sort(byTime);
     const tix=[];S.jobs.forEach(j=>(j.tickets||[]).forEach(t=>{if(t.assignee===u.id&&(t.date===d||(d===today&&!t.done&&t.date&&t.date<today)))tix.push({j,t});}));
-    const items=[];S.jobs.forEach(j=>{if(j.status==='complete')return;(j.checklist||[]).forEach(it=>{if(it.assignee===u.id&&(it.due===d||(d===today&&it.due&&it.due<today&&itemDone(it)<(Number(it.qty)||1))))items.push({j,it});});});
-    const open=day.filter(t=>!t.done).length+late.length;
-    h+='<div class="person-card"><div class="person-name"><span>'+esc(u.name)+(u.role==='owner'?' <span class="chip chip-grey">owner</span>':'')+timeOffOn(u.id,d).map(r=>' <span class="chip chip-blue">🌴 '+esc(toChipText(r))+'</span>').join('')+'</span><span class="muted">'+open+' open</span></div>'+
-      late.map(t=>taskRow(t,true)).join('')+day.map(t=>taskRow(t,true)).join('')+
-      items.map(x=>'<div class="cl-row'+(itemDone(x.it)>=(Number(x.it.qty)||1)?' done':'')+'"><div class="cl-box'+(itemDone(x.it)>=(Number(x.it.qty)||1)?' on':'')+'" style="cursor:default">'+(itemDone(x.it)>=(Number(x.it.qty)||1)?'✓':'')+'</div><div class="cl-main"><div class="cl-text">'+esc(x.it.text)+'</div><div class="cl-sub"><span class="house-link" onclick="openDetail(\''+x.j.id+'\')">'+esc(x.j.address)+'</span><span class="chip chip-grey">house checklist</span>'+(x.it.due<today&&itemDone(x.it)<(Number(x.it.qty)||1)?'<span class="chip chip-red">past due</span>':'')+'</div></div></div>').join('')+
-      tix.map(x=>'<div class="cl-row'+(x.t.done?' done':'')+'"><div class="cl-box'+(x.t.done?' on':'')+'" style="cursor:default">'+(x.t.done?'✓':'')+'</div><div class="cl-main"><div class="cl-text">'+esc(x.t.text)+'</div><div class="cl-sub"><span class="house-link" onclick="openDetail(\''+x.j.id+'\')">'+esc(x.j.address)+'</span><span class="chip chip-grey">🛠 warranty'+(x.t.time?' · '+esc(fmtTime(x.t.time)):'')+'</span>'+(!x.t.done&&x.t.date<today?'<span class="chip chip-red">past due</span>':'')+'</div></div></div>').join('')+
-      (!late.length&&!day.length&&!items.length&&!tix.length?'<div class="muted" style="padding:6px 0">Nothing assigned for this day.</div>':'')+
-      '<div class="add-row"><input class="form-input" id="tt-'+u.id+'" placeholder="Add a to do for '+esc(u.name)+'..." onkeydown="if(event.key===\'Enter\')addTask(\''+u.id+'\')"><select class="form-select" id="tj-'+u.id+'" style="max-width:150px">'+jobOpts+'</select><input class="form-input" type="time" id="tm-'+u.id+'" title="Time (optional)" aria-label="Time (optional)" style="max-width:118px;min-width:100px;flex:none"><button class="btn btn-primary" onclick="addTask(\''+u.id+'\')">Add</button></div></div>';
+    const items=[];S.jobs.forEach(j=>{if(j.status==='complete')return;(j.checklist||[]).forEach(it=>{if(itemIds(it).includes(u.id)&&(it.due===d||(d===today&&it.due&&it.due<today&&!itemFinished(it))))items.push({j,it});});});
+    const off=timeOffOn(u.id,d);
+    const n=late.length+day.length+items.length+tix.length;
+    if(u.role==='owner'&&!n&&!off.length)return; // owners only get a row on days something is theirs
+    const open=day.filter(t=>!t.done).length+late.length+items.filter(x=>!itemFinished(x.it)).length+tix.filter(x=>!x.t.done).length;
+    h+='<div class="trow"><div class="trow-name">'+esc(u.name)+'<small>'+open+' open</small>'+off.map(r=>'<span class="chip chip-blue">🌴 '+esc(toChipText(r))+'</span>').join('')+'</div><div class="trow-items">';
+    h+=late.concat(day).map(t=>{const job=t.jobId?getJob(t.jobId):null;const others=taskIds(t).filter(x=>x!==u.id);
+      return card('<div class="cl-box'+(t.done?' on':'')+'" role="checkbox" aria-checked="'+!!t.done+'" onclick="toggleTask(\''+t.id+'\')">'+(t.done?'✓':'')+'</div>',t.done,esc(t.text),
+        (job?'<span class="house-link" onclick="openDetail(\''+job.id+'\')">'+esc(job.address)+'</span>':'')+(others.length?'<span>with '+esc(others.map(userName).join(', '))+'</span>':'')+(t.time?'<span class="chip chip-grey">🕘 '+esc(fmtTime(t.time))+'</span>':'')+
+        (t.date<today&&!t.done?'<span class="chip chip-red">from '+esc(fmtShort(t.date))+'</span>':'')+(t.done?'<span>Done'+(t.doneByName?' by '+esc(t.doneByName):'')+'</span>':'')+(t.done&&t.doneNote?'<div class="item-done-note">'+esc(t.doneNote)+'</div>':''),
+        '<button class="icon-btn" title="Edit" onclick="openTaskModal(\''+t.id+'\')">✎</button>');}).join('');
+    h+=items.map(x=>{const done=itemFinished(x.it);const others=itemIds(x.it).filter(y=>y!==u.id);
+      return card('<div class="cl-box'+(done?' on':'')+'" style="cursor:default">'+(done?'✓':'')+'</div>',done,esc(x.it.text),'<span class="house-link" onclick="openDetail(\''+x.j.id+'\')">'+esc(x.j.address)+'</span><span class="chip chip-grey">house to do</span>'+(others.length?'<span>with '+esc(others.map(userName).join(', '))+'</span>':'')+(x.it.due<today&&!done?'<span class="chip chip-red">past due</span>':''));}).join('');
+    h+=tix.map(x=>card('<div class="cl-box'+(x.t.done?' on':'')+'" style="cursor:default">'+(x.t.done?'✓':'')+'</div>',x.t.done,esc(x.t.text),'<span class="house-link" onclick="openDetail(\''+x.j.id+'\')">'+esc(x.j.address)+'</span><span class="chip chip-grey">🛠 warranty'+(x.t.time?' · '+esc(fmtTime(x.t.time)):'')+'</span>'+(!x.t.done&&x.t.date<today?'<span class="chip chip-red">past due</span>':''))).join('');
+    if(!n)h+='<div class="muted" style="padding:6px 0">Nothing for this day.</div>';
+    h+='</div></div>';
   });
-  h+='</div>';
   h+='<div class="section-title">Team and PINs</div><div class="list-card">'+S.users.map(u=>'<div class="user-row"><div style="flex:1;min-width:140px"><b>'+esc(u.name)+'</b> <span class="chip chip-grey">'+esc(u.role)+'</span> '+(u.active?(u.hasPin?'<span class="chip chip-blue">PIN set</span>':'<span class="chip chip-amber">needs a PIN</span>'):'<span class="chip chip-red">turned off</span>')+'</div><button class="btn btn-outline btn-sm" onclick="openPinModal(\''+u.id+'\')">'+(u.hasPin?'Change PIN':'Set PIN')+'</button>'+(u.id===S.me.id?'':'<button class="btn btn-outline btn-sm" onclick="setUserActive(\''+u.id+'\','+(!u.active)+')">'+(u.active?'Turn off':'Turn back on')+'</button>')+'</div>').join('')+
     '<div class="add-row" style="margin:8px 0"><button class="btn btn-primary" onclick="openAddUserModal()">+ Add a person</button></div><div class="form-hint" style="padding-bottom:8px">Changing a PIN or turning someone off logs their phone out right away. Use that for a lost phone or when someone leaves.</div></div>';
   h+='<div class="section-title">Settings</div><div class="list-card" style="padding:12px"><div class="form-group"><label class="form-label">Starter checklist for new houses (one item per line)</label><textarea class="form-textarea" id="set-template" oninput="this.dataset.dirty=1" style="min-height:170px">'+esc((S.settings.checklistTemplate||[]).join('\n'))+'</textarea><div class="form-hint">Changing this only affects houses added from now on. Inspections are tracked in their own section, so they do not need to be on this list.</div></div><button class="btn btn-primary" onclick="saveTemplate()">Save starter checklist</button></div>'+
@@ -1751,23 +1937,25 @@ function openGroupModal(i){
       const to={builder:$('gp-builder').value.trim(),neighborhood:$('gp-hood').value.trim()};
       closeModal();mutate('groupEdit',{from:{builder:g.builder,neighborhood:g.hood},to}).then(ok=>{if(ok)toast('Group updated');});}}]});
 }
-function addTask(uid){
-  const el=$('tt-'+uid);const text=el.value.trim();if(!text)return;
-  const task={id:genId('t_'),assigneeId:uid,date:teamDate||todayStr(),text,jobId:$('tj-'+uid).value,time:$('tm-'+uid)?$('tm-'+uid).value:''};el.value='';
-  mutate('taskAdd',{task},()=>{S.tasks.push(Object.assign({done:false,doneDate:'',doneByName:''},task));});
-}
+// Add or change a to do: what, house, day, and the guys going. No time: times are for service calls.
 function openTaskModal(id){
-  const t=S.tasks.find(x=>x.id===id);if(!t)return;
-  openModal({title:'Edit to do',body:
-    '<div class="form-group"><label class="form-label">To do</label><input class="form-input" id="tk-text" value="'+esc(t.text)+'"></div>'+
-    '<div class="form-row"><div class="form-group"><label class="form-label">For</label><select class="form-select" id="tk-user">'+userOptions(t.assigneeId)+'</select></div><div class="form-group"><label class="form-label">Day</label><input class="form-input" id="tk-date" type="date" value="'+esc(t.date)+'"></div></div>'+
-    '<div class="form-group"><label class="form-label">Time (optional)</label><input class="form-input" id="tk-time" type="time" value="'+esc(t.time||'')+'"></div>'+
-    '<div class="form-group"><label class="form-label">House (optional)</label><select class="form-select" id="tk-job"><option value="">No house</option>'+S.jobs.filter(j=>j.status!=='complete'||j.id===t.jobId).map(j=>'<option value="'+j.id+'"'+(j.id===t.jobId?' selected':'')+'>'+esc(j.address)+'</option>').join('')+'</select></div>'+
-    (t.done?'<div class="form-hint">Done '+esc(fmtDate(t.doneDate))+(t.doneByName?' by '+esc(t.doneByName):'')+'.</div>':''),
-    buttons:[{label:'Delete',cls:'btn-red',fn:()=>{if(!confirm('Delete this to do?'))return;closeModal();mutate('taskEdit',{id,remove:true},()=>{S.tasks=S.tasks.filter(x=>x.id!==id);});}},{label:'Cancel',fn:closeModal},{label:'Save',cls:'btn-primary',fn:()=>{
-      const p={id,text:$('tk-text').value.trim(),assigneeId:$('tk-user').value,date:$('tk-date').value,jobId:$('tk-job').value,time:$('tk-time').value};
+  const t=id?S.tasks.find(x=>x.id===id):null;if(id&&!t)return;
+  const cur=t?taskIds(t):[];
+  openModal({title:t?'Edit to do':'Add to do',body:
+    '<div class="form-group"><label class="form-label">What needs to be done</label><input class="form-input" id="tk-text" data-focus value="'+esc(t?t.text:'')+'" placeholder="Example: Set master tub"></div>'+
+    '<div class="form-group"><label class="form-label">House</label><select class="form-select" id="tk-job"><option value="">No house</option>'+listSort(S.jobs.filter(j=>j.status!=='complete'||(t&&j.id===t.jobId))).map(j=>'<option value="'+j.id+'"'+(t&&j.id===t.jobId?' selected':'')+'>'+esc(j.address)+'</option>').join('')+'</select></div>'+
+    '<div class="form-group"><label class="form-label">Day</label><input class="form-input" id="tk-date" type="date" value="'+esc(t?t.date:(teamDate||todayStr()))+'"></div>'+
+    '<div class="form-group"><label class="form-label">Who\'s going (tap to pick, tap again to take off)</label>'+peoplePicker(cur)+'</div>'+
+    (t&&t.time?'<div class="form-hint">This one has a time: '+esc(fmtTime(t.time))+'.</div>':'')+
+    (t&&t.done?'<div class="form-hint">Done '+esc(fmtDate(t.doneDate))+(t.doneByName?' by '+esc(t.doneByName):'')+(t.doneNote?': '+esc(t.doneNote):'')+'.</div>':''),
+    buttons:(t?[{label:'Delete',cls:'btn-red',fn:()=>{if(!confirm('Delete this to do?'))return;closeModal();mutate('taskEdit',{id,remove:true},()=>{S.tasks=S.tasks.filter(x=>x.id!==id);});}}]:[]).concat([{label:'Cancel',fn:closeModal},{label:'Save',cls:'btn-primary',fn:()=>{
+      const p={text:$('tk-text').value.trim(),assigneeIds:pickedWho(),date:$('tk-date').value,jobId:$('tk-job').value};
       if(!p.text||!p.date){toast('A to do needs words and a day.',true);return;}
-      closeModal();mutate('taskEdit',p,()=>{Object.assign(t,p);});}}]});
+      if(!p.assigneeIds.length){toast('Pick who is going.',true);return;}
+      closeModal();
+      if(t)mutate('taskEdit',Object.assign({id},p),()=>{Object.assign(t,p,{assigneeId:p.assigneeIds[0]});});
+      else{const task=Object.assign({id:genId('t_'),assigneeId:p.assigneeIds[0]},p);mutate('taskAdd',{task},()=>{S.tasks.push(Object.assign({done:false,doneDate:'',doneByName:'',doneNote:''},task));});}
+    }}])});
 }
 function openPinModal(uid){
   const u=S.users.find(x=>x.id===uid);if(!u)return;
@@ -1780,7 +1968,7 @@ function openPinModal(uid){
 }
 function setUserActive(uid,on){const u=S.users.find(x=>x.id===uid);if(!u)return;if(!on&&!confirm('Turn off '+u.name+'? Their phone will be logged out and they cannot log back in until you turn them on again.'))return;mutate('userEdit',{userId:uid,active:on});}
 function openAddUserModal(){
-  openModal({title:'Add a person',body:'<div class="form-group"><label class="form-label">Name</label><input class="form-input" id="nu-name" data-focus></div><div class="form-row"><div class="form-group"><label class="form-label">Role</label><select class="form-select" id="nu-role"><option value="employee">Employee</option><option value="owner">Owner (sees everything)</option></select></div><div class="form-group"><label class="form-label">PIN (4 to 8 numbers)</label><input class="form-input" id="nu-pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div></div>',
+  openModal({title:'Add a person',body:'<div class="form-group"><label class="form-label">Name</label><input class="form-input" id="nu-name" data-focus></div><div class="form-row"><div class="form-group"><label class="form-label">Role</label><select class="form-select" id="nu-role"><option value="employee">Employee</option><option value="contractor">Contractor (only his jobs and weekly reports)</option><option value="owner">Owner (sees everything)</option></select></div><div class="form-group"><label class="form-label">PIN (4 to 8 numbers)</label><input class="form-input" id="nu-pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div></div>',
     buttons:[{label:'Cancel',fn:closeModal},{label:'Add',cls:'btn-primary',fn:()=>{
       const name=$('nu-name').value.trim(),pin=$('nu-pin').value.trim(),role=$('nu-role').value;
       if(!name){toast('Enter a name.',true);return;}
@@ -1819,7 +2007,7 @@ function toSetType(k){
 function openTimeOffModal(forUser){
   const own=isOwner(),start=addDays(todayStr(),1);
   openModal({title:own?'Add time off':'Request time off',body:
-    (own?'<div class="form-group"><label class="form-label">Who</label><select class="form-select" id="to-user">'+activeUsers().map(u=>'<option value="'+esc(u.id)+'"'+(u.id===(forUser||S.me.id)?' selected':'')+'>'+esc(u.name)+'</option>').join('')+'</select></div>':'')+
+    (own?'<div class="form-group"><label class="form-label">Who</label><select class="form-select" id="to-user">'+staff().map(u=>'<option value="'+esc(u.id)+'"'+(u.id===(forUser||S.me.id)?' selected':'')+'>'+esc(u.name)+'</option>').join('')+'</select></div>':'')+
     '<div class="form-group"><label class="form-label">What do you need?</label><div class="seg" id="to-type" data-k="full" style="display:flex">'+TO_TYPES.map(t=>'<button type="button" data-k="'+t[0]+'" class="'+(t[0]==='full'?'on':'')+'" style="flex:1;font-size:14px;padding:9px 6px" onclick="toSetType(\''+t[0]+'\')">'+t[1]+'</button>').join('')+'</div></div>'+
     '<div class="form-row"><div class="form-group"><label class="form-label">Day</label><input class="form-input" id="to-start" type="date" value="'+start+'" onchange="if($(\'to-end\').value<this.value)$(\'to-end\').value=this.value"></div>'+
     '<div class="form-group" id="to-end-row"><label class="form-label">Last day off</label><input class="form-input" id="to-end" type="date" value="'+start+'"><div class="form-hint">Same day if it is only one day.</div></div>'+
@@ -1992,6 +2180,433 @@ function exportReport(){
   a.download='crown-elite-'+R.view+'-'+R.from+'-to-'+R.to+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
 }
 
+// ---------- Top of the main page: each guy's own to dos, or everyone's for the owners
+function renderInspTop(){
+  const el=$('insp-top');if(!el)return;
+  const today=todayStr();
+  if(!isOwner()){
+    const items=myListItems().filter(x=>(!x.done&&(!x.date||x.date<=today))||(x.done&&x.doneDate===today));
+    const row=x=>x.type==='task'?taskRow(x.task,false):x.type==='ticket'?ticketRow(x.job,x.ticket,true):checklistRow(x.job,x.item,true);
+    el.innerHTML='<div class="list-card"><div class="list-head">📝 Your to dos<span>'+items.filter(x=>!x.done).length+' open</span></div>'+
+      (items.map(row).join('')||'<div class="muted" style="padding:8px 0 10px">Nothing on your list for today.</div>')+'</div>';
+    return;
+  }
+  // Owners: a short list of today's to dos for everyone, by person.
+  let h='';
+  staff().forEach(u=>{
+    const ts=S.tasks.filter(t=>taskIds(t).includes(u.id)&&(t.date===today||(!t.done&&t.date<today)));
+    const its=[];S.jobs.forEach(j=>{if(j.status==='complete')return;(j.checklist||[]).forEach(it=>{if(itemIds(it).includes(u.id)&&(it.due===today||(it.due&&it.due<today&&!itemFinished(it))))its.push({j,it});});});
+    if(!ts.length&&!its.length)return;
+    const open=ts.filter(t=>!t.done).length+its.filter(x=>!itemFinished(x.it)).length;
+    h+='<div class="tperson"><div class="tperson-name"><span>'+esc(u.name)+'</span><span class="muted">'+open+' open</span></div>'+
+      ts.map(t=>{const job=t.jobId?getJob(t.jobId):null;return '<div class="tline'+(t.done?' done':'')+'">'+(t.done?'✓':'•')+' '+esc(t.text)+(job?' <span class="house-link" onclick="openDetail(\''+job.id+'\')">'+esc(job.address)+'</span>':'')+(t.date<today&&!t.done?' <span class="chip chip-red">from '+esc(fmtShort(t.date))+'</span>':'')+'</div>';}).join('')+
+      its.map(x=>{const done=itemFinished(x.it);return '<div class="tline'+(done?' done':'')+'">'+(done?'✓':'•')+' '+esc(x.it.text)+' <span class="house-link" onclick="openDetail(\''+x.j.id+'\')">'+esc(x.j.address)+'</span></div>';}).join('')+'</div>';
+  });
+  el.innerHTML='<div class="list-card today-card"><div class="list-head">📝 Today · everyone\'s to dos<button class="btn btn-outline btn-sm" onclick="switchTab(\'team\')">Open to do lists</button></div>'+(h||'<div class="muted" style="padding:8px 0 10px">No to dos for today yet.</div>')+'</div>';
+}
+
+// ---------- Language for the contractor screens (English or Spanish, picked on each phone)
+let lang=lsGet('pjt_lang')||'en';
+function setLang(l){lang=l;lsSet('pjt_lang',l);if(modalOpen())closeModal();render();}
+const ES={
+  'My jobs':'Mis trabajos','Weekly report':'Reporte semanal','Sync':'Actualizar','Today':'Hoy','Tomorrow':'Mañana',
+  'Directions':'Cómo llegar','Blueprints':'Planos','Note from the office':'Nota de la oficina','Your notes and pictures':'Tus notas y fotos',
+  'Write a note':'Escribe una nota','Add photos':'Agregar fotos','Save note':'Guardar nota','No jobs sent to you right now.':'No tienes trabajos por ahora.',
+  'Earlier':'Antes','Your check is ready to be picked up at the office.':'Tu cheque está listo para recoger en la oficina.','Week of':'Semana del',
+  'This week':'Esta semana','Last week':'Semana pasada','Due Friday morning':'Se entrega el viernes en la mañana',
+  'Take a picture':'Tomar foto','Fill it out':'Llenarlo','Tap to take a picture of your paper report':'Toca aquí para tomar foto de tu reporte en papel',
+  'You can add more than one page':'Puedes agregar más de una página','Turn in report':'Entregar reporte','Turned in':'Entregado',
+  'You can still change it until the check is ready.':'Todavía lo puedes cambiar hasta que el cheque esté listo.',
+  'From your jobs this week':'De tus trabajos de esta semana','Phase':'Fase','Ground and sewer':'Ground y drenaje','Top out':'Top out','Trim':'Trim',
+  'How many':'Cuántos','Plumbing fixtures':'Muebles de baño (fixtures)','Which ones (optional)':'Cuáles (opcional)','Gas openings':'Salidas de gas',
+  'Extras':'Extras','What was it':'Qué fue','Add extra':'Agregar extra','Add another address':'Agregar otra dirección','Job address':'Dirección del trabajo',
+  'Notes (optional)':'Notas (opcional)','Remove':'Quitar','Report turned in. Thank you!':'Reporte entregado. ¡Gracias!',
+  'Pictures':'Fotos','Uploading...':'Subiendo...','Upload failed':'No se subió','Try again':'Intentar otra vez',
+  'Pick the phase for each address.':'Escoge la fase de cada dirección.','Add at least one address.':'Agrega por lo menos una dirección.',
+  'This week is done and the check is ready.':'Esta semana ya está cerrada y el cheque está listo.',
+  'Log out':'Salir','Close':'Cerrar','Language':'Idioma','Logged in as':'Conectado como',
+  'Only you and the office can see this.':'Solo tú y la oficina pueden ver esto.','Note':'Nota','Open':'Abrir','Photo':'Foto','File':'Archivo',
+  'Plan':'Plano','Floor plan':'Plano de piso','Foundation':'Cimentación','Plumbing fixtures plan':'Plano de muebles de baño','Site utility':'Servicios del lote','Other':'Otro',
+  'Not turned in yet':'Todavía no lo entregas','No address':'Sin dirección','Type the address':'Escribe la dirección','remove':'quitar',
+  'Your notes':'Tus notas','Office':'Oficina','Note saved':'Nota guardada','No signal. It will send when you are back online.':'Sin señal. Se manda cuando regrese la señal.'
+};
+function T(s){return lang==='es'&&ES[s]?ES[s]:s;}
+function langSwitch(){return '<span class="lang-switch"><button class="'+(lang==='en'?'on':'')+'" onclick="setLang(\'en\')">English</button><button class="'+(lang==='es'?'on':'')+'" onclick="setLang(\'es\')">Español</button></span>';}
+function fmtDayL(d){if(!d)return '';const dt=new Date(d+'T00:00:00');if(isNaN(dt))return d;return dt.toLocaleDateString(lang==='es'?'es-MX':'en-US',{weekday:'short',month:'short',day:'numeric'});}
+function fmtShortL(d){if(!d)return '';const dt=new Date(d+'T00:00:00');if(isNaN(dt))return d;return dt.toLocaleDateString(lang==='es'?'es-MX':'en-US',{month:'short',day:'numeric'});}
+
+// ---------- Contractors (shared)
+const C_PHASES={ground:'Ground and sewer',topout:'Top out',trim:'Trim'};
+function money(n){return '$'+(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function crepWaiting(){if(!isOwner())return 0;const w=weekStart(todayStr()),lw=addDays(w,-7);return (S.creports||[]).filter(r=>r.status==='submitted'&&(r.week===w||r.week===lw)).length;}
+function cjDayLabel(d){const t=todayStr();return d===t?T('Today')+' · '+fmtDayL(d):d===addDays(t,1)?T('Tomorrow')+' · '+fmtDayL(d):fmtDayL(d);}
+function planLabel(p){const t=PLAN_TYPES.find(x=>x[0]===p.type);const base=t?(t[0]==='fixtures'?T('Plumbing fixtures plan'):T(t[1])):T('Plan');return p.type==='other'&&p.name?p.name:base+(p.name?' ('+p.name+')':'');}
+function fileBtn(f,target,targetId){
+  const icon=f.mime==='application/pdf'?'📄':'📷';
+  const label=icon+' '+esc(f.name||T('File'));
+  return f.url&&safeUrl(f.url)?'<a class="btn btn-outline btn-sm" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+label+'</a>':'<button class="btn btn-outline btn-sm" onclick="openCjFile(\''+target+'\',\''+targetId+'\',\''+f.id+'\')">'+label+'</button>';
+}
+async function openCjFile(target,targetId,id){
+  const w=window.open('','_blank');
+  toast(T('Open')+'...');
+  try{
+    const d=await api('cjFileGet',{target,targetId,id},180000);
+    const bin=atob(d.data);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([arr],{type:d.mime||'application/octet-stream'}));
+    if(w&&!w.closed)w.location.href=url;else openModal({title:d.name||T('File'),body:'<a class="btn btn-primary" href="'+url+'" target="_blank" rel="noopener">'+T('Open')+'</a>',buttons:[{label:T('Close'),fn:closeModal}]});
+  }catch(e){if(w&&!w.closed)w.close();toast(e.code==='offline'?T('No signal. It will send when you are back online.'):e.message,true);}
+}
+async function cjOpenPlan(jobId,id){
+  const w=window.open('','_blank');
+  try{
+    const d=await api('planGet',{jobId,id},180000);
+    const bin=atob(d.data);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([arr],{type:'application/pdf'}));
+    if(w&&!w.closed)w.location.href=url;else openModal({title:T('Blueprints'),body:'<a class="btn btn-primary" href="'+url+'" target="_blank" rel="noopener">'+T('Open')+'</a>',buttons:[{label:T('Close'),fn:closeModal}]});
+  }catch(e){if(w&&!w.closed)w.close();toast(e.message,true);}
+}
+function planBtnFor(cj,p){
+  return p.url&&safeUrl(p.url)?'<a class="btn btn-outline" href="'+esc(p.url)+'" target="_blank" rel="noopener">📄 '+esc(planLabel(p))+'</a>':'<button class="btn btn-outline" onclick="cjOpenPlan(\''+cj.jobId+'\',\''+p.id+'\')">📄 '+esc(planLabel(p))+'</button>';
+}
+
+// File uploads for contractor jobs and reports (photos are made smaller first, PDFs go as they are)
+const cjUploads=[];let cjUploading=false,cjPick=null;
+function pickCjFiles(target,targetId,pdfToo){
+  cjPick={target,targetId};
+  const i=$('cj-file-input');i.accept=pdfToo?'image/*,application/pdf':'image/*';i.value='';i.click();
+}
+function cjFilesPicked(input){
+  if(!cjPick)return;
+  const pick=cjPick;cjPick=null;
+  if(pick.before){pick.before().then(id=>{if(id)queueCj('report',id,[...input.files]);});return;}
+  queueCj(pick.target,pick.targetId,[...input.files]);
+}
+function queueCj(target,targetId,files){
+  files.slice(0,12).forEach(f=>cjUploads.push({id:genId('cf_'),target,targetId,file:f,name:f.name,state:'waiting'}));
+  render();runCjUploads();
+}
+async function runCjUploads(){
+  if(cjUploading)return;cjUploading=true;
+  for(;;){
+    const u=cjUploads.find(x=>x.state==='waiting');if(!u)break;
+    u.state='sending';safeRender();
+    try{
+      if(!u.data){
+        if(u.file.type==='application/pdf'||/\.pdf$/i.test(u.file.name))u.data=await readB64(u.file);
+        else{const img=await loadImage(u.file);u.data=shrink(img,1800,0.75);}
+      }
+      const d=await api('cjUpload',{file:{id:u.id,target:u.target,targetId:u.targetId,name:u.name},data:u.data},600000);
+      u.state='done';u.data=null;u.file=null;applyResponse(d);saveCache();
+    }catch(e){u.state='failed';u.error=e.code==='offline'?T('No signal. It will send when you are back online.'):(e.message==='bad image'?'This photo type cannot be read.':e.message);toast(T('Upload failed')+': '+u.error,true);if(e.code==='auth'){cjUploading=false;authLost(e.message);return;}}
+    safeRender();
+  }
+  cjUploading=false;
+}
+function cjUploadRows(target,targetId){
+  return cjUploads.filter(u=>u.target===target&&u.targetId===targetId&&u.state!=='done').map(u=>'<div class="up-row"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(u.name||T('Photo'))+'</span>'+
+    (u.state==='failed'?'<span class="bad">✕ '+esc(u.error||T('Upload failed'))+'</span><button class="btn btn-sm btn-primary" onclick="retryCj(\''+u.id+'\')">'+T('Try again')+'</button>':'<span class="muted">'+T('Uploading...')+'</span>')+'</div>').join('');
+}
+function retryCj(id){const u=cjUploads.find(x=>x.id===id);if(u){u.state='waiting';render();runCjUploads();}}
+
+// ---------- Contractor: My jobs
+function renderCJobs(){
+  const today=todayStr();
+  let h='<div class="toolbar" style="margin-bottom:10px"><div class="section-title" style="margin:0">'+T('My jobs')+'</div>'+langSwitch()+'</div>';
+  const ready=(S.creports||[]).filter(r=>r.status==='ready'&&r.readyDate>=addDays(today,-10)).sort((a,b)=>a.week<b.week?1:-1)[0];
+  if(ready)h+='<div class="paid-banner">✅ '+T('Your check is ready to be picked up at the office.')+'<small>'+T('Week of')+' '+esc(fmtShortL(ready.week))+(ready.ownerNote?' · '+esc(ready.ownerNote):'')+'</small></div>';
+  const list=(S.cjobs||[]).slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  const now=list.filter(c=>c.date>=today),past=list.filter(c=>c.date<today).reverse();
+  h+=now.map(c=>cjCard(c,true)).join('')||'<div class="empty-state">'+T('No jobs sent to you right now.')+'</div>';
+  if(past.length)h+='<details class="qsec"><summary>'+T('Earlier')+'<span class="qn">'+past.length+'</span></summary><div class="qbody">'+past.map(c=>cjCard(c,false)).join('')+'</div></details>';
+  h+='<div class="muted" style="text-align:center;margin-top:10px">'+T('Only you and the office can see this.')+'</div>';
+  const keep={};document.querySelectorAll('#cjobs-body textarea').forEach(t=>{if(t.value)keep[t.id]=t.value;});
+  $('cjobs-body').innerHTML=h;
+  Object.keys(keep).forEach(id=>{const el=$(id);if(el)el.value=keep[id];});
+}
+function cjCard(c,full){
+  const mine=c.files.filter(f=>f.by===S.me.id),office=c.files.filter(f=>f.by!==S.me.id);
+  let h='<div class="cj-card"><div class="cj-day">'+esc(cjDayLabel(c.date))+'</div><div class="cj-addr">'+esc(c.address)+'</div>'+(c.city?'<div class="muted">'+esc([cityFull(c.city),c.zip].filter(Boolean).join(' '))+'</div>':'');
+  h+='<div class="cj-btns"><a class="btn btn-primary" href="'+esc(mapsUrl(c))+'" target="_blank" rel="noopener">📍 '+T('Directions')+'</a>'+c.plans.map(p=>planBtnFor(c,p)).join('')+office.map(f=>fileBtn(f,'job',c.id)).join('')+'</div>';
+  if(c.notes)h+='<div class="cj-note"><b>'+T('Note from the office')+':</b> '+esc(c.notes)+'</div>';
+  if(!full)return h+'</div>';
+  h+='<div class="svc-sub">'+T('Your notes and pictures')+'</div>';
+  h+=c.replies.map(n=>'<div class="svc-note"><b>'+esc(n.by===S.me.id?S.me.name:T('Office')+' ('+n.byName+')')+'</b> · '+esc(fmtShortL(n.date))+': '+esc(n.text)+(n.by===S.me.id?' <a href="#" style="color:var(--ink-faint)" onclick="delCjNote(\''+c.id+'\',\''+n.id+'\');return false">'+T('remove')+'</a>':'')+'</div>').join('');
+  if(mine.length)h+='<div class="svc-files">'+mine.map(f=>fileBtn(f,'job',c.id)).join('')+'</div>';
+  h+=cjUploadRows('job',c.id);
+  h+='<div class="note-add" style="margin-top:8px"><textarea class="form-textarea" id="cjn-'+c.id+'" rows="2" placeholder="'+T('Write a note')+'"></textarea><div class="note-add-btns"><button class="btn btn-outline btn-sm" onclick="pickCjFiles(\'job\',\''+c.id+'\',false)">📷 '+T('Add photos')+'</button><button class="btn btn-primary btn-sm" style="margin-left:auto" onclick="addCjNote(\''+c.id+'\')">'+T('Save note')+'</button></div></div>';
+  return h+'</div>';
+}
+function addCjNote(id){
+  const el=$('cjn-'+id);const text=el?el.value.trim():'';if(!text)return;
+  const c=S.cjobs.find(x=>x.id===id);if(!c)return;el.value='';
+  const noteId=genId('cn_');
+  mutate('cjNote',{id,text,noteId},()=>{c.replies.push({id:noteId,text,date:todayStr(),by:S.me.id,byName:S.me.name});});
+  toast(T('Note saved'));
+}
+function delCjNote(id,noteId){
+  const c=S.cjobs.find(x=>x.id===id);if(!c||!confirm(T('Remove')+'?'))return;
+  mutate('cjNote',{id,noteId,remove:true},()=>{c.replies=c.replies.filter(n=>n.id!==noteId);});
+}
+
+// ---------- Contractor: Weekly report (take a picture of the paper report, or fill it in)
+const CR={week:'',mode:'',drafts:{}};
+function crWeek(){return CR.week||weekStart(todayStr());}
+function crReport(week){return (S.creports||[]).find(r=>r.week===week&&r.contractorId===S.me.id);}
+function crDraft(week){
+  if(CR.drafts[week])return CR.drafts[week];
+  const r=crReport(week);
+  let homes=r&&r.homes.length?JSON.parse(JSON.stringify(r.homes)):[];
+  // The houses from his jobs that week are already listed.
+  const end=addDays(week,6);
+  (S.cjobs||[]).filter(c=>c.date>=week&&c.date<=end).sort((a,b)=>a.date<b.date?-1:1).forEach(c=>{
+    if(homes.some(h=>(c.jobId&&h.jobId===c.jobId)||h.address.toUpperCase()===c.address.toUpperCase()))return;
+    homes.push({id:genId('h_'),jobId:c.jobId,address:c.address,fromJob:true,phase:'',fix:'',fixDesc:'',gas:'',extras:[]});
+  });
+  if(!homes.length)homes.push({id:genId('h_'),jobId:'',address:'',phase:'',fix:'',fixDesc:'',gas:'',extras:[]});
+  homes.forEach(h=>{if(!h.extras.length)h.extras.push({id:genId('x_'),n:'',desc:''});});
+  return CR.drafts[week]={homes,notes:r?r.notes:''};
+}
+function crSet(el){
+  const d=crDraft(crWeek());const h=d.homes.find(x=>x.id===el.dataset.h);
+  if(el.dataset.f==='notes'){d.notes=el.value;return;}
+  if(!h)return;
+  if(el.dataset.x){const x=h.extras.find(y=>y.id===el.dataset.x);if(x)x[el.dataset.f]=el.value;return;}
+  h[el.dataset.f]=el.value;
+}
+function crPhase(hid,ph){const h=crDraft(crWeek()).homes.find(x=>x.id===hid);if(h){h.phase=ph;render();}}
+function crAddExtra(hid){const h=crDraft(crWeek()).homes.find(x=>x.id===hid);if(h){h.extras.push({id:genId('x_'),n:'',desc:''});render();}}
+function crAddHome(){crDraft(crWeek()).homes.push({id:genId('h_'),jobId:'',address:'',phase:'',fix:'',fixDesc:'',gas:'',extras:[{id:genId('x_'),n:'',desc:''}]});render();}
+function crDelHome(hid){const d=crDraft(crWeek());d.homes=d.homes.filter(x=>x.id!==hid);render();}
+function crSetWeek(w){CR.week=w;render();}
+function crSetMode(m){CR.mode=m;render();}
+function renderCReport(){
+  const thisW=weekStart(todayStr()),lastW=addDays(thisW,-7),week=crWeek();
+  const r=crReport(week);
+  const locked=r&&r.status==='ready';
+  const mode=CR.mode||(r&&r.files.length&&!r.homes.length?'photo':'fill');
+  let h='<div class="toolbar" style="margin-bottom:10px"><div class="section-title" style="margin:0">'+T('Weekly report')+'</div>'+langSwitch()+'</div>';
+  h+='<div class="seg" style="display:inline-flex;margin-bottom:6px"><button class="'+(week===thisW?'on':'')+'" onclick="crSetWeek(\''+thisW+'\')">'+T('This week')+'</button><button class="'+(week===lastW?'on':'')+'" onclick="crSetWeek(\''+lastW+'\')">'+T('Last week')+'</button></div>';
+  h+='<div class="muted" style="margin-bottom:10px">'+T('Week of')+' '+esc(fmtShortL(week))+' · '+T('Due Friday morning')+'</div>';
+  if(locked){
+    h+='<div class="paid-banner">✅ '+T('Your check is ready to be picked up at the office.')+(r.ownerNote?'<small>'+esc(r.ownerNote)+'</small>':'')+'</div>';
+    h+='<div class="muted" style="margin-bottom:8px">'+T('This week is done and the check is ready.')+'</div>';
+  }else if(r)h+='<div class="chip chip-green" style="margin-bottom:10px">✓ '+T('Turned in')+' '+esc(fmtShortL(r.submittedDate))+'</div><div class="muted" style="margin-bottom:10px">'+T('You can still change it until the check is ready.')+'</div>';
+  else h+='<div class="chip chip-amber" style="margin-bottom:10px">'+T('Not turned in yet')+'</div>';
+  if(locked){
+    h+=r.homes.map(x=>'<div class="rep-home"><b>'+esc(x.address||T('No address'))+'</b> · '+esc(T(C_PHASES[x.phase]||''))+'<div class="muted">'+T('Plumbing fixtures')+': '+esc(String(x.fix||0))+(x.fixDesc?' ('+esc(x.fixDesc)+')':'')+' · '+T('Gas openings')+': '+esc(String(x.gas||0))+(x.extras.length?' · '+T('Extras')+': '+esc(x.extras.map(e=>e.n+' '+e.desc).join(', ')):'')+'</div></div>').join('');
+    if(r.files.length)h+='<div class="svc-files">'+r.files.map(f=>fileBtn(f,'report',r.id)).join('')+'</div>';
+    $('creport-body').innerHTML=h;return;
+  }
+  h+='<div class="mode-pick"><button class="'+(mode==='photo'?'on':'')+'" onclick="crSetMode(\'photo\')">📷 '+T('Take a picture')+'</button><button class="'+(mode==='fill'?'on':'')+'" onclick="crSetMode(\'fill\')">✍️ '+T('Fill it out')+'</button></div>';
+  if(mode==='photo'){
+    h+='<div class="drop-box" onclick="crPickPhoto()">📷 '+T('Tap to take a picture of your paper report')+'<br><span class="muted">'+T('You can add more than one page')+'</span></div>';
+    if(r){h+=cjUploadRows('report',r.id);if(r.files.length)h+='<div class="svc-sub">'+T('Pictures')+'</div><div class="svc-files">'+r.files.map(f=>fileBtn(f,'report',r.id)).join('')+'</div>';}
+    else h+=cjUploadRows('report','');
+    $('creport-body').innerHTML=h;return;
+  }
+  const d=crDraft(week);
+  h+=d.homes.map(x=>{
+    let c='<div class="rep-home"><div class="rep-home-top"><div style="flex:1;min-width:0">'+(x.fromJob||x.jobId?'<div class="cj-addr">'+esc(x.address)+'</div>'+(x.fromJob?'<div class="muted">'+T('From your jobs this week')+'</div>':''):
+      '<label class="form-label">'+T('Job address')+'</label><input class="form-input" id="cra-'+x.id+'" data-h="'+x.id+'" data-f="address" oninput="crSet(this)" value="'+esc(x.address)+'" placeholder="'+T('Type the address')+'">')+'</div>'+
+      (d.homes.length>1?'<button class="icon-btn" title="'+T('Remove')+'" onclick="crDelHome(\''+x.id+'\')">✕</button>':'')+'</div>';
+    c+='<div class="form-label" style="margin-top:10px">'+T('Phase')+'</div><div class="ph-pick">'+Object.keys(C_PHASES).map(k=>'<label class="'+(x.phase===k?'on':'')+'" onclick="crPhase(\''+x.id+'\',\''+k+'\')">'+T(C_PHASES[k])+'</label>').join('')+'</div>';
+    c+='<div class="form-label" style="margin-top:10px">'+T('How many')+'</div>';
+    c+='<div class="num-row"><label for="crf-'+x.id+'">'+T('Plumbing fixtures')+'</label><input id="crf-'+x.id+'" type="number" inputmode="numeric" min="0" data-h="'+x.id+'" data-f="fix" oninput="crSet(this)" value="'+esc(x.fix)+'"></div>';
+    c+='<input class="form-input" id="crd-'+x.id+'" style="margin-bottom:4px" data-h="'+x.id+'" data-f="fixDesc" oninput="crSet(this)" value="'+esc(x.fixDesc||'')+'" placeholder="'+T('Which ones (optional)')+'">';
+    c+='<div class="num-row"><label for="crg-'+x.id+'">'+T('Gas openings')+'</label><input id="crg-'+x.id+'" type="number" inputmode="numeric" min="0" data-h="'+x.id+'" data-f="gas" oninput="crSet(this)" value="'+esc(x.gas)+'"></div>';
+    c+='<div class="form-label" style="margin-top:10px">'+T('Extras')+'</div>'+x.extras.map(e=>'<div class="x-row"><input class="xn" id="crxn-'+e.id+'" type="number" inputmode="numeric" min="0" placeholder="#" data-h="'+x.id+'" data-x="'+e.id+'" data-f="n" oninput="crSet(this)" value="'+esc(e.n)+'"><input class="xd" id="crxd-'+e.id+'" placeholder="'+T('What was it')+'" data-h="'+x.id+'" data-x="'+e.id+'" data-f="desc" oninput="crSet(this)" value="'+esc(e.desc)+'"></div>').join('')+
+      '<button class="btn btn-outline btn-sm" onclick="crAddExtra(\''+x.id+'\')">+ '+T('Add extra')+'</button>';
+    return c+'</div>';
+  }).join('');
+  h+='<button class="btn btn-outline" style="width:100%;margin-bottom:12px" onclick="crAddHome()">+ '+T('Add another address')+'</button>';
+  h+='<div class="form-group"><label class="form-label">'+T('Notes (optional)')+'</label><textarea class="form-textarea" id="cr-notes" rows="2" data-f="notes" oninput="crSet(this)">'+esc(d.notes||'')+'</textarea></div>';
+  h+='<button class="btn btn-primary" style="width:100%;padding:14px;font-size:16px" onclick="crSubmit()">'+T('Turn in report')+'</button>';
+  $('creport-body').innerHTML=h;
+}
+function crSubmit(){
+  const week=crWeek(),d=crDraft(week);
+  const homes=d.homes.map(x=>({id:x.id,jobId:x.jobId||'',address:(x.address||'').trim(),phase:x.phase,fix:Number(x.fix)||0,fixDesc:(x.fixDesc||'').trim(),gas:Number(x.gas)||0,
+    extras:x.extras.filter(e=>(e.desc||'').trim()||Number(e.n)).map(e=>({id:e.id,n:Number(e.n)||0,desc:(e.desc||'').trim()}))}))
+    .filter(x=>x.address||x.fix||x.gas||x.extras.length);
+  if(!homes.length){toast(T('Add at least one address.'),true);return;}
+  if(homes.some(x=>!x.phase)){toast(T('Pick the phase for each address.'),true);return;}
+  const r=crReport(week);
+  mutate('crepSave',{report:{id:r?r.id:genId('cr_'),week,homes,notes:(d.notes||'').trim()}}).then(ok=>{if(ok){delete CR.drafts[week];toast(T('Report turned in. Thank you!'));render();}});
+}
+// A picture of the paper report: the report is turned in first, then the pictures go up with it.
+function crPickPhoto(){
+  const week=crWeek();
+  cjPick={target:'report',before:()=>{
+    const r=crReport(week);if(r)return Promise.resolve(r.id);
+    const id=genId('cr_');
+    return mutate('crepSave',{report:{id,week,homes:[],notes:''}}).then(ok=>{const nr=crReport(week);return ok&&nr?nr.id:'';});
+  }};
+  const i=$('cj-file-input');i.accept='image/*,application/pdf';i.value='';i.click();
+}
+
+// ---------- Owners: Contractors tab (weekly reports with pay, and jobs sent to contractors)
+const CO={week:'',open:'',edit:null};
+function coWeek(){return CO.week||weekStart(todayStr());}
+function coSetWeek(w){CO.week=w;CO.open='';CO.edit=null;render();}
+function renderContractors(){
+  if(!isOwner()){$('contractors-body').innerHTML='';return;}
+  const w=coWeek(),thisW=weekStart(todayStr());
+  let h='<div class="toolbar" style="margin-bottom:8px"><div class="section-title" style="margin:0">Weekly reports</div><button class="btn btn-primary" onclick="openCjModal()">+ Send a job</button></div>';
+  h+='<div class="toolbar no-print" style="justify-content:flex-start"><button class="btn btn-outline" onclick="coSetWeek(\''+addDays(w,-7)+'\')">◀</button><b>Week of '+esc(fmtShort(w))+'</b><button class="btn btn-outline" onclick="coSetWeek(\''+addDays(w,7)+'\')">▶</button>'+(w!==thisW?'<button class="btn btn-outline" onclick="coSetWeek(\'\')">This week</button>':'')+'<span class="muted">Due Friday morning, '+esc(fmtShort(addDays(w,4)))+'</span></div>';
+  const reps=(S.creports||[]).filter(r=>r.week===w);
+  const people=contractorsList().slice();
+  reps.forEach(r=>{if(!people.some(u=>u.id===r.contractorId))people.push({id:r.contractorId,name:r.contractorName});});
+  h+='<div class="list-card">'+people.map(u=>{
+    const r=reps.find(x=>x.contractorId===u.id);
+    const st=!r?'<span class="chip chip-red">Not turned in</span>':r.status==='ready'?'<span class="chip chip-green">✓ Check ready '+esc(fmtShort(r.readyDate))+'</span>':'<span class="chip chip-amber">Turned in · '+(r.homes.length?'filled out':'picture')+'</span>';
+    return '<div class="st-row"><div class="q-main"><div class="q-title">'+esc(u.name)+'</div><div class="q-sub">'+(r?'Turned in '+esc(fmtShort(r.submittedDate))+(r.total?' · '+money(r.total):''):'')+'</div></div>'+st+
+      (r?'<button class="btn '+(CO.open===r.id?'btn-primary':'btn-outline')+' btn-sm" onclick="coOpen(\''+r.id+'\')">'+(CO.open===r.id?'Close':'Open')+'</button>':'<button class="btn btn-outline btn-sm" onclick="coStart(\''+u.id+'\')">Enter it for him</button>')+'</div>';
+  }).join('')+(people.length?'':'<div class="muted" style="padding:10px 0">No contractors yet. Add them in Team & To Dos.</div>')+'</div>';
+  const open=CO.open&&reps.find(r=>r.id===CO.open);
+  if(open)h+=coEditor(open);
+  // Jobs sent this week
+  const end=addDays(w,6);
+  const sent=(S.cjobs||[]).filter(c=>c.date>=w&&c.date<=end).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.contractorName<b.contractorName?-1:1));
+  h+='<div class="section-title">Jobs sent this week</div><div class="list-card">'+(sent.map(c=>
+    '<div class="st-row" style="align-items:flex-start"><div class="q-main"><div class="q-title">'+esc(c.address)+'</div><div class="q-sub">'+esc(c.contractorName)+' · '+esc(fmtDay(c.date))+(c.plans.length?' · '+c.plans.length+' plan'+(c.plans.length===1?'':'s'):'')+(c.files.length?' · '+c.files.length+' file'+(c.files.length===1?'':'s'):'')+'</div>'+
+    (c.notes?'<div class="q-sub">Your note: '+esc(c.notes)+'</div>':'')+
+    c.replies.map(n=>'<div class="svc-note"><b>'+esc(n.byName)+'</b> · '+esc(fmtShort(n.date))+': '+esc(n.text)+'</div>').join('')+
+    (c.files.length?'<div class="svc-files">'+c.files.map(f=>fileBtn(f,'job',c.id)).join('')+'</div>':'')+cjUploadRows('job',c.id)+
+    '</div><div class="q-btns"><button class="icon-btn" title="Change" onclick="openCjModal(\''+c.id+'\')">✎</button></div></div>').join('')||'<div class="muted" style="padding:10px 0">No jobs sent for this week.</div>')+'</div>';
+  const keep={};document.querySelectorAll('#contractors-body input,#contractors-body textarea').forEach(el=>{if(el.id)keep[el.id]=el.value;});
+  $('contractors-body').innerHTML=h;
+  Object.keys(keep).forEach(id=>{const el=$(id);if(el&&document.activeElement!==el)el.value=keep[id];});
+  coTotals();
+}
+function coOpen(id){
+  if(CO.open===id){CO.open='';CO.edit=null;render();return;}
+  const r=S.creports.find(x=>x.id===id);if(!r)return;
+  CO.open=id;
+  // Rates fill in with what this contractor was paid last time for that phase (and each extra by its name).
+  const rates=(S.cRates||{})[r.contractorId]||{};
+  const homes=JSON.parse(JSON.stringify(r.homes)).map(x=>{
+    const pr=rates[x.phase]||{};
+    if(!x.fixRate&&pr.fix)x.fixRate=pr.fix;
+    if(!x.gasRate&&pr.gas)x.gasRate=pr.gas;
+    x.extras.forEach(e=>{if(!e.rate&&rates.x&&rates.x[String(e.desc||'').toLowerCase()])e.rate=rates.x[String(e.desc||'').toLowerCase()];});
+    return x;
+  });
+  CO.edit={id,homes,ownerNote:r.ownerNote||'',notes:r.notes||''};
+  render();
+}
+function coStart(uid){
+  const w=coWeek(),id=genId('cr_');
+  mutate('crepSave',{report:{id,contractorId:uid,week:w,homes:[],notes:''}}).then(ok=>{if(ok){const r=S.creports.find(x=>x.contractorId===uid&&x.week===w);if(r){CO.open='';coOpen(r.id);}}});
+}
+function coLine(h,label,cntKey,rateKey,extra){
+  const n=Number(h[cntKey])||0,rate=Number(h[rateKey])||0;
+  return '<tr><td>'+label+'</td><td class="r"><input class="cnt" id="ce-'+h.id+'-'+cntKey+'" type="number" min="0" data-h="'+h.id+'" data-f="'+cntKey+'" oninput="coSet(this)" value="'+esc(h[cntKey]||'')+'"></td><td class="r">× $<input class="rate" id="ce-'+h.id+'-'+rateKey+'" type="number" min="0" step="0.01" data-h="'+h.id+'" data-f="'+rateKey+'" oninput="coSet(this)" value="'+esc(h[rateKey]||'')+'"></td><td class="r" data-amt="'+h.id+'-'+cntKey+'">'+money(n*rate)+'</td></tr>'+(extra||'');
+}
+function coEditor(r){
+  const E=CO.edit;if(!E||E.id!==r.id)return '';
+  let h='<div class="full-card"><div class="full-card-title">'+esc(r.contractorName)+'\'s report · week of '+esc(fmtShort(r.week))+(r.status==='ready'?'<span class="chip chip-green">Check ready '+esc(fmtShort(r.readyDate))+'</span>':'')+'</div>';
+  if(r.files.length)h+='<div class="svc-sub">His pictures</div><div class="svc-files">'+r.files.map(f=>fileBtn(f,'report',r.id)).join('')+'</div>';
+  h+=cjUploadRows('report',r.id);
+  if(r.notes)h+='<div class="cj-note"><b>His notes:</b> '+esc(r.notes)+'</div>';
+  const hopts=listSort(S.jobs.filter(j=>j.status!=='complete'));
+  h+=E.homes.map(x=>{
+    let c='<div class="rep-home" style="background:var(--cream)"><div class="rep-home-top"><div style="flex:1;min-width:0">'+
+      (x.jobId?'<b>'+esc(x.address)+'</b>':'<input class="form-input" id="ce-'+x.id+'-address" list="co-houses" data-h="'+x.id+'" data-f="address" oninput="coSet(this)" value="'+esc(x.address||'')+'" placeholder="Address">')+
+      '</div><select class="form-select" style="max-width:170px" data-h="'+x.id+'" data-f="phase" onchange="coSet(this);coFillRates(\''+x.id+'\')"><option value="">Phase</option>'+Object.keys(C_PHASES).map(k=>'<option value="'+k+'"'+(x.phase===k?' selected':'')+'>'+esc(C_PHASES[k])+'</option>').join('')+'</select><button class="icon-btn" title="Take this house off" onclick="coDelHome(\''+x.id+'\')">✕</button></div>';
+    c+='<table class="pay-table"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><tbody>'+coLine(x,'Fixtures'+(x.fixDesc?' <span class="muted">('+esc(x.fixDesc)+')</span>':''),'fix','fixRate')+coLine(x,'Gas openings','gas','gasRate')+
+      x.extras.map(e=>'<tr><td><input class="desc" id="ce-'+e.id+'-desc" data-h="'+x.id+'" data-x="'+e.id+'" data-f="desc" oninput="coSet(this)" value="'+esc(e.desc||'')+'" placeholder="Extra"></td><td class="r"><input class="cnt" id="ce-'+e.id+'-n" type="number" min="0" data-h="'+x.id+'" data-x="'+e.id+'" data-f="n" oninput="coSet(this)" value="'+esc(e.n||'')+'"></td><td class="r">× $<input class="rate" id="ce-'+e.id+'-rate" type="number" min="0" step="0.01" data-h="'+x.id+'" data-x="'+e.id+'" data-f="rate" oninput="coSet(this)" value="'+esc(e.rate||'')+'"></td><td class="r" data-amt="'+x.id+'-x-'+e.id+'">'+money((Number(e.n)||0)*(Number(e.rate)||0))+'</td></tr>').join('')+
+      '</tbody></table><button class="btn btn-outline btn-sm" style="margin-top:6px" onclick="coAddExtra(\''+x.id+'\')">+ Extra</button><div class="pay-sub"><span>Subtotal</span><span data-sub="'+x.id+'"></span></div></div>';
+    return c;
+  }).join('');
+  h+=dataList('co-houses',hopts.map(j=>j.address));
+  h+='<button class="btn btn-outline btn-sm" onclick="coAddHome()">+ Add a house</button>';
+  h+='<div class="pay-grand"><span>Grand total</span><span id="co-grand"></span></div>';
+  h+='<div class="form-group"><label class="form-label">Note to '+esc(r.contractorName)+' (optional, he sees it)</label><input class="form-input" id="co-note" oninput="CO.edit.ownerNote=this.value" value="'+esc(E.ownerNote)+'" placeholder="Example: pot filler paid next week"></div>';
+  h+='<div class="q-btns" style="justify-content:flex-end"><button class="btn btn-outline" onclick="coDelete(\''+r.id+'\')">Delete report</button><button class="btn btn-outline" onclick="coSave(false)">Save</button>'+
+    (r.status==='ready'?'<button class="btn btn-outline" onclick="coUnready(\''+r.id+'\')">Take back check ready</button>':'<button class="btn btn-primary" onclick="coSave(true)">💵 Check ready for pickup</button>')+'</div>';
+  h+='<div class="form-hint">Rates fill in with what you paid '+esc(r.contractorName)+' last time for that phase. Change any of them for this house. He never sees rates or totals.</div>';
+  return h+'</div>';
+}
+function coFind(el){const E=CO.edit;if(!E)return {};const h=E.homes.find(x=>x.id===el.dataset.h);const x=h&&el.dataset.x?h.extras.find(y=>y.id===el.dataset.x):null;return {h,x};}
+function coSet(el){
+  const f=coFind(el);if(!f.h)return;
+  const t=f.x||f.h;t[el.dataset.f]=el.value;
+  if(el.dataset.f==='address'){const j=S.jobs.find(j=>houseKey(j.address)===houseKey(el.value));f.h.jobId='';if(j){f.h.jobId=j.id;f.h.address=j.address;}}
+  coTotals();
+}
+function coFillRates(hid){
+  const E=CO.edit;const r=E&&S.creports.find(x=>x.id===E.id);const h=E&&E.homes.find(x=>x.id===hid);if(!h||!r)return;
+  const pr=((S.cRates||{})[r.contractorId]||{})[h.phase]||{};
+  if(!Number(h.fixRate)&&pr.fix)h.fixRate=pr.fix;
+  if(!Number(h.gasRate)&&pr.gas)h.gasRate=pr.gas;
+  render();
+}
+function coHomeTotal(h){return (Number(h.fix)||0)*(Number(h.fixRate)||0)+(Number(h.gas)||0)*(Number(h.gasRate)||0)+h.extras.reduce((s,e)=>s+(Number(e.n)||0)*(Number(e.rate)||0),0);}
+function coTotals(){
+  const E=CO.edit;if(!E)return;let g=0;
+  E.homes.forEach(h=>{
+    const t=coHomeTotal(h);g+=t;
+    const sub=document.querySelector('[data-sub="'+h.id+'"]');if(sub)sub.textContent=money(t);
+    [['fix','fixRate'],['gas','gasRate']].forEach(k=>{const a=document.querySelector('[data-amt="'+h.id+'-'+k[0]+'"]');if(a)a.textContent=money((Number(h[k[0]])||0)*(Number(h[k[1]])||0));});
+    h.extras.forEach(e=>{const a=document.querySelector('[data-amt="'+h.id+'-x-'+e.id+'"]');if(a)a.textContent=money((Number(e.n)||0)*(Number(e.rate)||0));});
+  });
+  const el=$('co-grand');if(el)el.textContent=money(g);
+}
+function coAddExtra(hid){const h=CO.edit.homes.find(x=>x.id===hid);if(h){h.extras.push({id:genId('x_'),n:'',desc:'',rate:''});render();}}
+function coAddHome(){CO.edit.homes.push({id:genId('h_'),jobId:'',address:'',phase:'',fix:'',fixDesc:'',gas:'',fixRate:'',gasRate:'',extras:[]});render();}
+function coDelHome(hid){if(!confirm('Take this house off the report?'))return;CO.edit.homes=CO.edit.homes.filter(x=>x.id!==hid);render();}
+function coSave(ready){
+  const E=CO.edit;if(!E)return;const id=E.id;
+  const homes=E.homes.map(h=>({id:h.id,jobId:h.jobId||'',address:(h.address||'').trim(),phase:h.phase||'',fix:Number(h.fix)||0,fixDesc:h.fixDesc||'',gas:Number(h.gas)||0,fixRate:Number(h.fixRate)||0,gasRate:Number(h.gasRate)||0,
+    extras:h.extras.filter(e=>(e.desc||'').trim()||Number(e.n)).map(e=>({id:e.id,n:Number(e.n)||0,desc:(e.desc||'').trim(),rate:Number(e.rate)||0}))}));
+  const total=homes.reduce((s,h)=>s+coHomeTotal(h),0);
+  if(ready&&!confirm('Tell '+(S.creports.find(x=>x.id===id)||{}).contractorName+' his check for '+money(total)+' is ready to be picked up?'))return;
+  mutate('crepPay',{id,homes,ownerNote:E.ownerNote}).then(ok=>{
+    if(!ok)return;
+    if(ready)mutate('crepReady',{id,ownerNote:E.ownerNote}).then(ok2=>{if(ok2){toast('Done. He will see his check is ready.');CO.open='';CO.edit=null;render();}});
+    else{toast('Saved');CO.open='';coOpen(id);}
+  });
+}
+function coUnready(id){if(!confirm('Take back "check ready"? He will not see it anymore.'))return;mutate('crepReady',{id,ready:false}).then(ok=>{if(ok)toast('Taken back');});}
+function coDelete(id){if(!confirm('Delete this report? A copy is kept in the Deleted tab of the sheet.'))return;CO.open='';CO.edit=null;mutate('crepDel',{id},()=>{S.creports=S.creports.filter(x=>x.id!==id);});}
+
+// Send a job: the contractor, the house (or an address), the day, a note, and blueprints.
+function openCjModal(id){
+  const c=id?S.cjobs.find(x=>x.id===id):null;if(id&&!c)return;
+  const people=contractorsList();
+  if(!people.length){toast('Add your contractors first in Team & To Dos.',true);return;}
+  const houses=listSort(S.jobs.filter(j=>j.status!=='complete'||(c&&j.id===c.jobId)));
+  openModal({title:c?'Change job':'Send a job',body:
+    '<div class="form-group"><label class="form-label">Contractor</label><select class="form-select" id="cj-who">'+people.map(u=>'<option value="'+u.id+'"'+(c&&c.contractorId===u.id?' selected':'')+'>'+esc(u.name)+'</option>').join('')+'</select></div>'+
+    '<div class="form-group"><label class="form-label">House</label><select class="form-select" id="cj-house" onchange="cjHouseHint()"><option value="">Not in the tracker (type the address)</option>'+houses.map(j=>'<option value="'+j.id+'"'+(c&&c.jobId===j.id?' selected':'')+'>'+esc(j.address)+'</option>').join('')+'</select></div>'+
+    '<div class="form-group" id="cj-addr-row"><label class="form-label">Address</label><input class="form-input" id="cj-addr" value="'+esc(c&&!c.jobId?c.address:'')+'" placeholder="Street address, city"></div>'+
+    '<div id="cj-plans"></div>'+
+    '<div class="form-group"><label class="form-label">Day</label><input class="form-input" id="cj-date" type="date" value="'+esc(c?c.date:todayStr())+'"></div>'+
+    '<div class="form-group"><label class="form-label">Note for him (optional)</label><textarea class="form-textarea" id="cj-notes" rows="3" placeholder="Example: load material at the shop at 7">'+esc(c?c.notes:'')+'</textarea></div>'+
+    '<div class="form-group"><label class="form-label">Blueprints or other files (optional)</label><input class="form-input" id="cj-files" type="file" multiple accept="application/pdf,image/*"><div class="form-hint">PDFs or photos, up to 30 MB each. Plans already on the house are shared with him by themselves.</div></div>'+
+    (c&&c.files.length?'<div class="svc-files">'+c.files.map(f=>'<span class="svc-file">'+fileBtn(f,'job',c.id)+'<button class="icon-btn" title="Remove" onclick="delCjFile(\''+c.id+'\',\''+f.id+'\')">✕</button></span>').join('')+'</div>':''),
+    buttons:(c?[{label:'Delete',cls:'btn-red',fn:()=>{if(!confirm('Delete this job? He will not see it anymore.'))return;closeModal();mutate('cjDel',{id},()=>{S.cjobs=S.cjobs.filter(x=>x.id!==id);});}}]:[]).concat([{label:'Cancel',fn:closeModal},{label:c?'Save':'Send job',cls:'btn-primary',fn:()=>{
+      const jobId=$('cj-house').value,addr=$('cj-addr').value.trim(),date=$('cj-date').value;
+      if(!jobId&&!addr){toast('Pick a house or type the address.',true);return;}
+      if(!date){toast('Pick the day.',true);return;}
+      const files=[...$('cj-files').files];
+      const cjob={id:c?c.id:genId('cj_'),contractorId:$('cj-who').value,jobId,address:addr,date,notes:$('cj-notes').value.trim()};
+      closeModal();
+      mutate('cjSave',{cjob}).then(ok=>{if(ok){toast(c?'Saved':'Job sent to '+((S.cjobs.find(x=>x.id===cjob.id)||{}).contractorName||'him'));if(files.length)queueCj('job',cjob.id,files);}});
+    }}])});
+  cjHouseHint();
+}
+function cjHouseHint(){
+  const sel=$('cj-house');if(!sel)return;const job=getJob(sel.value);
+  $('cj-addr-row').style.display=job?'none':'';
+  const cur=job?(job.plans||[]).filter(p=>p.current):[];
+  $('cj-plans').innerHTML=job?'<div class="plan-note" style="margin-bottom:11px">'+(cur.length?'He will see these plans from the house: '+esc(cur.map(p=>planLabel(p)).join(', '))+'.':'This house has no plans uploaded yet. You can add files below, or upload plans on the house page.')+'</div>':'';
+}
+function delCjFile(cjId,fileId){
+  if(!confirm('Remove this file? It moves to the Google Drive trash.'))return;
+  closeModal();mutate('cjFileDel',{target:'job',targetId:cjId,id:fileId});
+}
+
 // ---------- start up
 $('modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
 window.addEventListener('online',()=>{if(queue.length)flush();});
@@ -2002,7 +2617,7 @@ setInterval(()=>{if(queue.length&&!flushing)flush();},30000);
   try{S.me=JSON.parse(lsGet('pjt2_me')||'null');}catch(e){S.me=null;}
   try{queue=JSON.parse(lsGet('pjt2_queue')||'[]')||[];}catch(e){queue=[];}
   if(S.token&&S.me){
-    try{const c=JSON.parse(lsGet('pjt2_cache')||'null');if(c){S.jobs=c.jobs||[];S.tasks=c.tasks||[];S.timeOff=c.timeOff||[];S.contacts=c.contacts||[];S.settings=c.settings||S.settings;S.users=c.users||[];S.team=c.team||[];S.photoCounts=c.photoCounts||{};}}catch(e){}
+    try{const c=JSON.parse(lsGet('pjt2_cache')||'null');if(c){S.jobs=c.jobs||[];S.tasks=c.tasks||[];S.timeOff=c.timeOff||[];S.contacts=c.contacts||[];S.settings=c.settings||S.settings;S.users=c.users||[];S.team=c.team||[];S.photoCounts=c.photoCounts||{};S.cjobs=c.cjobs||[];S.creports=c.creports||[];S.cRates=c.cRates||{};}}catch(e){}
     render();sync();
   }else showLogin();
 })();
