@@ -777,14 +777,21 @@ function groupLabel(j){return [j.builder,j.subdivision].filter(Boolean).join(' �
 function listSort(list){
   const m={};(S.settings.groupOrder||[]).forEach((k,i)=>{m[k]=i;});
   const rk=j=>{const k=jobGroup(j);return k==='|'?2e6:(k in m?m[k]:1e6);};
+  // A builder's houses stay together, even a stand alone house with no neighborhood.
+  // Each builder sits where its first group is in Brenda's order.
+  // A house with no builder yet is kept with its own neighborhood.
+  const bOf=j=>cityKey(j.builder)||('|'+jobGroup(j));
+  const bk={};list.forEach(j=>{const b=bOf(j);const r=rk(j);if(!(b in bk)||r<bk[b])bk[b]=r;});
   return list.slice().sort((a,b)=>{
+    const ba=bk[bOf(a)],bb=bk[bOf(b)];if(ba!==bb)return ba-bb;
+    const na=bOf(a),nb=bOf(b);if(na!==nb)return na<nb?-1:1;
     const ra=rk(a),rb=rk(b);if(ra!==rb)return ra-rb;
     const ka=jobGroup(a),kb=jobGroup(b);if(ka!==kb)return ka<kb?-1:1;
     const oa=Number(a.ord)||0,ob=Number(b.ord)||0;if(oa&&ob)return oa-ob;if(oa!==ob)return oa?-1:1;
     return houseSort(a,b);});
 }
 function grouped(list){const out=[];listSort(list).forEach(j=>{const k=jobGroup(j);const g=out[out.length-1];if(g&&g.key===k)g.jobs.push(j);else out.push({key:k,label:groupLabel(j),jobs:[j]});});return out;}
-function knownBuilders(){const s={};S.jobs.forEach(j=>{if(j.builder)s[j.builder.trim()]=1;});(S.contacts||[]).forEach(c=>{if(c.builder)s[c.builder.trim()]=1;});return Object.keys(s).sort();}
+function knownBuilders(){const s={};S.jobs.forEach(j=>{if(j.builder)s[j.builder.trim()]=1;});(S.contacts||[]).forEach(c=>{if(c.builder)s[c.builder.trim()]=1;});((S.settings&&S.settings.extraBuilders)||[]).forEach(b=>{if(b)s[String(b).trim()]=1;});return Object.keys(s).sort();}
 function knownHoods(){const s={};S.jobs.forEach(j=>{if(j.subdivision)s[j.subdivision.trim()]=1;});(S.contacts||[]).forEach(c=>{if(c.neighborhood)s[c.neighborhood.trim()]=1;});return Object.keys(s).sort();}
 function dataList(id,vals){return '<datalist id="'+id+'">'+vals.map(v=>'<option value="'+esc(v)+'">').join('')+'</datalist>';}
 // Ready for inspection: asked for, then set for a day, then waiting on the result.
@@ -1947,7 +1954,7 @@ function renderTeam(){
   h+='<div class="section-title">Team and PINs</div><div class="list-card">'+S.users.map(u=>'<div class="user-row"><div style="flex:1;min-width:140px"><b>'+esc(u.name)+'</b> <span class="chip chip-grey">'+esc(u.role)+'</span> '+(u.active?(u.hasPin?'<span class="chip chip-blue">PIN set</span>':'<span class="chip chip-amber">needs a PIN</span>'):'<span class="chip chip-red">turned off</span>')+'</div><button class="btn btn-outline btn-sm" onclick="openPinModal(\''+u.id+'\')">'+(u.hasPin?'Change PIN':'Set PIN')+'</button>'+(u.id===S.me.id?'':'<button class="btn btn-outline btn-sm" onclick="setUserActive(\''+u.id+'\','+(!u.active)+')">'+(u.active?'Turn off':'Turn back on')+'</button>')+'</div>').join('')+
     '<div class="add-row" style="margin:8px 0"><button class="btn btn-primary" onclick="openAddUserModal()">+ Add a person</button></div><div class="form-hint" style="padding-bottom:8px">Changing a PIN or turning someone off logs their phone out right away. Use that for a lost phone or when someone leaves.</div></div>';
   h+='<div class="section-title">Settings</div><div class="list-card" style="padding:12px"><div class="form-group"><label class="form-label">Starter checklist for new houses (one item per line)</label><textarea class="form-textarea" id="set-template" oninput="this.dataset.dirty=1" style="min-height:170px">'+esc((S.settings.checklistTemplate||[]).join('\n'))+'</textarea><div class="form-hint">Changing this only affects houses added from now on. Inspections are tracked in their own section, so they do not need to be on this list.</div></div><button class="btn btn-primary" onclick="saveTemplate()">Save starter checklist</button></div>'+
-    '<div class="list-card" style="padding:12px"><label class="form-label">List order (builder, then neighborhood)</label><div class="form-hint" style="margin-bottom:6px">Houses show in this order on the Inspections and Houses lists. Use the arrows to move a group. Use the pencil to fix the builder or neighborhood for every house in a group at once.</div>'+
+    '<div class="list-card" style="padding:12px"><label class="form-label">List order (builder, then neighborhood)</label><div class="form-hint" style="margin-bottom:6px">Houses show in this order on the Inspections and Houses lists. A builder\'s houses always stay together. Use the arrows to move a group; at the edge of a builder, the arrow moves the whole builder. Use the pencil to fix the builder or neighborhood for every house in a group at once.</div>'+
     groupsNow().map((g,i,a)=>'<div class="order-row"><div style="flex:1;min-width:0"><b>'+esc(g.label)+'</b> <span class="muted">'+g.n+(g.n===1?' house':' houses')+'</span></div><button class="icon-btn" aria-label="Move up" title="Move up"'+(i?'':' disabled')+' onclick="moveGroup('+i+',-1)">▲</button><button class="icon-btn" aria-label="Move down" title="Move down"'+(i<a.length-1?'':' disabled')+' onclick="moveGroup('+i+',1)">▼</button><button class="icon-btn" aria-label="Edit group" title="Change builder or neighborhood" onclick="openGroupModal('+i+')">✎</button></div>').join('')+'</div>'+
     '<div class="list-card" style="padding:12px"><label class="form-label">City inspection links</label><div class="form-hint" style="margin-bottom:8px">One link per city. The City Inspection button on each house uses the link for its city.</div>'+knownCities().map((c,i)=>'<div class="form-row" style="margin-bottom:6px;align-items:center"><div style="width:140px;font-weight:600;font-size:13px">'+esc(c)+'</div><input class="form-input" oninput="this.dataset.dirty=1" data-city="'+esc(c)+'" value="'+esc((S.settings.inspLinks||{})[c]||'')+'" placeholder="https://..."></div>').join('')+'<button class="btn btn-primary" style="margin-top:6px" onclick="saveLinks()">Save links</button></div>';
   const tplEl=$('set-template');const tplKeep=tplEl&&tplEl.value!==(S.settings.checklistTemplate||[]).join('\n')&&tplEl.dataset.dirty?tplEl.value:null;
@@ -1959,8 +1966,13 @@ function renderTeam(){
 function setTeamDate(v){teamDate=v;render();}
 function groupsNow(){return grouped(S.jobs.filter(j=>j.status!=='complete')).map(g=>({key:g.key,label:g.label,n:g.jobs.length,builder:g.jobs[0].builder||'',hood:g.jobs[0].subdivision||''}));}
 function moveGroup(i,dir){
-  const keys=groupsNow().map(g=>g.key);const j=i+dir;if(j<0||j>=keys.length)return;
-  const x=keys[i];keys[i]=keys[j];keys[j]=x;
+  const gs=groupsNow();const j=i+dir;if(j<0||j>=gs.length)return;
+  const bOf=g=>cityKey(g.builder)||('|'+g.key);let keys;
+  if(bOf(gs[i])===bOf(gs[j])){keys=gs.map(g=>g.key);const x=keys[i];keys[i]=keys[j];keys[j]=x;}
+  else{ // the next group is another builder, so the whole builder moves past that builder
+    const blocks=[];gs.forEach(g=>{const b=blocks[blocks.length-1];if(b&&b.b===bOf(g))b.k.push(g.key);else blocks.push({b:bOf(g),k:[g.key]});});
+    const bi=blocks.findIndex(b=>b.b===bOf(gs[i])),bj=bi+dir;if(bj<0||bj>=blocks.length)return;
+    const x=blocks[bi];blocks[bi]=blocks[bj];blocks[bj]=x;keys=[].concat(...blocks.map(b=>b.k));}
   const order=keys.concat((S.settings.groupOrder||[]).filter(k=>keys.indexOf(k)<0));
   mutate('settingsSave',{groupOrder:order},()=>{S.settings.groupOrder=order;});
 }
