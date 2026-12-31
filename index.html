@@ -894,7 +894,8 @@ function taskRow(t,ownerView,showWho){
     (t.time?'<span class="chip chip-grey">🕘 '+esc(fmtTime(t.time))+'</span>':'')+
     (late?'<span class="chip chip-red">from '+esc(fmtShort(t.date))+'</span>':'')+
     (t.done?'<span>Done '+esc(fmtShort(t.doneDate))+(t.doneByName?' by '+esc(t.doneByName):'')+(ownerView&&t.doneTs&&tsDate(t.doneTs)!==t.doneDate?' (entered '+esc(fmtShort(tsDate(t.doneTs)))+')':'')+'</span>':'')+
-    '</div>'+(t.done&&t.doneNote?'<div class="item-done-note">'+esc(t.doneNote)+'</div>':'')+'</div>'+(ownerView?'<div class="cl-side"><button class="icon-btn" title="Edit" onclick="openTaskModal(\''+t.id+'\')">✎</button></div>':'')+'</div>';
+    (!t.done&&t.cant?'<span class="chip chip-amber">⚠ Couldn\'t finish ('+esc(t.cant.byName)+', '+esc(fmtShort(t.cant.date))+'): '+esc(t.cant.text)+'</span>':'')+
+    '</div>'+(t.done&&t.doneNote?'<div class="item-done-note">'+esc(t.doneNote)+'</div>':'')+'</div><div class="cl-side">'+(!t.done?'<button class="btn btn-sm btn-outline cant-btn" onclick="openTaskCant(\''+t.id+'\')">Couldn\'t finish</button>':'')+(ownerView?'<button class="icon-btn" title="Edit" onclick="openTaskModal(\''+t.id+'\')">✎</button>':'')+'</div></div>';
 }
 function toggleTask(id){
   const t=S.tasks.find(x=>x.id===id);if(!t)return;
@@ -906,9 +907,29 @@ function toggleTask(id){
   const job=t.jobId?getJob(t.jobId):null;
   openDoneModal({title:t.text,sub:job?job.address:'',photos:!!job,onDone:(note,files)=>{
     const date=wd(),noteId=files.length?genId('n_'):'';
-    mutate('taskToggle',{id,done:true,date,note,noteId},()=>{t.done=true;t.doneDate=date;t.doneByName=S.me.name;t.doneNote=note;});
+    mutate('taskToggle',{id,done:true,date,note,noteId},()=>{t.done=true;t.doneDate=date;t.doneByName=S.me.name;t.doneNote=note;t.cant=null;});
     if(files.length&&job){notePhotos=files;sendNotePhotos(job.id,noteId);}
   }});
+}
+// Couldn't finish: say why (and add photos if it is at a house). Brenda and Teodoro get an alert.
+function openTaskCant(id){
+  const t=S.tasks.find(x=>x.id===id);if(!t)return;
+  const job=t.jobId?getJob(t.jobId):null;
+  notePhotos=[];notePhotoTarget='cant';
+  openModal({title:'Couldn\'t finish',body:'<p style="font-size:14px;margin-bottom:4px"><b>'+esc(t.text)+'</b></p>'+(job?'<p class="muted" style="margin-bottom:10px">'+esc(job.address)+'</p>':'<div style="height:8px"></div>')+
+    '<div class="form-group"><label class="form-label">Why couldn\'t it be finished?</label><textarea class="form-textarea" id="cant-text" data-focus rows="3" placeholder="Example: the material was not there"></textarea></div>'+
+    (job?'<div class="form-group"><button class="btn btn-outline btn-sm" onclick="pickNotePhotos(\'cant\')">📷 Add photos (optional)</button> <span class="muted" id="cant-photo-count"></span></div>':'')+
+    '<div class="form-hint">Brenda and Teodoro get a message right away. It stays on your list until it is checked off.</div>',
+    onClose:()=>{if(notePhotoTarget==='cant'){notePhotos=[];notePhotoTarget='';}},
+    buttons:[{label:'Cancel',fn:closeModal},{label:'Send',cls:'btn-primary',fn:()=>{
+      const text=$('cant-text').value.trim();if(!text){toast('Say why it could not be finished.',true);return;}
+      const noteId=genId('n_'),date=wd();const files=notePhotos.slice();
+      notePhotos=[];notePhotoTarget='';closeModal();
+      mutate('taskCant',{id,text,date,noteId},()=>{t.cant={text,by:S.me.id,byName:S.me.name,date,noteId};
+        if(job)(job.crewNotes=job.crewNotes||[]).push({id:noteId,text,by:S.me.id,byName:S.me.name,date,ts:new Date().toISOString(),itemText:t.text});});
+      if(files.length&&job){notePhotos=files;sendNotePhotos(job.id,noteId);}
+      toast('Sent. Thank you for letting us know.');
+    }}]});
 }
 // Checking something off: an optional note and photos, then Done.
 function openDoneModal(o){
@@ -1898,7 +1919,7 @@ function renderTeam(){
     h+=late.concat(day).map(t=>{const job=t.jobId?getJob(t.jobId):null;const others=taskIds(t).filter(x=>x!==u.id);
       return card('<div class="cl-box'+(t.done?' on':'')+'" role="checkbox" aria-checked="'+!!t.done+'" onclick="toggleTask(\''+t.id+'\')">'+(t.done?'✓':'')+'</div>',t.done,esc(t.text),
         (job?'<span class="house-link" onclick="openDetail(\''+job.id+'\')">'+esc(job.address)+'</span>':'')+(others.length?'<span>with '+esc(others.map(userName).join(', '))+'</span>':'')+(t.time?'<span class="chip chip-grey">🕘 '+esc(fmtTime(t.time))+'</span>':'')+
-        (t.date<today&&!t.done?'<span class="chip chip-red">from '+esc(fmtShort(t.date))+'</span>':'')+(t.done?'<span>Done'+(t.doneByName?' by '+esc(t.doneByName):'')+'</span>':'')+(t.done&&t.doneNote?'<div class="item-done-note">'+esc(t.doneNote)+'</div>':''),
+        (t.date<today&&!t.done?'<span class="chip chip-red">from '+esc(fmtShort(t.date))+'</span>':'')+(!t.done&&t.cant?'<span class="chip chip-amber">⚠ Couldn\'t finish: '+esc(t.cant.text)+'</span>':'')+(t.done?'<span>Done'+(t.doneByName?' by '+esc(t.doneByName):'')+'</span>':'')+(t.done&&t.doneNote?'<div class="item-done-note">'+esc(t.doneNote)+'</div>':''),
         '<button class="icon-btn" title="Edit" onclick="openTaskModal(\''+t.id+'\')">✎</button>');}).join('');
     h+=items.map(x=>{const done=itemFinished(x.it);const others=itemIds(x.it).filter(y=>y!==u.id);
       return card('<div class="cl-box'+(done?' on':'')+'" style="cursor:default">'+(done?'✓':'')+'</div>',done,esc(x.it.text),'<span class="house-link" onclick="openDetail(\''+x.j.id+'\')">'+esc(x.j.address)+'</span><span class="chip chip-grey">house to do</span>'+(others.length?'<span>with '+esc(others.map(userName).join(', '))+'</span>':'')+(x.it.due<today&&!done?'<span class="chip chip-red">past due</span>':''));}).join('');
@@ -2199,7 +2220,7 @@ function renderInspTop(){
     if(!ts.length&&!its.length)return;
     const open=ts.filter(t=>!t.done).length+its.filter(x=>!itemFinished(x.it)).length;
     h+='<div class="tperson"><div class="tperson-name"><span>'+esc(u.name)+'</span><span class="muted">'+open+' open</span></div>'+
-      ts.map(t=>{const job=t.jobId?getJob(t.jobId):null;return '<div class="tline'+(t.done?' done':'')+'">'+(t.done?'✓':'•')+' '+esc(t.text)+(job?' <span class="house-link" onclick="openDetail(\''+job.id+'\')">'+esc(job.address)+'</span>':'')+(t.date<today&&!t.done?' <span class="chip chip-red">from '+esc(fmtShort(t.date))+'</span>':'')+'</div>';}).join('')+
+      ts.map(t=>{const job=t.jobId?getJob(t.jobId):null;return '<div class="tline'+(t.done?' done':'')+'">'+(t.done?'✓':'•')+' '+esc(t.text)+(job?' <span class="house-link" onclick="openDetail(\''+job.id+'\')">'+esc(job.address)+'</span>':'')+(t.date<today&&!t.done?' <span class="chip chip-red">from '+esc(fmtShort(t.date))+'</span>':'')+(!t.done&&t.cant?' <span class="chip chip-amber">⚠ '+esc(t.cant.byName)+': '+esc(t.cant.text)+'</span>':'')+'</div>';}).join('')+
       its.map(x=>{const done=itemFinished(x.it);return '<div class="tline'+(done?' done':'')+'">'+(done?'✓':'•')+' '+esc(x.it.text)+' <span class="house-link" onclick="openDetail(\''+x.j.id+'\')">'+esc(x.j.address)+'</span></div>';}).join('')+'</div>';
   });
   el.innerHTML='<div class="list-card today-card"><div class="list-head">📝 Today · everyone\'s to dos<button class="btn btn-outline btn-sm" onclick="switchTab(\'team\')">Open to do lists</button></div>'+(h||'<div class="muted" style="padding:8px 0 10px">No to dos for today yet.</div>')+'</div>';
