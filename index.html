@@ -723,7 +723,8 @@ function tabsFor(){
   const svcOpen=allSvc().filter(x=>!x.t.done).length;
   const svcTab=['service','🛠 Service and warranty'+(svcOpen?'<span class="tab-count">'+svcOpen+'</span>':'')];
   if(isOwner())return [['inspections','📋 Inspections'+failBadge],['jobs','🏠 Houses'],svcTab,['team','👷 Team & To Dos'+(pendingTimeOff().length?'<span class="tab-count">'+pendingTimeOff().length+'</span>':'')],['contractors','🧾 Contractors'+(crepWaiting()?'<span class="tab-count">'+crepWaiting()+'</span>':'')],['phonebook','📞 Phone Book'],['reports','📊 Reports'],['completed','✅ Completed'],['mylist','📝 My List'+myBadge]];
-  return [['mylist','📝 My List'+myBadge],['jobs','🏠 Houses'],svcTab,['inspections','📋 Inspections'+failBadge],['phonebook','📞 Phone Book'],['completed','✅ Completed']];
+  // The crew gets one Houses tab: the list with the inspection circles. Tapping a house opens it.
+  return [['mylist','📝 My List'+myBadge],['inspections','🏠 Houses'+(fails?'<span class="tab-count red">'+fails+'</span>':'')],svcTab,['phonebook','📞 Phone Book'],['completed','✅ Completed']];
 }
 function switchTab(t){tab=t;workDate='';render();window.scrollTo(0,0);}
 function render(){
@@ -871,6 +872,19 @@ function uncheckItem(jobId,itemId){
 }
 
 // ---------- My List
+// The inspections this person asked for, and what happened: waiting, set for a day, then passed or failed.
+// A result stays for 2 days after it is entered.
+function myInspCard(){
+  if(isOwner()||!S.me)return '';
+  const rows=[];const since=addDays(todayStr(),-2);
+  S.jobs.forEach(j=>{
+    (j.inspReqs||[]).filter(r=>r.by===S.me.id).forEach(r=>rows.push({j,key:r.key,sort:'1'+r.date,html:r.setDate?'<span class="chip chip-blue">📅 Set for '+esc(fmtDay(r.setDate))+'</span>':'<span class="chip chip-amber">🔔 Waiting to be set</span><span class="muted">asked '+esc(fmtShort(r.date))+'</span>'}));
+    (j.inspLog||[]).filter(e=>e.reqBy===S.me.id&&(e.enteredDate||e.date)>=since).forEach(e=>rows.push({j,key:e.key,sort:'0'+(e.enteredDate||e.date),html:e.result==='fail'?'<span class="chip chip-red">❌ Failed '+esc(fmtShort(e.date))+'</span>'+(e.note?'<span>'+esc(e.note)+'</span>':''):'<span class="chip chip-green">✅ Passed '+esc(fmtShort(e.date))+'</span>'+(e.note?'<span>'+esc(e.note)+'</span>':'')}));
+  });
+  if(!rows.length)return '';
+  rows.sort((a,b)=>a.sort<b.sort?1:-1);
+  return '<div class="list-card"><div class="list-head">🔔 Your inspection requests<span>'+rows.length+'</span></div>'+rows.map(x=>'<div class="cl-row"><div class="cl-main"><div class="cl-text">'+esc(INSP_LABELS[INSP_KEYS.indexOf(x.key)]||x.key)+'</div><div class="cl-sub"><span class="house-link" onclick="openDetail(\''+x.j.id+'\')">'+esc(x.j.address)+'</span>'+x.html+'</div></div></div>').join('')+'</div>';
+}
 function myListItems(){
   if(!S.me)return [];
   const out=[];
@@ -951,7 +965,7 @@ function renderMyList(){
   const todays=items.filter(x=>x.date===today||(x.done&&x.doneDate===today&&x.date!==today&&x.date));
   const soon=items.filter(x=>x.date>today&&x.date<=week).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:byTime(a,b));
   const undated=items.filter(x=>!x.date&&!x.done);
-  let h='<div class="toolbar" style="margin-bottom:10px"><div class="section-title" style="margin:0">'+esc(S.me.name)+'\'s list</div>'+workDateBar()+'</div>';
+  let h='<div class="toolbar" style="margin-bottom:10px"><div class="section-title" style="margin:0">'+esc(S.me.name)+'\'s list</div>'+workDateBar()+'</div>'+myInspCard();
   h+=sec('Past due',overdue,'red')+sec('Today · '+esc(fmtDay(today)),todays)+sec('Assigned to you',undated);
   if(soon.length){
     h+='<div class="list-card"><div class="list-head">Coming up this week</div>';
@@ -969,6 +983,7 @@ function setInspFilter(f){inspFilter=f;setSeg('insp-filter',f==='all'?0:1);rende
 function copyPermit(jobId){const job=getJob(jobId);if(!job||!job.permit)return;copyText(job.permit).then(ok=>{toast(ok?'Project number '+job.permit+' copied. Paste it on the city page.':'Could not copy. Press and hold the number to copy it.',!ok);});}
 function groupByHouse(list){const out=[];list.forEach(x=>{let g=out.find(z=>z.id===x.job.id);if(!g){g={id:x.job.id,items:[]};out.push(g);}g.items.push(x);});return out;}
 function renderQueue(){
+  if(!isOwner()){$('insp-queue').innerHTML='';return;}
   const own=isOwner(),today=todayStr(),tomorrow=addDays(today,1);
   const reqs=allReqs();
   const toSet=reqs.filter(x=>!x.r.setDate).sort((a,b)=>a.r.date<b.r.date?-1:a.r.date>b.r.date?1:0);
@@ -2205,10 +2220,13 @@ function renderInspTop(){
   const el=$('insp-top');if(!el)return;
   const today=todayStr();
   if(!isOwner()){
-    const items=myListItems().filter(x=>(!x.done&&(!x.date||x.date<=today))||(x.done&&x.doneDate===today));
-    const row=x=>x.type==='task'?taskRow(x.task,false):x.type==='ticket'?ticketRow(x.job,x.ticket,true):checklistRow(x.job,x.item,true);
-    el.innerHTML='<div class="list-card"><div class="list-head">📝 Your to dos<span>'+items.filter(x=>!x.done).length+' open</span></div>'+
-      (items.map(row).join('')||'<div class="muted" style="padding:8px 0 10px">Nothing on your list for today.</div>')+'</div>';
+    // The crew: a hello with the counts, then the house list. No live inspection lists.
+    const open=S.jobs.filter(j=>j.status!=='complete');
+    const fails=open.filter(j=>openFails(j).length).length;
+    el.innerHTML='<div class="hello">'+esc(greeting())+', '+esc(String(S.me.name||'').split(' ')[0])+'</div><div class="hello-date">'+esc(fmtDay(todayStr()))+'</div><div class="gold-rule"></div>'+
+      '<div class="stat-row"><button class="stat" onclick="setInspFilter(\'all\')"><div class="stat-label">Active houses</div><div class="stat-num">'+open.length+'</div></button>'+
+      '<button class="stat" onclick="switchTab(\'mylist\')"><div class="stat-label">Waiting for inspection</div><div class="stat-num">'+allReqs().length+'</div></button>'+
+      '<button class="stat" onclick="setInspFilter(\'failed\')"><div class="stat-label">Failed</div><div class="stat-num'+(fails?' red':'')+'">'+fails+'</div></button></div>';
     return;
   }
   // Owners: a short list of today's to dos for everyone, by person.
