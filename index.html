@@ -1347,7 +1347,7 @@ function crewNotesCard(job,own){
 // Contractors who did a phase here, from their weekly reports after the check was marked ready. Owners only.
 function cworkCard(job){
   const w=(job.cwork||[]).slice().sort((a,b)=>a.week<b.week?-1:1);
-  const order=['ground','topout','trim'];
+  const order=['ground','sewer','topout','trim'];
   const sends=(S.cjobs||[]).filter(c=>c.jobId===job.id);
   if(!w.length&&!sends.length)return '';
   let h='<div class="full-card"><div class="full-card-title">🧾 Contractors on this house</div>';
@@ -2137,6 +2137,7 @@ function cjOpenCard(){
     (c.jobId?'<span class="house-link" onclick="openDetail(\''+c.jobId+'\')">'+esc(c.address)+'</span>':esc(c.address))+
     ' <span class="chip '+(c.date<t?'chip-amber':'chip-grey')+'">'+esc(fmtDay(c.date))+'</span>'+
     (c.phase?' <span class="chip chip-blue">'+esc(C_PHASES[c.phase]||'')+'</span>':'')+
+    (c.done?' <span class="chip chip-green">✅ Done '+esc(fmtShort(c.done.date))+(c.done.note?': '+esc(c.done.note):'')+'</span>':'')+
     '<span style="margin-left:auto;display:inline-flex;gap:4px"><button class="btn btn-outline btn-sm" onclick="coFromJob(\''+c.id+'\')">🧾 Report for him</button><button class="icon-btn" title="Change" onclick="openCjModal(\''+c.id+'\')">✎</button><button class="icon-btn" title="Delete this job" onclick="delCj(\''+c.id+'\')">🗑</button></span></div>').join('')+'</div>';
 }
 function weekStart(iso){const p=iso.split('-');const d=new Date(+p[0],+p[1]-1,+p[2]);const dow=(d.getDay()+6)%7;return addDays(iso,-dow);}
@@ -2273,7 +2274,7 @@ const ES={
   'Take a picture':'Tomar foto','Fill it out':'Llenarlo','Tap to take a picture of your paper report':'Toca aquí para tomar foto de tu reporte en papel',
   'You can add more than one page':'Puedes agregar más de una página','Turn in report':'Entregar reporte','Turned in':'Entregado',
   'You can still change it until the check is ready.':'Todavía lo puedes cambiar hasta que el cheque esté listo.',
-  'From your jobs this week':'De tus trabajos de esta semana','Phase':'Fase','Ground and sewer':'Ground y drenaje','Top out':'Top out','Trim':'Trim',
+  'From your jobs this week':'De tus trabajos de esta semana','Phase':'Fase','Ground':'Ground','Sewer':'Drenaje (sewer)','One price for this phase. Nothing to count.':'Un solo precio para esta fase. No hay que contar nada.','Done, ready for inspection':'Terminado, listo para inspección','Done':'Terminado','Which phase did you finish?':'¿Qué fase terminaste?','Anything the office should know (optional)':'Algo que la oficina deba saber (opcional)','Send':'Enviar','Cancel':'Cancelar','Thank you. The office was told.':'Gracias. Ya se le avisó a la oficina.','Pick the phase.':'Escoge la fase.','Not done':'No terminado','Top out':'Top out','Trim':'Trim',
   'How many':'Cuántos','Plumbing fixtures':'Muebles de baño (fixtures)','Which ones (optional)':'Cuáles (opcional)','Gas openings':'Salidas de gas',
   'Extras':'Extras','What was it':'Qué fue','Add extra':'Agregar extra','Add another address':'Agregar otra dirección','Job address':'Dirección del trabajo',
   'Notes (optional)':'Notas (opcional)','Report turned in':'Reporte entregado','The office has it. You can still change it until the check is ready.':'La oficina ya lo tiene. Lo puedes cambiar hasta que el cheque esté listo.','Change my report':'Cambiar mi reporte','Add to my weekly report':'Agregar a mi reporte semanal','See my report':'Ver mi reporte','Remove':'Quitar','Report turned in. Thank you!':'Reporte entregado. ¡Gracias!',
@@ -2292,7 +2293,10 @@ function fmtDayL(d){if(!d)return '';const dt=new Date(d+'T00:00:00');if(isNaN(dt
 function fmtShortL(d){if(!d)return '';const dt=new Date(d+'T00:00:00');if(isNaN(dt))return d;return dt.toLocaleDateString(lang==='es'?'es-MX':'en-US',{month:'short',day:'numeric'});}
 
 // ---------- Contractors (shared)
-const C_PHASES={ground:'Ground and sewer',topout:'Top out',trim:'Trim'};
+const C_PHASES={ground:'Ground',sewer:'Sewer',topout:'Top out',trim:'Trim'};
+// Ground and sewer are one price each, nothing to count.
+const C_FLAT={ground:1,sewer:1};
+const C_PHASE_REQ={ground:'ground',sewer:'sewer',topout:'roughIn',trim:'final'};
 function money(n){return '$'+(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function crepWaiting(){if(!isOwner())return 0;const w=weekStart(todayStr()),lw=addDays(w,-7);return (S.creports||[]).filter(r=>r.status==='submitted'&&(r.week===w||r.week===lw)).length;}
 function cjDayLabel(d){const t=todayStr();return d===t?T('Today')+' · '+fmtDayL(d):d===addDays(t,1)?T('Tomorrow')+' · '+fmtDayL(d):fmtDayL(d);}
@@ -2385,6 +2389,8 @@ function cjCard(c,full){
   h+='<div class="cj-btns"><a class="btn btn-primary" href="'+esc(mapsUrl(c))+'" target="_blank" rel="noopener">📍 '+T('Directions')+'</a>'+c.plans.map(p=>planBtnFor(c,p)).join('')+office.map(f=>fileBtn(f,'job',c.id)).join('')+'</div>';
   if(c.notes)h+='<div class="cj-note"><b>'+T('Note from the office')+':</b> '+esc(c.notes)+'</div>';
   const rep=crReport(weekStart(c.date));
+  if(c.done)h+='<div class="paid-banner" style="margin:10px 0 0">✅ '+T('Done')+' '+esc(fmtShortL(c.done.date))+(c.done.phase?' · '+esc(T(C_PHASES[c.done.phase]||'')):'')+(c.done.note?'<small>'+esc(c.done.note)+'</small>':'')+'</div>';
+  else h+='<div class="cj-btns"><button class="btn btn-green" style="flex:1;padding:13px" onclick="openCjDone(\''+c.id+'\')">✅ '+T('Done, ready for inspection')+'</button></div>';
   h+='<div class="cj-btns"><button class="btn btn-outline" style="flex:1" onclick="crFromJob(\''+c.id+'\')">🧾 '+T(rep&&rep.status==='ready'?'See my report':'Add to my weekly report')+'</button></div>';
   if(!full)return h+'</div>';
   h+='<div class="svc-sub">'+T('Your notes and pictures')+'</div>';
@@ -2393,6 +2399,22 @@ function cjCard(c,full){
   h+=cjUploadRows('job',c.id);
   h+='<div class="note-add" style="margin-top:8px"><textarea class="form-textarea" id="cjn-'+c.id+'" rows="2" placeholder="'+T('Write a note')+'"></textarea><div class="note-add-btns"><button class="btn btn-outline btn-sm" onclick="pickCjFiles(\'job\',\''+c.id+'\',false)">📷 '+T('Add photos')+'</button><button class="btn btn-primary btn-sm" style="margin-left:auto" onclick="addCjNote(\''+c.id+'\')">'+T('Save note')+'</button></div></div>';
   return h+'</div>';
+}
+// "Done": he picks the phase he finished (already picked when we can tell) and can add a note.
+function openCjDone(id){
+  const c=S.cjobs.find(x=>x.id===id);if(!c)return;
+  let ph=c.phase||'';
+  const draw=()=>{$('cjd-ph').innerHTML=Object.keys(C_PHASES).map(k=>'<label class="'+(ph===k?'on':'')+'" data-k="'+k+'">'+esc(T(C_PHASES[k]))+'</label>').join('');
+    $('cjd-ph').querySelectorAll('label').forEach(l=>l.onclick=()=>{ph=l.dataset.k;draw();});};
+  openModal({title:T('Done'),body:'<p style="font-size:15px;margin-bottom:10px"><b>'+esc(c.address)+'</b></p><div class="form-label">'+T('Which phase did you finish?')+'</div><div class="ph-pick" id="cjd-ph" style="margin-bottom:12px"></div>'+
+    '<div class="form-group"><label class="form-label">'+T('Anything the office should know (optional)')+'</label><textarea class="form-textarea" id="cjd-note" rows="2"></textarea></div>',
+    buttons:[{label:T('Cancel'),fn:closeModal},{label:'✅ '+T('Send'),cls:'btn-green',fn:()=>{
+      if(!ph){toast(T('Pick the phase.'),true);return;}
+      const note=$('cjd-note').value.trim();closeModal();
+      mutate('cjDone',{id,phase:ph,note,reqId:genId('q_')},()=>{c.done={date:todayStr(),by:S.me.id,byName:S.me.name,phase:ph,note};c.phase=ph;});
+      toast(T('Thank you. The office was told.'));
+    }}]});
+  draw();
 }
 function addCjNote(id){
   const el=$('cjn-'+id);const text=el?el.value.trim():'';if(!text)return;
@@ -2456,7 +2478,7 @@ function renderCReport(){
     h+='<div class="paid-banner">✓ '+T('Report turned in')+' '+esc(fmtShortL(r.submittedDate))+'<small>'+T('The office has it. You can still change it until the check is ready.')+'</small></div>';
   }
   if(locked||(r&&!CR.editing[week])){
-    h+=r.homes.map(x=>'<div class="rep-home"><b>'+esc(x.address||T('No address'))+'</b> · '+esc(T(C_PHASES[x.phase]||''))+'<div class="muted">'+T('Plumbing fixtures')+': '+esc(String(x.fix||0))+(x.fixDesc?' ('+esc(x.fixDesc)+')':'')+' · '+T('Gas openings')+': '+esc(String(x.gas||0))+(x.extras.length?' · '+T('Extras')+': '+esc(x.extras.map(e=>e.n+' '+e.desc).join(', ')):'')+'</div></div>').join('');
+    h+=r.homes.map(x=>'<div class="rep-home"><b>'+esc(x.address||T('No address'))+'</b> · '+esc(T(C_PHASES[x.phase]||''))+(C_FLAT[x.phase]?(x.extras.length?'<div class="muted">'+T('Extras')+': '+esc(x.extras.map(e=>e.n+' '+e.desc).join(', '))+'</div>':''):'<div class="muted">'+T('Plumbing fixtures')+': '+esc(String(x.fix||0))+(x.fixDesc?' ('+esc(x.fixDesc)+')':'')+' · '+T('Gas openings')+': '+esc(String(x.gas||0))+(x.extras.length?' · '+T('Extras')+': '+esc(x.extras.map(e=>e.n+' '+e.desc).join(', ')):'')+'</div>')+'</div>').join('');
     if(r.files.length)h+='<div class="svc-files">'+r.files.map(f=>fileBtn(f,'report',r.id)).join('')+'</div>';
     if(r.notes)h+='<div class="cj-note"><b>'+T('Notes (optional)')+':</b> '+esc(r.notes)+'</div>';
     if(!locked)h+='<button class="btn btn-outline" style="width:100%;margin-top:6px;padding:13px" onclick="CR.editing[\''+week+'\']=1;render()">✎ '+T('Change my report')+'</button>';
@@ -2475,9 +2497,12 @@ function renderCReport(){
       '<label class="form-label">'+T('Job address')+'</label><input class="form-input" id="cra-'+x.id+'" data-h="'+x.id+'" data-f="address" oninput="crSet(this)" value="'+esc(x.address)+'" placeholder="'+T('Type the address')+'">')+'</div>'+
       (d.homes.length>1?'<button class="icon-btn" title="'+T('Remove')+'" onclick="crDelHome(\''+x.id+'\')">✕</button>':'')+'</div>';
     c+='<div class="form-label" style="margin-top:10px">'+T('Phase')+'</div><div class="ph-pick">'+Object.keys(C_PHASES).map(k=>'<label class="'+(x.phase===k?'on':'')+'" onclick="crPhase(\''+x.id+'\',\''+k+'\')">'+T(C_PHASES[k])+'</label>').join('')+'</div>';
+    if(C_FLAT[x.phase])c+='<div class="muted" style="margin-top:10px">'+T('One price for this phase. Nothing to count.')+'</div>';
+    else{
     c+='<div class="form-label" style="margin-top:10px">'+T('How many')+'</div>';
     c+='<div class="num-row"><label for="crf-'+x.id+'">'+T('Plumbing fixtures')+'</label><input id="crf-'+x.id+'" type="number" inputmode="numeric" min="0" data-h="'+x.id+'" data-f="fix" oninput="crSet(this)" value="'+esc(x.fix)+'"></div>';
     c+='<div class="num-row"><label for="crg-'+x.id+'">'+T('Gas openings')+'</label><input id="crg-'+x.id+'" type="number" inputmode="numeric" min="0" data-h="'+x.id+'" data-f="gas" oninput="crSet(this)" value="'+esc(x.gas)+'"></div>';
+    }
     c+='<div class="form-label" style="margin-top:10px">'+T('Extras')+'</div>'+x.extras.map(e=>'<div class="x-row"><input class="xn" id="crxn-'+e.id+'" type="number" inputmode="numeric" min="0" placeholder="#" data-h="'+x.id+'" data-x="'+e.id+'" data-f="n" oninput="crSet(this)" value="'+esc(e.n)+'"><input class="xd" id="crxd-'+e.id+'" placeholder="'+T('What was it')+'" data-h="'+x.id+'" data-x="'+e.id+'" data-f="desc" oninput="crSet(this)" value="'+esc(e.desc)+'"></div>').join('')+
       '<button class="btn btn-outline btn-sm" onclick="crAddExtra(\''+x.id+'\')">+ '+T('Add extra')+'</button>';
     return c+'</div>';
@@ -2507,7 +2532,7 @@ function crFromJob(id){
 }
 function crSubmit(){
   const week=crWeek(),d=crDraft(week);
-  const homes=d.homes.map(x=>({id:x.id,jobId:x.jobId||'',address:(x.address||'').trim(),phase:x.phase,fix:Number(x.fix)||0,fixDesc:(x.fixDesc||'').trim(),gas:Number(x.gas)||0,
+  const homes=d.homes.map(x=>({id:x.id,jobId:x.jobId||'',address:(x.address||'').trim(),phase:x.phase,fix:C_FLAT[x.phase]?1:(Number(x.fix)||0),fixDesc:C_FLAT[x.phase]?'':(x.fixDesc||'').trim(),gas:C_FLAT[x.phase]?0:(Number(x.gas)||0),
     extras:x.extras.filter(e=>(e.desc||'').trim()||Number(e.n)).map(e=>({id:e.id,n:Number(e.n)||0,desc:(e.desc||'').trim()}))}))
     .filter(x=>x.address||x.fix||x.gas||x.extras.length);
   if(!homes.length){toast(T('Add at least one address.'),true);return;}
@@ -2608,6 +2633,9 @@ function coLine(h,label,cntKey,rateKey,extra){
   const n=Number(h[cntKey])||0,rate=Number(h[rateKey])||0;
   return '<tr><td>'+label+'</td><td class="r"><input class="cnt" id="ce-'+h.id+'-'+cntKey+'" type="number" min="0" data-h="'+h.id+'" data-f="'+cntKey+'" oninput="coSet(this)" value="'+esc(h[cntKey]||'')+'"></td><td class="r">× $<input class="rate" id="ce-'+h.id+'-'+rateKey+'" type="number" min="0" step="0.01" data-h="'+h.id+'" data-f="'+rateKey+'" oninput="coSet(this)" value="'+esc(h[rateKey]||'')+'"></td><td class="r" data-amt="'+h.id+'-'+cntKey+'">'+money(n*rate)+'</td></tr>'+(extra||'');
 }
+function coFlatLine(h){
+  return '<tr><td>'+esc(C_PHASES[h.phase])+' <span class="muted">(one price)</span></td><td></td><td class="r">$<input class="rate" id="ce-'+h.id+'-fixRate" type="number" min="0" step="0.01" data-h="'+h.id+'" data-f="fixRate" oninput="coSet(this)" value="'+esc(h.fixRate||'')+'"></td><td class="r" data-amt="'+h.id+'-fix">'+money(Number(h.fixRate)||0)+'</td></tr>';
+}
 function coEditor(r){
   const E=CO.edit;if(!E||E.id!==r.id)return '';
   let h='<div class="full-card"><div class="full-card-title">'+esc(r.contractorName)+'\'s report · week of '+esc(fmtShort(r.week))+(r.status==='ready'?'<span class="chip chip-green">Check ready '+esc(fmtShort(r.readyDate))+'</span>':'')+'</div>';
@@ -2618,8 +2646,8 @@ function coEditor(r){
   h+=E.homes.map(x=>{
     let c='<div class="rep-home" style="background:var(--cream)"><div class="rep-home-top"><div style="flex:1;min-width:0">'+
       (x.jobId?'<b>'+esc(x.address)+'</b>':'<input class="form-input" id="ce-'+x.id+'-address" list="co-houses" data-h="'+x.id+'" data-f="address" oninput="coSet(this)" value="'+esc(x.address||'')+'" placeholder="Address">')+
-      '</div><select class="form-select" style="max-width:170px" data-h="'+x.id+'" data-f="phase" onchange="coSet(this);coFillRates(\''+x.id+'\')"><option value="">Phase</option>'+Object.keys(C_PHASES).map(k=>'<option value="'+k+'"'+(x.phase===k?' selected':'')+'>'+esc(C_PHASES[k])+'</option>').join('')+'</select><button class="icon-btn" title="Take this house off" onclick="coDelHome(\''+x.id+'\')">✕</button></div>';
-    c+='<table class="pay-table"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><tbody>'+coLine(x,'Fixtures'+(x.fixDesc?' <span class="muted">('+esc(x.fixDesc)+')</span>':''),'fix','fixRate')+coLine(x,'Gas openings','gas','gasRate')+
+      '</div><select class="form-select" style="max-width:170px" data-h="'+x.id+'" data-f="phase" onchange="coSet(this);coFillRates(\''+x.id+'\');render()"><option value="">Phase</option>'+Object.keys(C_PHASES).map(k=>'<option value="'+k+'"'+(x.phase===k?' selected':'')+'>'+esc(C_PHASES[k])+'</option>').join('')+'</select><button class="icon-btn" title="Take this house off" onclick="coDelHome(\''+x.id+'\')">✕</button></div>';
+    c+='<table class="pay-table"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><tbody>'+(C_FLAT[x.phase]?coFlatLine(x):coLine(x,'Fixtures'+(x.fixDesc?' <span class="muted">('+esc(x.fixDesc)+')</span>':''),'fix','fixRate')+coLine(x,'Gas openings','gas','gasRate'))+
       x.extras.map(e=>'<tr><td><input class="desc" id="ce-'+e.id+'-desc" data-h="'+x.id+'" data-x="'+e.id+'" data-f="desc" oninput="coSet(this)" value="'+esc(e.desc||'')+'" placeholder="Extra"></td><td class="r"><input class="cnt" id="ce-'+e.id+'-n" type="number" min="0" data-h="'+x.id+'" data-x="'+e.id+'" data-f="n" oninput="coSet(this)" value="'+esc(e.n||'')+'"></td><td class="r">× $<input class="rate" id="ce-'+e.id+'-rate" type="number" min="0" step="0.01" data-h="'+x.id+'" data-x="'+e.id+'" data-f="rate" oninput="coSet(this)" value="'+esc(e.rate||'')+'"></td><td class="r" data-amt="'+x.id+'-x-'+e.id+'">'+money((Number(e.n)||0)*(Number(e.rate)||0))+'</td></tr>').join('')+
       '</tbody></table><button class="btn btn-outline btn-sm" style="margin-top:6px" onclick="coAddExtra(\''+x.id+'\')">+ Extra</button><div class="pay-sub"><span>Subtotal</span><span data-sub="'+x.id+'"></span></div></div>';
     return c;
@@ -2647,13 +2675,13 @@ function coFillRates(hid){
   if(!Number(h.gasRate)&&pr.gas)h.gasRate=pr.gas;
   render();
 }
-function coHomeTotal(h){return (Number(h.fix)||0)*(Number(h.fixRate)||0)+(Number(h.gas)||0)*(Number(h.gasRate)||0)+h.extras.reduce((s,e)=>s+(Number(e.n)||0)*(Number(e.rate)||0),0);}
+function coHomeTotal(h){if(C_FLAT[h.phase])return (Number(h.fixRate)||0)+h.extras.reduce((s,e)=>s+(Number(e.n)||0)*(Number(e.rate)||0),0);return (Number(h.fix)||0)*(Number(h.fixRate)||0)+(Number(h.gas)||0)*(Number(h.gasRate)||0)+h.extras.reduce((s,e)=>s+(Number(e.n)||0)*(Number(e.rate)||0),0);}
 function coTotals(){
   const E=CO.edit;if(!E)return;let g=0;
   E.homes.forEach(h=>{
     const t=coHomeTotal(h);g+=t;
     const sub=document.querySelector('[data-sub="'+h.id+'"]');if(sub)sub.textContent=money(t);
-    [['fix','fixRate'],['gas','gasRate']].forEach(k=>{const a=document.querySelector('[data-amt="'+h.id+'-'+k[0]+'"]');if(a)a.textContent=money((Number(h[k[0]])||0)*(Number(h[k[1]])||0));});
+    [['fix','fixRate'],['gas','gasRate']].forEach(k=>{const a=document.querySelector('[data-amt="'+h.id+'-'+k[0]+'"]');if(a)a.textContent=money((C_FLAT[h.phase]&&k[0]==='fix'?1:(Number(h[k[0]])||0))*(Number(h[k[1]])||0));});
     h.extras.forEach(e=>{const a=document.querySelector('[data-amt="'+h.id+'-x-'+e.id+'"]');if(a)a.textContent=money((Number(e.n)||0)*(Number(e.rate)||0));});
   });
   const el=$('co-grand');if(el)el.textContent=money(g);
@@ -2663,7 +2691,7 @@ function coAddHome(){CO.edit.homes.push({id:genId('h_'),jobId:'',address:'',phas
 function coDelHome(hid){if(!confirm('Take this house off the report?'))return;CO.edit.homes=CO.edit.homes.filter(x=>x.id!==hid);render();}
 function coSave(ready){
   const E=CO.edit;if(!E)return;const id=E.id;
-  const homes=E.homes.map(h=>({id:h.id,jobId:h.jobId||'',address:(h.address||'').trim(),phase:h.phase||'',fix:Number(h.fix)||0,fixDesc:h.fixDesc||'',gas:Number(h.gas)||0,fixRate:Number(h.fixRate)||0,gasRate:Number(h.gasRate)||0,
+  const homes=E.homes.map(h=>({id:h.id,jobId:h.jobId||'',address:(h.address||'').trim(),phase:h.phase||'',fix:C_FLAT[h.phase]?1:(Number(h.fix)||0),fixDesc:h.fixDesc||'',gas:C_FLAT[h.phase]?0:(Number(h.gas)||0),fixRate:Number(h.fixRate)||0,gasRate:C_FLAT[h.phase]?0:(Number(h.gasRate)||0),
     extras:h.extras.filter(e=>(e.desc||'').trim()||Number(e.n)).map(e=>({id:e.id,n:Number(e.n)||0,desc:(e.desc||'').trim(),rate:Number(e.rate)||0}))}));
   const total=homes.reduce((s,h)=>s+coHomeTotal(h),0);
   if(ready&&!confirm('Tell '+(S.creports.find(x=>x.id===id)||{}).contractorName+' his check for '+money(total)+' is ready to be picked up?'))return;
