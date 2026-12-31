@@ -494,6 +494,7 @@
   <div class="detail-header">
     <button class="back-btn" onclick="closeDetail()" aria-label="Back"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
     <div class="detail-title-wrap"><a class="detail-title" id="detail-title" target="_blank" rel="noopener"></a><div class="detail-meta" id="detail-meta"></div></div>
+    <button class="btn btn-outline btn-sm" id="detail-edit" style="display:none;flex:none">✎ Edit</button>
   </div>
   <div class="detail-body" id="detail-body"></div>
 </div>
@@ -1172,6 +1173,8 @@ function renderDetail(){
   const own=isOwner();
   const t=$('detail-title');t.innerHTML='<span class="pin">📍</span>'+esc(job.address);t.href=mapsUrl(job);
   $('detail-meta').textContent=[cityFull(job.city),job.zip,job.builder,job.subdivision,job.lot].filter(Boolean).join(' · ')||'Tap the address to open Maps';
+  // Edit sits at the top next to the address (owners only).
+  const eb=$('detail-edit');eb.style.display=isOwner()?'':'none';eb.onclick=()=>openJobModal(job.id);
   let h='';
   const fails=openFails(job);
   if(fails.length)h+='<div class="fail-box">'+fails.map(f=>'<div><b>✕ '+esc(f.label)+' inspection failed '+esc(fmtShort(f.entry.date))+'</b>'+(f.entry.note?': '+esc(f.entry.note):'')+'</div>').join('')+'</div>';
@@ -1188,7 +1191,7 @@ function renderDetail(){
     (cons.map(c=>contactRow(c,false)).join('')||'<div class="muted" style="padding:2px 0">'+(own?'No contact yet. Add one in the Phone Book with the same builder and neighborhood, or tap Change.':'No contact saved for this house yet.')+'</div>')+'</div></div></div>';
   // Buttons. Only Brenda and Teodoro get Edit and Mark complete.
   h+='<div class="action-row">'+(job.status==='complete'?'':'<button class="btn btn-ready" onclick="openReadyModal()">🔔 Ready for Inspection</button>')+'<a class="btn btn-outline" href="'+esc(mapsUrl(job))+'" target="_blank" rel="noopener">📍 Open in Maps</a><button class="btn btn-outline" onclick="openLogModal()">📝 Log visit</button>'+
-    (own?'<button class="btn btn-outline" onclick="openJobModal(\''+job.id+'\')">✎ Edit</button><button class="btn '+(job.status==='complete'?'btn-outline':'btn-green')+'" onclick="toggleComplete()">'+(job.status==='complete'?'↩ Reactivate':'✓ Mark Complete')+'</button>'+(job.status==='complete'?'<button class="btn btn-outline" onclick="openForWarranty()">🛠 Open for warranty</button>':''):'')+
+    (own?'<button class="btn '+(job.status==='complete'?'btn-outline':'btn-green')+'" onclick="toggleComplete()">'+(job.status==='complete'?'↩ Reactivate':'✓ Mark Complete')+'</button>'+(job.status==='complete'?'<button class="btn btn-outline" onclick="openForWarranty()">🛠 Open for warranty</button>':''):'')+
     workDateBar()+'</div>';
   // checklist
   const p=checklistProgress(job);
