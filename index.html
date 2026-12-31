@@ -715,7 +715,7 @@ document.addEventListener('focusout',()=>{if(renderPending)setTimeout(()=>{if(re
 
 // ---------- tabs and top level render
 function tabsFor(){
-  if(isContractor())return [['cjobs','🏠 '+T('My jobs')],['creport','🧾 '+T('Weekly report')]];
+  if(isContractor())return [['cjobs','🏠 '+T('My jobs')],['creport','🧾 '+T('My week')]];
   const mine=myListItems().filter(x=>!x.done&&x.date&&x.date<=todayStr()).length;
   const fails=S.jobs.filter(j=>j.status!=='complete'&&openFails(j).length).length;
   const toSet=isOwner()?allReqs().filter(x=>!x.r.setDate).length:0;
@@ -2147,7 +2147,7 @@ function cjOpenCard(){
   const open=(S.cjobs||[]).filter(c=>!cjReported(c)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.contractorName<b.contractorName?-1:1));
   if(!open.length)return '';
   const t=todayStr();
-  return '<div class="list-card today-card"><div class="list-head">🧾 Jobs sent · waiting on report<span>'+open.length+'</span></div>'+open.map(c=>
+  return '<div class="list-card today-card"><div class="list-head">🧾 Jobs sent · not done yet<span>'+open.length+'</span></div>'+open.map(c=>
     '<div class="tline" style="padding:6px 0;border-bottom:1px solid var(--border)"><b style="color:var(--ink)">'+esc(c.contractorName)+'</b> '+
     (c.jobId?'<span class="house-link" onclick="openDetail(\''+c.jobId+'\')">'+esc(c.address)+'</span>':esc(c.address))+
     ' <span class="chip '+(c.date<t?'chip-amber':'chip-grey')+'">'+esc(fmtDay(c.date))+'</span>'+
@@ -2281,7 +2281,7 @@ function renderInspTop(){
 let lang=lsGet('pjt_lang')||'en';
 function setLang(l){lang=l;lsSet('pjt_lang',l);if(modalOpen())closeModal();render();}
 const ES={
-  'My jobs':'Mis trabajos','Weekly report':'Reporte semanal','Sync':'Actualizar','Today':'Hoy','Tomorrow':'Mañana',
+  'My jobs':'Mis trabajos','Weekly report':'Reporte semanal','My week':'Mi semana','Finished jobs this week':'Trabajos terminados esta semana','No finished jobs this week yet.':'Todavía no hay trabajos terminados esta semana.','When you tap Done on a job, it shows up here and the office gets it. That is your report.':'Cuando tocas Terminado en un trabajo, aparece aquí y la oficina lo recibe. Ese es tu reporte.','Paid this Friday':'Se paga este viernes','Call the office if something needs to change.':'Llama a la oficina si algo necesita cambiar.','Count what you did':'Cuenta lo que hiciste','Sync':'Actualizar','Today':'Hoy','Tomorrow':'Mañana',
   'Directions':'Cómo llegar','Blueprints':'Planos','Note from the office':'Nota de la oficina','Your notes and pictures':'Tus notas y fotos',
   'Write a note':'Escribe una nota','Add photos':'Agregar fotos','Save note':'Guardar nota','No jobs sent to you right now.':'No tienes trabajos por ahora.',
   'Earlier':'Antes','Your check is ready to be picked up at the office.':'Tu cheque está listo para recoger en la oficina.','Week of':'Semana del',
@@ -2406,7 +2406,6 @@ function cjCard(c,full){
   const rep=crReport(weekStart(c.date));
   if(c.done)h+='<div class="paid-banner" style="margin:10px 0 0">✅ '+T('Done')+' '+esc(fmtShortL(c.done.date))+(c.done.phase?' · '+esc(T(C_PHASES[c.done.phase]||'')):'')+(c.done.note?'<small>'+esc(c.done.note)+'</small>':'')+'</div>';
   else h+='<div class="cj-btns"><button class="btn btn-green" style="flex:1;padding:13px" onclick="openCjDone(\''+c.id+'\')">✅ '+T('Done, ready for inspection')+'</button></div>';
-  h+='<div class="cj-btns"><button class="btn btn-outline" style="flex:1" onclick="crFromJob(\''+c.id+'\')">🧾 '+T(rep&&rep.status==='ready'?'See my report':'Add to my weekly report')+'</button></div>';
   if(!full)return h+'</div>';
   h+='<div class="svc-sub">'+T('Your notes and pictures')+'</div>';
   h+=c.replies.map(n=>'<div class="svc-note"><b>'+esc(n.by===S.me.id?S.me.name:T('Office')+' ('+n.byName+')')+'</b> · '+esc(fmtShortL(n.date))+': '+esc(n.text)+(n.by===S.me.id?' <a href="#" style="color:var(--ink-faint)" onclick="delCjNote(\''+c.id+'\',\''+n.id+'\');return false">'+T('remove')+'</a>':'')+'</div>').join('');
@@ -2415,21 +2414,50 @@ function cjCard(c,full){
   h+='<div class="note-add" style="margin-top:8px"><textarea class="form-textarea" id="cjn-'+c.id+'" rows="2" placeholder="'+T('Write a note')+'"></textarea><div class="note-add-btns"><button class="btn btn-outline btn-sm" onclick="pickCjFiles(\'job\',\''+c.id+'\',false)">📷 '+T('Add photos')+'</button><button class="btn btn-primary btn-sm" style="margin-left:auto" onclick="addCjNote(\''+c.id+'\')">'+T('Save note')+'</button></div></div>';
   return h+'</div>';
 }
-// "Done": he picks the phase he finished (already picked when we can tell) and can add a note.
+// "Done": he picks the phase he finished (only the phases he does) and, for Top out and Trim, counts
+// fixtures, gas openings and extras. That is his report for this job: it goes on this week's pay list.
+function myPhases(){const p=(S.settings&&S.settings.myPhases)||[];return p.length?p:Object.keys(C_PHASES);}
 function openCjDone(id){
   const c=S.cjobs.find(x=>x.id===id);if(!c)return;
-  let ph=c.phase||'';
-  const draw=()=>{$('cjd-ph').innerHTML=Object.keys(C_PHASES).map(k=>'<label class="'+(ph===k?'on':'')+'" data-k="'+k+'">'+esc(T(C_PHASES[k]))+'</label>').join('');
-    $('cjd-ph').querySelectorAll('label').forEach(l=>l.onclick=()=>{ph=l.dataset.k;draw();});};
+  const ok=myPhases();
+  let ph=ok.indexOf(c.phase)>=0?c.phase:(ok.length===1?ok[0]:'');
+  const extras=[{id:genId('x_'),n:'',desc:''}];
+  const keep=()=>{const v={};document.querySelectorAll('#cjd-counts input').forEach(i=>{v[i.id]=i.value;});return v;};
+  const drawCounts=()=>{
+    const v=keep();
+    let h='';
+    if(ph&&!C_FLAT[ph]){
+      h='<div class="form-label">'+T('Count what you did')+'</div>'+
+        '<div class="num-row"><label for="cjd-fix">'+T('Plumbing fixtures')+'</label><input id="cjd-fix" type="number" inputmode="numeric" min="0"></div>'+
+        '<div class="num-row"><label for="cjd-gas">'+T('Gas openings')+'</label><input id="cjd-gas" type="number" inputmode="numeric" min="0"></div>'+
+        '<div class="form-label" style="margin-top:8px">'+T('Extras')+'</div>'+extras.map(e=>'<div class="x-row"><input class="xn" id="cjdxn-'+e.id+'" type="number" inputmode="numeric" min="0" placeholder="#"><input class="xd" id="cjdxd-'+e.id+'" placeholder="'+T('What was it')+'"></div>').join('')+
+        '<button class="btn btn-outline btn-sm" id="cjd-addx">+ '+T('Add extra')+'</button>';
+    }else if(ph)h='<div class="muted" style="margin-bottom:4px">'+T('One price for this phase. Nothing to count.')+'</div>';
+    $('cjd-counts').innerHTML=h;
+    Object.keys(v).forEach(k=>{const el=$(k);if(el)el.value=v[k];});
+    const ax=$('cjd-addx');if(ax)ax.onclick=()=>{extras.push({id:genId('x_'),n:'',desc:''});drawCounts();};
+  };
+  const draw=()=>{$('cjd-ph').innerHTML=ok.map(k=>'<label class="'+(ph===k?'on':'')+'" data-k="'+k+'">'+esc(T(C_PHASES[k]))+'</label>').join('');
+    $('cjd-ph').querySelectorAll('label').forEach(l=>l.onclick=()=>{ph=l.dataset.k;draw();drawCounts();});};
   openModal({title:T('Done'),body:'<p style="font-size:15px;margin-bottom:10px"><b>'+esc(c.address)+'</b></p><div class="form-label">'+T('Which phase did you finish?')+'</div><div class="ph-pick" id="cjd-ph" style="margin-bottom:12px"></div>'+
+    '<div id="cjd-counts" style="margin-bottom:12px"></div>'+
     '<div class="form-group"><label class="form-label">'+T('Anything the office should know (optional)')+'</label><textarea class="form-textarea" id="cjd-note" rows="2"></textarea></div>',
     buttons:[{label:T('Cancel'),fn:closeModal},{label:'✅ '+T('Send'),cls:'btn-green',fn:()=>{
       if(!ph){toast(T('Pick the phase.'),true);return;}
+      const flat=!!C_FLAT[ph];
+      const line={fix:flat?1:(Number(($('cjd-fix')||{}).value)||0),fixDesc:'',gas:flat?0:(Number(($('cjd-gas')||{}).value)||0),
+        extras:flat?[]:extras.map(e=>({id:e.id,n:Number(($('cjdxn-'+e.id)||{}).value)||0,desc:((($('cjdxd-'+e.id)||{}).value)||'').trim()})).filter(e=>e.n||e.desc)};
       const note=$('cjd-note').value.trim();closeModal();
-      mutate('cjDone',{id,phase:ph,note,reqId:genId('q_')},()=>{c.done={date:todayStr(),by:S.me.id,byName:S.me.name,phase:ph,note};c.phase=ph;});
+      mutate('cjDone',{id,phase:ph,note,reqId:genId('q_'),line},()=>{
+        c.done={date:todayStr(),by:S.me.id,byName:S.me.name,phase:ph,note};c.phase=ph;
+        const week=weekStart(todayStr());let r=crReport(week);
+        const hl={id:'h_'+c.id,jobId:c.jobId,address:c.address,phase:ph,fix:line.fix,fixDesc:'',gas:line.gas,extras:line.extras};
+        if(r&&r.status!=='ready'){r.homes=r.homes.filter(x=>x.id!==hl.id);r.homes.push(hl);}
+        else if(!r)S.creports.push({id:genId('cr_'),contractorId:S.me.id,contractorName:S.me.name,week,status:'submitted',homes:[hl],notes:'',files:[],submittedDate:todayStr(),readyDate:'',ownerNote:''});
+      });
       toast(T('Thank you. The office was told.'));
     }}]});
-  draw();
+  draw();drawCounts();
 }
 function addCjNote(id){
   const el=$('cjn-'+id);const text=el?el.value.trim():'';if(!text)return;
@@ -2478,53 +2506,19 @@ function renderCReport(){
   const thisW=weekStart(todayStr()),lastW=addDays(thisW,-7),week=crWeek();
   const r=crReport(week);
   const locked=r&&r.status==='ready';
-  const mode=CR.mode||(r&&r.files.length&&!r.homes.length?'photo':'fill');
-  let h='<div class="toolbar" style="margin-bottom:10px"><div class="section-title" style="margin:0">'+T('Weekly report')+'</div>'+langSwitch()+'</div>';
+  let h='<div class="toolbar" style="margin-bottom:10px"><div class="section-title" style="margin:0">'+T('My week')+'</div>'+langSwitch()+'</div>';
   h+='<div class="seg" style="display:inline-flex;margin-bottom:6px"><button class="'+(week===thisW?'on':'')+'" onclick="crSetWeek(\''+thisW+'\')">'+T('This week')+'</button><button class="'+(week===lastW?'on':'')+'" onclick="crSetWeek(\''+lastW+'\')">'+T('Last week')+'</button></div>';
-  h+='<div class="muted" style="margin-bottom:10px">'+T('Week of')+' '+esc(fmtShortL(week))+' · '+T('Due Friday morning')+'</div>';
-  if(locked){
-    h+='<div class="paid-banner">✅ '+T('Your check is ready to be picked up at the office.')+(r.ownerNote?'<small>'+esc(r.ownerNote)+'</small>':'')+'</div>';
-    h+='<div class="muted" style="margin-bottom:8px">'+T('This week is done and the check is ready.')+'</div>';
-  }else if(r)h+='<div class="chip chip-green" style="margin-bottom:10px">✓ '+T('Turned in')+' '+esc(fmtShortL(r.submittedDate))+'</div><div class="muted" style="margin-bottom:10px">'+T('You can still change it until the check is ready.')+'</div>';
-  else h+='<div class="chip chip-amber" style="margin-bottom:10px">'+T('Not turned in yet')+'</div>';
-  // Once it is turned in, he sees what he sent, with a button to change it until the check is ready.
-  if(r&&!locked&&!CR.editing[week]){
-    h=h.replace(/<div class="chip chip-green"[\s\S]*$/,'');
-    h+='<div class="paid-banner">✓ '+T('Report turned in')+' '+esc(fmtShortL(r.submittedDate))+'<small>'+T('The office has it. You can still change it until the check is ready.')+'</small></div>';
-  }
-  if(locked||(r&&!CR.editing[week])){
-    h+=r.homes.map(x=>'<div class="rep-home"><b>'+esc(x.address||T('No address'))+'</b> · '+esc(T(C_PHASES[x.phase]||''))+(C_FLAT[x.phase]?(x.extras.length?'<div class="muted">'+T('Extras')+': '+esc(x.extras.map(e=>e.n+' '+e.desc).join(', '))+'</div>':''):'<div class="muted">'+T('Plumbing fixtures')+': '+esc(String(x.fix||0))+(x.fixDesc?' ('+esc(x.fixDesc)+')':'')+' · '+T('Gas openings')+': '+esc(String(x.gas||0))+(x.extras.length?' · '+T('Extras')+': '+esc(x.extras.map(e=>e.n+' '+e.desc).join(', ')):'')+'</div>')+'</div>').join('');
+  h+='<div class="muted" style="margin-bottom:10px">'+T('Week of')+' '+esc(fmtShortL(week))+(locked?'':' · '+T('Paid this Friday'))+'</div>';
+  if(locked)h+='<div class="paid-banner">✅ '+T('Your check is ready to be picked up at the office.')+(r.ownerNote?'<small>'+esc(r.ownerNote)+'</small>':'')+'</div>';
+  const homes=r?r.homes:[];
+  if(!homes.length)h+='<div class="empty-state">'+T('No finished jobs this week yet.')+'<br><span class="muted">'+T('When you tap Done on a job, it shows up here and the office gets it. That is your report.')+'</span></div>';
+  else{
+    h+='<div class="form-label">'+T('Finished jobs this week')+'</div>';
+    h+=homes.map(x=>'<div class="rep-home"><b>'+esc(x.address||T('No address'))+'</b> · '+esc(T(C_PHASES[x.phase]||''))+(C_FLAT[x.phase]?(x.extras.length?'<div class="muted">'+T('Extras')+': '+esc(x.extras.map(e=>e.n+' '+e.desc).join(', '))+'</div>':''):'<div class="muted">'+T('Plumbing fixtures')+': '+esc(String(x.fix||0))+(x.fixDesc?' ('+esc(x.fixDesc)+')':'')+' · '+T('Gas openings')+': '+esc(String(x.gas||0))+(x.extras.length?' · '+T('Extras')+': '+esc(x.extras.map(e=>e.n+' '+e.desc).join(', ')):'')+'</div>')+'</div>').join('');
     if(r.files.length)h+='<div class="svc-files">'+r.files.map(f=>fileBtn(f,'report',r.id)).join('')+'</div>';
     if(r.notes)h+='<div class="cj-note"><b>'+T('Notes (optional)')+':</b> '+esc(r.notes)+'</div>';
-    if(!locked)h+='<button class="btn btn-outline" style="width:100%;margin-top:6px;padding:13px" onclick="CR.editing[\''+week+'\']=1;render()">✎ '+T('Change my report')+'</button>';
-    $('creport-body').innerHTML=h;return;
+    h+='<div class="muted" style="margin-top:8px">'+T('Call the office if something needs to change.')+'</div>';
   }
-  h+='<div class="mode-pick"><button class="'+(mode==='photo'?'on':'')+'" onclick="crSetMode(\'photo\')">📷 '+T('Take a picture')+'</button><button class="'+(mode==='fill'?'on':'')+'" onclick="crSetMode(\'fill\')">✍️ '+T('Fill it out')+'</button></div>';
-  if(mode==='photo'){
-    h+='<div class="drop-box" onclick="crPickPhoto()">📷 '+T('Tap to take a picture of your paper report')+'<br><span class="muted">'+T('You can add more than one page')+'</span></div>';
-    if(r){h+=cjUploadRows('report',r.id);if(r.files.length)h+='<div class="svc-sub">'+T('Pictures')+'</div><div class="svc-files">'+r.files.map(f=>fileBtn(f,'report',r.id)).join('')+'</div>';}
-    else h+=cjUploadRows('report','');
-    $('creport-body').innerHTML=h;return;
-  }
-  const d=crDraft(week);
-  h+=d.homes.map(x=>{
-    let c='<div class="rep-home"><div class="rep-home-top"><div style="flex:1;min-width:0">'+(x.fromJob||x.jobId?'<div class="cj-addr">'+esc(x.address)+'</div>'+(x.fromJob?'<div class="muted">'+T('From your jobs this week')+'</div>':''):
-      '<label class="form-label">'+T('Job address')+'</label><input class="form-input" id="cra-'+x.id+'" data-h="'+x.id+'" data-f="address" oninput="crSet(this)" value="'+esc(x.address)+'" placeholder="'+T('Type the address')+'">')+'</div>'+
-      (d.homes.length>1?'<button class="icon-btn" title="'+T('Remove')+'" onclick="crDelHome(\''+x.id+'\')">✕</button>':'')+'</div>';
-    c+='<div class="form-label" style="margin-top:10px">'+T('Phase')+'</div><div class="ph-pick">'+Object.keys(C_PHASES).map(k=>'<label class="'+(x.phase===k?'on':'')+'" onclick="crPhase(\''+x.id+'\',\''+k+'\')">'+T(C_PHASES[k])+'</label>').join('')+'</div>';
-    if(C_FLAT[x.phase])c+='<div class="muted" style="margin-top:10px">'+T('One price for this phase. Nothing to count.')+'</div>';
-    else{
-    c+='<div class="form-label" style="margin-top:10px">'+T('How many')+'</div>';
-    c+='<div class="num-row"><label for="crf-'+x.id+'">'+T('Plumbing fixtures')+'</label><input id="crf-'+x.id+'" type="number" inputmode="numeric" min="0" data-h="'+x.id+'" data-f="fix" oninput="crSet(this)" value="'+esc(x.fix)+'"></div>';
-    c+='<div class="num-row"><label for="crg-'+x.id+'">'+T('Gas openings')+'</label><input id="crg-'+x.id+'" type="number" inputmode="numeric" min="0" data-h="'+x.id+'" data-f="gas" oninput="crSet(this)" value="'+esc(x.gas)+'"></div>';
-    }
-    c+='<div class="form-label" style="margin-top:10px">'+T('Extras')+'</div>'+x.extras.map(e=>'<div class="x-row"><input class="xn" id="crxn-'+e.id+'" type="number" inputmode="numeric" min="0" placeholder="#" data-h="'+x.id+'" data-x="'+e.id+'" data-f="n" oninput="crSet(this)" value="'+esc(e.n)+'"><input class="xd" id="crxd-'+e.id+'" placeholder="'+T('What was it')+'" data-h="'+x.id+'" data-x="'+e.id+'" data-f="desc" oninput="crSet(this)" value="'+esc(e.desc)+'"></div>').join('')+
-      '<button class="btn btn-outline btn-sm" onclick="crAddExtra(\''+x.id+'\')">+ '+T('Add extra')+'</button>';
-    return c+'</div>';
-  }).join('');
-  h+='<button class="btn btn-outline" style="width:100%;margin-bottom:12px" onclick="crAddHome()">+ '+T('Add another address')+'</button>';
-  h+='<div class="form-group"><label class="form-label">'+T('Notes (optional)')+'</label><textarea class="form-textarea" id="cr-notes" rows="2" data-f="notes" oninput="crSet(this)">'+esc(d.notes||'')+'</textarea></div>';
-  h+='<button class="btn btn-primary" style="width:100%;padding:14px;font-size:16px" onclick="crSubmit()">'+T('Turn in report')+'</button>';
   $('creport-body').innerHTML=h;
 }
 // From a job card: open his report for that week with this house and phase already filled in.
@@ -2576,17 +2570,35 @@ function crPickPhoto(){
 const CO={week:'',open:'',edit:null};
 function coWeek(){return CO.week||weekStart(todayStr());}
 function coSetWeek(w){CO.week=w;CO.open='';CO.edit=null;render();}
+// What each contractor does. Ground guys only see Ground and Sewer on their side.
+function cPhaseCard(){
+  const all=(S.settings&&S.settings.cPhases)||{};
+  const people=contractorsList();if(!people.length)return '';
+  return '<details class="qsec"'+(window.cPhaseOpen?' open':'')+' ontoggle="window.cPhaseOpen=this.open"><summary>What each contractor does</summary><div class="qbody"><div class="list-card" style="padding:8px 12px">'+people.map(u=>{
+    const mine=all[u.id]&&all[u.id].length?all[u.id]:Object.keys(C_PHASES);
+    return '<div class="st-row"><div class="q-main"><div class="q-title">'+esc(u.name)+'</div></div><div style="display:flex;gap:10px;flex-wrap:wrap">'+Object.keys(C_PHASES).map(k=>'<label style="display:flex;gap:4px;align-items:center;font-size:14px"><input type="checkbox" '+(mine.indexOf(k)>=0?'checked':'')+' onchange="setCPhase(\''+u.id+'\',\''+k+'\',this.checked)">'+esc(C_PHASES[k])+'</label>').join('')+'</div></div>';
+  }).join('')+'<div class="form-hint" style="padding:6px 0">Leave all four checked for someone who does everything.</div></div></div></details>';
+}
+function setCPhase(uid,k,on){
+  const all=JSON.parse(JSON.stringify((S.settings&&S.settings.cPhases)||{}));
+  let list=all[uid]&&all[uid].length?all[uid].slice():Object.keys(C_PHASES);
+  list=on?list.concat(list.indexOf(k)<0?[k]:[]):list.filter(x=>x!==k);
+  if(!list.length){toast('Leave at least one phase checked.',true);render();return;}
+  const full=Object.keys(C_PHASES).every(x=>list.indexOf(x)>=0);
+  if(full)delete all[uid];else all[uid]=Object.keys(C_PHASES).filter(x=>list.indexOf(x)>=0);
+  mutate('settingsSave',{cPhases:{[uid]:full?[]:all[uid]}},()=>{S.settings.cPhases=all;});
+}
 function renderContractors(){
   if(!isOwner()){$('contractors-body').innerHTML='';return;}
   const w=coWeek(),thisW=weekStart(todayStr());
-  let h='<div class="toolbar" style="margin-bottom:8px"><div class="section-title" style="margin:0">Contractors</div><button class="btn btn-primary" onclick="openCjModal()">+ Send a job</button></div>'+cjOpenCard()+'<div class="section-title">Weekly reports</div>';
-  h+='<div class="toolbar no-print" style="justify-content:flex-start"><button class="btn btn-outline" onclick="coSetWeek(\''+addDays(w,-7)+'\')">◀</button><b>Week of '+esc(fmtShort(w))+'</b><button class="btn btn-outline" onclick="coSetWeek(\''+addDays(w,7)+'\')">▶</button>'+(w!==thisW?'<button class="btn btn-outline" onclick="coSetWeek(\'\')">This week</button>':'')+'<span class="muted">Due Friday morning, '+esc(fmtShort(addDays(w,4)))+'</span></div>';
+  let h='<div class="toolbar" style="margin-bottom:8px"><div class="section-title" style="margin:0">Contractors</div><button class="btn btn-primary" onclick="openCjModal()">+ Send a job</button></div>'+cjOpenCard()+cPhaseCard()+'<div class="section-title">Pay for the week</div>';
+  h+='<div class="toolbar no-print" style="justify-content:flex-start"><button class="btn btn-outline" onclick="coSetWeek(\''+addDays(w,-7)+'\')">◀</button><b>Week of '+esc(fmtShort(w))+'</b><button class="btn btn-outline" onclick="coSetWeek(\''+addDays(w,7)+'\')">▶</button>'+(w!==thisW?'<button class="btn btn-outline" onclick="coSetWeek(\'\')">This week</button>':'')+'<span class="muted">Pay Friday, '+esc(fmtShort(addDays(w,4)))+'</span></div>';
   const reps=(S.creports||[]).filter(r=>r.week===w);
   const people=contractorsList().slice();
   reps.forEach(r=>{if(!people.some(u=>u.id===r.contractorId))people.push({id:r.contractorId,name:r.contractorName});});
   h+='<div class="list-card">'+people.map(u=>{
     const r=reps.find(x=>x.contractorId===u.id);
-    const st=!r?'<span class="chip chip-red">Not turned in</span>':r.status==='ready'?'<span class="chip chip-green">✓ Check ready '+esc(fmtShort(r.readyDate))+'</span>':(r.homes.length||r.files.length?'<span class="chip chip-amber">Turned in · '+(r.homes.length?'filled out':'picture')+'</span>':'<span class="chip chip-grey">Started, nothing on it yet</span>');
+    const st=!r?'<span class="chip chip-grey">Nothing done yet</span>':r.status==='ready'?'<span class="chip chip-green">✓ Check ready '+esc(fmtShort(r.readyDate))+'</span>':(r.homes.length||r.files.length?'<span class="chip chip-amber">'+(r.homes.length?r.homes.length+' done':'picture')+'</span>':'<span class="chip chip-grey">Started, nothing on it yet</span>');
     return '<div class="st-row"><div class="q-main"><div class="q-title">'+esc(u.name)+'</div><div class="q-sub">'+(r?'Turned in '+esc(fmtShort(r.submittedDate))+(r.total?' · '+money(r.total):''):'')+'</div></div>'+st+
       (r?'<button class="btn '+(CO.open===r.id?'btn-primary':'btn-outline')+' btn-sm" onclick="coOpen(\''+r.id+'\')">'+(CO.open===r.id?'Close':'Open')+'</button>':'<button class="btn btn-outline btn-sm" onclick="coStart(\''+u.id+'\')">Enter it for him</button>')+'</div>';
   }).join('')+(people.length?'':'<div class="muted" style="padding:10px 0">No contractors yet. Add them in Team & To Dos.</div>')+'</div>';
@@ -2727,7 +2739,7 @@ function openCjModal(id){
   const houses=listSort(S.jobs.filter(j=>j.status!=='complete'||(c&&j.id===c.jobId)));
   openModal({title:c?'Change job':'Send a job',body:
     '<div class="form-group"><label class="form-label">Contractor</label><select class="form-select" id="cj-who">'+people.map(u=>'<option value="'+u.id+'"'+(c&&c.contractorId===u.id?' selected':'')+'>'+esc(u.name)+'</option>').join('')+'</select></div>'+
-    '<div class="form-group"><label class="form-label">House</label><select class="form-select" id="cj-house" onchange="cjHouseHint()"><option value="">Not in the tracker (type the address)</option>'+houses.map(j=>'<option value="'+j.id+'"'+(c&&c.jobId===j.id?' selected':'')+'>'+esc(j.address)+'</option>').join('')+'</select></div>'+
+    '<div class="form-group"><label class="form-label">House</label><input class="form-input" id="cj-find" placeholder="Search: type part of the address or builder" oninput="cjFilterHouses(this.value)" style="margin-bottom:6px"><select class="form-select" id="cj-house" onchange="cjHouseHint()">'+cjHouseOptions(houses,c?c.jobId:'')+'</select></div>'+
     '<div class="form-group" id="cj-addr-row"><label class="form-label">Address</label><input class="form-input" id="cj-addr" value="'+esc(c&&!c.jobId?c.address:'')+'" placeholder="Street address, city"></div>'+
     '<div id="cj-plans"></div>'+
     '<div class="form-group"><label class="form-label">Day</label><input class="form-input" id="cj-date" type="date" value="'+esc(c?c.date:todayStr())+'"></div>'+
@@ -2743,6 +2755,22 @@ function openCjModal(id){
       closeModal();
       mutate('cjSave',{cjob}).then(ok=>{if(ok){toast(c?'Saved':'Job sent to '+((S.cjobs.find(x=>x.id===cjob.id)||{}).contractorName||'him'));if(files.length)queueCj('job',cjob.id,files);}});
     }}])});
+  cjHouseHint();
+}
+// The house list, grouped by builder and neighborhood so it is easy to find, with a search box above it.
+function cjHouseOptions(houses,sel,q){
+  q=String(q||'').toUpperCase().trim();
+  const list=q?houses.filter(j=>(j.address+' '+(j.builder||'')+' '+(j.subdivision||'')).toUpperCase().includes(q)):houses;
+  let h='<option value="">'+(q&&!list.length?'No match. Pick this to type the address':'Not in the tracker (type the address)')+'</option>';
+  grouped(list).forEach(g=>{h+='<optgroup label="'+esc(g.label)+'">'+g.jobs.map(j=>'<option value="'+j.id+'"'+(sel===j.id?' selected':'')+'>'+esc(j.address)+'</option>').join('')+'</optgroup>';});
+  return h;
+}
+function cjFilterHouses(q){
+  const sel=$('cj-house');if(!sel)return;
+  const cur=sel.value;
+  const houses=listSort(S.jobs.filter(j=>j.status!=='complete'||j.id===cur));
+  sel.innerHTML=cjHouseOptions(houses,cur,q);
+  if(q&&!cur){const first=sel.querySelector('optgroup option');if(first){sel.value=first.value;}}
   cjHouseHint();
 }
 function cjHouseHint(){
