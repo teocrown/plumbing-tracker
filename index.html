@@ -2137,7 +2137,7 @@ function cjOpenCard(){
     (c.jobId?'<span class="house-link" onclick="openDetail(\''+c.jobId+'\')">'+esc(c.address)+'</span>':esc(c.address))+
     ' <span class="chip '+(c.date<t?'chip-amber':'chip-grey')+'">'+esc(fmtDay(c.date))+'</span>'+
     (c.phase?' <span class="chip chip-blue">'+esc(C_PHASES[c.phase]||'')+'</span>':'')+
-    '<span style="margin-left:auto;display:inline-flex;gap:4px"><button class="icon-btn" title="Change" onclick="openCjModal(\''+c.id+'\')">✎</button><button class="icon-btn" title="Delete this job" onclick="delCj(\''+c.id+'\')">🗑</button></span></div>').join('')+'</div>';
+    '<span style="margin-left:auto;display:inline-flex;gap:4px"><button class="btn btn-outline btn-sm" onclick="coFromJob(\''+c.id+'\')">🧾 Report for him</button><button class="icon-btn" title="Change" onclick="openCjModal(\''+c.id+'\')">✎</button><button class="icon-btn" title="Delete this job" onclick="delCj(\''+c.id+'\')">🗑</button></span></div>').join('')+'</div>';
 }
 function weekStart(iso){const p=iso.split('-');const d=new Date(+p[0],+p[1]-1,+p[2]);const dow=(d.getDay()+6)%7;return addDays(iso,-dow);}
 function setRange(k){
@@ -2546,7 +2546,7 @@ function renderContractors(){
   reps.forEach(r=>{if(!people.some(u=>u.id===r.contractorId))people.push({id:r.contractorId,name:r.contractorName});});
   h+='<div class="list-card">'+people.map(u=>{
     const r=reps.find(x=>x.contractorId===u.id);
-    const st=!r?'<span class="chip chip-red">Not turned in</span>':r.status==='ready'?'<span class="chip chip-green">✓ Check ready '+esc(fmtShort(r.readyDate))+'</span>':'<span class="chip chip-amber">Turned in · '+(r.homes.length?'filled out':'picture')+'</span>';
+    const st=!r?'<span class="chip chip-red">Not turned in</span>':r.status==='ready'?'<span class="chip chip-green">✓ Check ready '+esc(fmtShort(r.readyDate))+'</span>':(r.homes.length||r.files.length?'<span class="chip chip-amber">Turned in · '+(r.homes.length?'filled out':'picture')+'</span>':'<span class="chip chip-grey">Started, nothing on it yet</span>');
     return '<div class="st-row"><div class="q-main"><div class="q-title">'+esc(u.name)+'</div><div class="q-sub">'+(r?'Turned in '+esc(fmtShort(r.submittedDate))+(r.total?' · '+money(r.total):''):'')+'</div></div>'+st+
       (r?'<button class="btn '+(CO.open===r.id?'btn-primary':'btn-outline')+' btn-sm" onclick="coOpen(\''+r.id+'\')">'+(CO.open===r.id?'Close':'Open')+'</button>':'<button class="btn btn-outline btn-sm" onclick="coStart(\''+u.id+'\')">Enter it for him</button>')+'</div>';
   }).join('')+(people.length?'':'<div class="muted" style="padding:10px 0">No contractors yet. Add them in Team & To Dos.</div>')+'</div>';
@@ -2560,7 +2560,7 @@ function renderContractors(){
     (c.notes?'<div class="q-sub">Your note: '+esc(c.notes)+'</div>':'')+
     c.replies.map(n=>'<div class="svc-note"><b>'+esc(n.byName)+'</b> · '+esc(fmtShort(n.date))+': '+esc(n.text)+'</div>').join('')+
     (c.files.length?'<div class="svc-files">'+c.files.map(f=>fileBtn(f,'job',c.id)).join('')+'</div>':'')+cjUploadRows('job',c.id)+
-    '</div><div class="q-btns"><button class="icon-btn" title="Change" onclick="openCjModal(\''+c.id+'\')">✎</button><button class="icon-btn" title="Delete this job" aria-label="Delete this job" onclick="delCj(\''+c.id+'\')">🗑</button></div></div>').join('')||'<div class="muted" style="padding:10px 0">No jobs sent for this week.</div>')+'</div>';
+    '</div><div class="q-btns"><button class="btn btn-outline btn-sm" onclick="coFromJob(\''+c.id+'\')">🧾 Report for him</button><button class="icon-btn" title="Change" onclick="openCjModal(\''+c.id+'\')">✎</button><button class="icon-btn" title="Delete this job" aria-label="Delete this job" onclick="delCj(\''+c.id+'\')">🗑</button></div></div>').join('')||'<div class="muted" style="padding:10px 0">No jobs sent for this week.</div>')+'</div>';
   const keep={};document.querySelectorAll('#contractors-body input,#contractors-body textarea').forEach(el=>{if(el.id)keep[el.id]=el.value;});
   $('contractors-body').innerHTML=h;
   Object.keys(keep).forEach(id=>{const el=$(id);if(el&&document.activeElement!==el)el.value=keep[id];});
@@ -2579,11 +2579,29 @@ function coOpen(id){
     x.extras.forEach(e=>{if(!e.rate&&rates.x&&rates.x[String(e.desc||'').toLowerCase()])e.rate=rates.x[String(e.desc||'').toLowerCase()];});
     return x;
   });
+  // Jobs sent to him that week that are not on the report yet are added, with the phase filled in,
+  // so you can type the fixtures, gas openings and extras for him.
+  const end=addDays(r.week,6);
+  (S.cjobs||[]).filter(c=>c.contractorId===r.contractorId&&c.date>=r.week&&c.date<=end).sort((a,b)=>a.date<b.date?-1:1).forEach(c=>{
+    if(homes.some(x=>(c.jobId&&x.jobId===c.jobId)||String(x.address||'').toUpperCase()===String(c.address||'').toUpperCase()))return;
+    const pr=rates[c.phase]||{};
+    homes.push({id:genId('h_'),jobId:c.jobId,address:c.address,phase:c.phase||'',fix:'',fixDesc:'',gas:'',fixRate:pr.fix||'',gasRate:pr.gas||'',extras:[],fromJob:true});
+  });
   CO.edit={id,homes,ownerNote:r.ownerNote||'',notes:r.notes||''};
   render();
 }
-function coStart(uid){
-  const w=coWeek(),id=genId('cr_');
+// From a job sent: open (or start) his report for that week with that house on it.
+function coFromJob(cjId){
+  const c=S.cjobs.find(x=>x.id===cjId);if(!c)return;
+  const w=weekStart(c.date);
+  CO.week=w;CO.open='';CO.edit=null;
+  const r=S.creports.find(x=>x.contractorId===c.contractorId&&x.week===w);
+  tab='contractors';
+  if(r){coOpen(r.id);}else coStart(c.contractorId,w);
+  setTimeout(()=>{const el=document.querySelector('.rep-home');if(el)el.scrollIntoView({block:'center'});},300);
+}
+function coStart(uid,week){
+  const w=week||coWeek(),id=genId('cr_');
   mutate('crepSave',{report:{id,contractorId:uid,week:w,homes:[],notes:''}}).then(ok=>{if(ok){const r=S.creports.find(x=>x.contractorId===uid&&x.week===w);if(r){CO.open='';coOpen(r.id);}}});
 }
 function coLine(h,label,cntKey,rateKey,extra){
