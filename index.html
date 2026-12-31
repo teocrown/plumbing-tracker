@@ -2527,7 +2527,7 @@ function renderContractors(){
     (c.notes?'<div class="q-sub">Your note: '+esc(c.notes)+'</div>':'')+
     c.replies.map(n=>'<div class="svc-note"><b>'+esc(n.byName)+'</b> · '+esc(fmtShort(n.date))+': '+esc(n.text)+'</div>').join('')+
     (c.files.length?'<div class="svc-files">'+c.files.map(f=>fileBtn(f,'job',c.id)).join('')+'</div>':'')+cjUploadRows('job',c.id)+
-    '</div><div class="q-btns"><button class="icon-btn" title="Change" onclick="openCjModal(\''+c.id+'\')">✎</button></div></div>').join('')||'<div class="muted" style="padding:10px 0">No jobs sent for this week.</div>')+'</div>';
+    '</div><div class="q-btns"><button class="icon-btn" title="Change" onclick="openCjModal(\''+c.id+'\')">✎</button><button class="icon-btn" title="Delete this job" aria-label="Delete this job" onclick="delCj(\''+c.id+'\')">🗑</button></div></div>').join('')||'<div class="muted" style="padding:10px 0">No jobs sent for this week.</div>')+'</div>';
   const keep={};document.querySelectorAll('#contractors-body input,#contractors-body textarea').forEach(el=>{if(el.id)keep[el.id]=el.value;});
   $('contractors-body').innerHTML=h;
   Object.keys(keep).forEach(id=>{const el=$(id);if(el&&document.activeElement!==el)el.value=keep[id];});
@@ -2656,6 +2656,11 @@ function cjHouseHint(){
   $('cj-addr-row').style.display=job?'none':'';
   const cur=job?(job.plans||[]).filter(p=>p.current):[];
   $('cj-plans').innerHTML=job?'<div class="plan-note" style="margin-bottom:11px">'+(cur.length?'He will see these plans from the house: '+esc(cur.map(p=>planLabel(p)).join(', '))+'.':'This house has no plans uploaded yet. You can add files below, or upload plans on the house page.')+'</div>':'';
+}
+function delCj(id){
+  const c=S.cjobs.find(x=>x.id===id);if(!c)return;
+  if(!confirm('Delete the job at '+c.address+' for '+c.contractorName+' on '+fmtDay(c.date)+'? He will not see it anymore.'))return;
+  mutate('cjDel',{id},()=>{S.cjobs=S.cjobs.filter(x=>x.id!==id);});toast('Job deleted');
 }
 function delCjFile(cjId,fileId){
   if(!confirm('Remove this file? It moves to the Google Drive trash.'))return;
