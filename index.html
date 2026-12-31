@@ -2258,7 +2258,7 @@ const ES={
   'From your jobs this week':'De tus trabajos de esta semana','Phase':'Fase','Ground and sewer':'Ground y drenaje','Top out':'Top out','Trim':'Trim',
   'How many':'Cuántos','Plumbing fixtures':'Muebles de baño (fixtures)','Which ones (optional)':'Cuáles (opcional)','Gas openings':'Salidas de gas',
   'Extras':'Extras','What was it':'Qué fue','Add extra':'Agregar extra','Add another address':'Agregar otra dirección','Job address':'Dirección del trabajo',
-  'Notes (optional)':'Notas (opcional)','Remove':'Quitar','Report turned in. Thank you!':'Reporte entregado. ¡Gracias!',
+  'Notes (optional)':'Notas (opcional)','Add to my weekly report':'Agregar a mi reporte semanal','See my report':'Ver mi reporte','Remove':'Quitar','Report turned in. Thank you!':'Reporte entregado. ¡Gracias!',
   'Pictures':'Fotos','Uploading...':'Subiendo...','Upload failed':'No se subió','Try again':'Intentar otra vez',
   'Pick the phase for each address.':'Escoge la fase de cada dirección.','Add at least one address.':'Agrega por lo menos una dirección.',
   'This week is done and the check is ready.':'Esta semana ya está cerrada y el cheque está listo.',
@@ -2366,6 +2366,8 @@ function cjCard(c,full){
   let h='<div class="cj-card"><div class="cj-day">'+esc(cjDayLabel(c.date))+'</div><div class="cj-addr">'+esc(c.address)+'</div>'+(c.city?'<div class="muted">'+esc([cityFull(c.city),c.zip].filter(Boolean).join(' '))+'</div>':'');
   h+='<div class="cj-btns"><a class="btn btn-primary" href="'+esc(mapsUrl(c))+'" target="_blank" rel="noopener">📍 '+T('Directions')+'</a>'+c.plans.map(p=>planBtnFor(c,p)).join('')+office.map(f=>fileBtn(f,'job',c.id)).join('')+'</div>';
   if(c.notes)h+='<div class="cj-note"><b>'+T('Note from the office')+':</b> '+esc(c.notes)+'</div>';
+  const rep=crReport(weekStart(c.date));
+  h+='<div class="cj-btns"><button class="btn btn-outline" style="flex:1" onclick="crFromJob(\''+c.id+'\')">🧾 '+T(rep&&rep.status==='ready'?'See my report':'Add to my weekly report')+'</button></div>';
   if(!full)return h+'</div>';
   h+='<div class="svc-sub">'+T('Your notes and pictures')+'</div>';
   h+=c.replies.map(n=>'<div class="svc-note"><b>'+esc(n.by===S.me.id?S.me.name:T('Office')+' ('+n.byName+')')+'</b> · '+esc(fmtShortL(n.date))+': '+esc(n.text)+(n.by===S.me.id?' <a href="#" style="color:var(--ink-faint)" onclick="delCjNote(\''+c.id+'\',\''+n.id+'\');return false">'+T('remove')+'</a>':'')+'</div>').join('');
@@ -2398,7 +2400,7 @@ function crDraft(week){
   const end=addDays(week,6);
   (S.cjobs||[]).filter(c=>c.date>=week&&c.date<=end).sort((a,b)=>a.date<b.date?-1:1).forEach(c=>{
     if(homes.some(h=>(c.jobId&&h.jobId===c.jobId)||h.address.toUpperCase()===c.address.toUpperCase()))return;
-    homes.push({id:genId('h_'),jobId:c.jobId,address:c.address,fromJob:true,phase:'',fix:'',fixDesc:'',gas:'',extras:[]});
+    homes.push({id:genId('h_'),jobId:c.jobId,address:c.address,fromJob:true,phase:c.phase||'',fix:'',fixDesc:'',gas:'',extras:[]});
   });
   if(!homes.length)homes.push({id:genId('h_'),jobId:'',address:'',phase:'',fix:'',fixDesc:'',gas:'',extras:[]});
   homes.forEach(h=>{if(!h.extras.length)h.extras.push({id:genId('x_'),n:'',desc:''});});
@@ -2450,7 +2452,6 @@ function renderCReport(){
     c+='<div class="form-label" style="margin-top:10px">'+T('Phase')+'</div><div class="ph-pick">'+Object.keys(C_PHASES).map(k=>'<label class="'+(x.phase===k?'on':'')+'" onclick="crPhase(\''+x.id+'\',\''+k+'\')">'+T(C_PHASES[k])+'</label>').join('')+'</div>';
     c+='<div class="form-label" style="margin-top:10px">'+T('How many')+'</div>';
     c+='<div class="num-row"><label for="crf-'+x.id+'">'+T('Plumbing fixtures')+'</label><input id="crf-'+x.id+'" type="number" inputmode="numeric" min="0" data-h="'+x.id+'" data-f="fix" oninput="crSet(this)" value="'+esc(x.fix)+'"></div>';
-    c+='<input class="form-input" id="crd-'+x.id+'" style="margin-bottom:4px" data-h="'+x.id+'" data-f="fixDesc" oninput="crSet(this)" value="'+esc(x.fixDesc||'')+'" placeholder="'+T('Which ones (optional)')+'">';
     c+='<div class="num-row"><label for="crg-'+x.id+'">'+T('Gas openings')+'</label><input id="crg-'+x.id+'" type="number" inputmode="numeric" min="0" data-h="'+x.id+'" data-f="gas" oninput="crSet(this)" value="'+esc(x.gas)+'"></div>';
     c+='<div class="form-label" style="margin-top:10px">'+T('Extras')+'</div>'+x.extras.map(e=>'<div class="x-row"><input class="xn" id="crxn-'+e.id+'" type="number" inputmode="numeric" min="0" placeholder="#" data-h="'+x.id+'" data-x="'+e.id+'" data-f="n" oninput="crSet(this)" value="'+esc(e.n)+'"><input class="xd" id="crxd-'+e.id+'" placeholder="'+T('What was it')+'" data-h="'+x.id+'" data-x="'+e.id+'" data-f="desc" oninput="crSet(this)" value="'+esc(e.desc)+'"></div>').join('')+
       '<button class="btn btn-outline btn-sm" onclick="crAddExtra(\''+x.id+'\')">+ '+T('Add extra')+'</button>';
@@ -2460,6 +2461,22 @@ function renderCReport(){
   h+='<div class="form-group"><label class="form-label">'+T('Notes (optional)')+'</label><textarea class="form-textarea" id="cr-notes" rows="2" data-f="notes" oninput="crSet(this)">'+esc(d.notes||'')+'</textarea></div>';
   h+='<button class="btn btn-primary" style="width:100%;padding:14px;font-size:16px" onclick="crSubmit()">'+T('Turn in report')+'</button>';
   $('creport-body').innerHTML=h;
+}
+// From a job card: open his report for that week with this house and phase already filled in.
+function crFromJob(id){
+  const c=S.cjobs.find(x=>x.id===id);if(!c)return;
+  const week=weekStart(c.date);
+  CR.week=week;CR.mode='fill';
+  const r=crReport(week);
+  if(!(r&&r.status==='ready')){
+    const d=crDraft(week);
+    let h=d.homes.find(x=>(c.jobId&&x.jobId===c.jobId)||String(x.address).toUpperCase()===String(c.address).toUpperCase());
+    if(!h){d.homes=d.homes.filter(x=>x.address||x.fix||x.gas);h={id:genId('h_'),jobId:c.jobId,address:c.address,fromJob:true,phase:'',fix:'',fixDesc:'',gas:'',extras:[{id:genId('x_'),n:'',desc:''}]};d.homes.push(h);}
+    if(!h.phase&&c.phase)h.phase=c.phase;
+    CR.focus=h.id;
+  }
+  switchTab('creport');
+  setTimeout(()=>{const el=CR.focus&&document.getElementById('crf-'+CR.focus);if(el){el.scrollIntoView({block:'center'});}CR.focus='';},50);
 }
 function crSubmit(){
   const week=crWeek(),d=crDraft(week);
