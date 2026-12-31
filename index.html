@@ -2276,7 +2276,7 @@ const ES={
   'From your jobs this week':'De tus trabajos de esta semana','Phase':'Fase','Ground and sewer':'Ground y drenaje','Top out':'Top out','Trim':'Trim',
   'How many':'Cuántos','Plumbing fixtures':'Muebles de baño (fixtures)','Which ones (optional)':'Cuáles (opcional)','Gas openings':'Salidas de gas',
   'Extras':'Extras','What was it':'Qué fue','Add extra':'Agregar extra','Add another address':'Agregar otra dirección','Job address':'Dirección del trabajo',
-  'Notes (optional)':'Notas (opcional)','Add to my weekly report':'Agregar a mi reporte semanal','See my report':'Ver mi reporte','Remove':'Quitar','Report turned in. Thank you!':'Reporte entregado. ¡Gracias!',
+  'Notes (optional)':'Notas (opcional)','Report turned in':'Reporte entregado','The office has it. You can still change it until the check is ready.':'La oficina ya lo tiene. Lo puedes cambiar hasta que el cheque esté listo.','Change my report':'Cambiar mi reporte','Add to my weekly report':'Agregar a mi reporte semanal','See my report':'Ver mi reporte','Remove':'Quitar','Report turned in. Thank you!':'Reporte entregado. ¡Gracias!',
   'Pictures':'Fotos','Uploading...':'Subiendo...','Upload failed':'No se subió','Try again':'Intentar otra vez',
   'Pick the phase for each address.':'Escoge la fase de cada dirección.','Add at least one address.':'Agrega por lo menos una dirección.',
   'This week is done and the check is ready.':'Esta semana ya está cerrada y el cheque está listo.',
@@ -2407,7 +2407,7 @@ function delCjNote(id,noteId){
 }
 
 // ---------- Contractor: Weekly report (take a picture of the paper report, or fill it in)
-const CR={week:'',mode:'',drafts:{}};
+const CR={week:'',mode:'',drafts:{},editing:{}};
 function crWeek(){return CR.week||weekStart(todayStr());}
 function crReport(week){return (S.creports||[]).find(r=>r.week===week&&r.contractorId===S.me.id);}
 function crDraft(week){
@@ -2450,9 +2450,16 @@ function renderCReport(){
     h+='<div class="muted" style="margin-bottom:8px">'+T('This week is done and the check is ready.')+'</div>';
   }else if(r)h+='<div class="chip chip-green" style="margin-bottom:10px">✓ '+T('Turned in')+' '+esc(fmtShortL(r.submittedDate))+'</div><div class="muted" style="margin-bottom:10px">'+T('You can still change it until the check is ready.')+'</div>';
   else h+='<div class="chip chip-amber" style="margin-bottom:10px">'+T('Not turned in yet')+'</div>';
-  if(locked){
+  // Once it is turned in, he sees what he sent, with a button to change it until the check is ready.
+  if(r&&!locked&&!CR.editing[week]){
+    h=h.replace(/<div class="chip chip-green"[\s\S]*$/,'');
+    h+='<div class="paid-banner">✓ '+T('Report turned in')+' '+esc(fmtShortL(r.submittedDate))+'<small>'+T('The office has it. You can still change it until the check is ready.')+'</small></div>';
+  }
+  if(locked||(r&&!CR.editing[week])){
     h+=r.homes.map(x=>'<div class="rep-home"><b>'+esc(x.address||T('No address'))+'</b> · '+esc(T(C_PHASES[x.phase]||''))+'<div class="muted">'+T('Plumbing fixtures')+': '+esc(String(x.fix||0))+(x.fixDesc?' ('+esc(x.fixDesc)+')':'')+' · '+T('Gas openings')+': '+esc(String(x.gas||0))+(x.extras.length?' · '+T('Extras')+': '+esc(x.extras.map(e=>e.n+' '+e.desc).join(', ')):'')+'</div></div>').join('');
     if(r.files.length)h+='<div class="svc-files">'+r.files.map(f=>fileBtn(f,'report',r.id)).join('')+'</div>';
+    if(r.notes)h+='<div class="cj-note"><b>'+T('Notes (optional)')+':</b> '+esc(r.notes)+'</div>';
+    if(!locked)h+='<button class="btn btn-outline" style="width:100%;margin-top:6px;padding:13px" onclick="CR.editing[\''+week+'\']=1;render()">✎ '+T('Change my report')+'</button>';
     $('creport-body').innerHTML=h;return;
   }
   h+='<div class="mode-pick"><button class="'+(mode==='photo'?'on':'')+'" onclick="crSetMode(\'photo\')">📷 '+T('Take a picture')+'</button><button class="'+(mode==='fill'?'on':'')+'" onclick="crSetMode(\'fill\')">✍️ '+T('Fill it out')+'</button></div>';
@@ -2492,6 +2499,8 @@ function crFromJob(id){
     if(!h){d.homes=d.homes.filter(x=>x.address||x.fix||x.gas);h={id:genId('h_'),jobId:c.jobId,address:c.address,fromJob:true,phase:'',fix:'',fixDesc:'',gas:'',extras:[{id:genId('x_'),n:'',desc:''}]};d.homes.push(h);}
     if(!h.phase&&c.phase)h.phase=c.phase;
     CR.focus=h.id;
+    const has=r&&r.homes.some(x=>(c.jobId&&x.jobId===c.jobId)||String(x.address).toUpperCase()===String(c.address).toUpperCase());
+    if(r&&!has)CR.editing[week]=1;
   }
   switchTab('creport');
   setTimeout(()=>{const el=CR.focus&&document.getElementById('crf-'+CR.focus);if(el){el.scrollIntoView({block:'center'});}CR.focus='';},50);
@@ -2504,7 +2513,13 @@ function crSubmit(){
   if(!homes.length){toast(T('Add at least one address.'),true);return;}
   if(homes.some(x=>!x.phase)){toast(T('Pick the phase for each address.'),true);return;}
   const r=crReport(week);
-  mutate('crepSave',{report:{id:r?r.id:genId('cr_'),week,homes,notes:(d.notes||'').trim()}}).then(ok=>{if(ok){delete CR.drafts[week];toast(T('Report turned in. Thank you!'));render();}});
+  CR.editing[week]=0;delete CR.drafts[week];
+  const rid=r?r.id:genId('cr_');
+  mutate('crepSave',{report:{id:rid,week,homes,notes:(d.notes||'').trim()}},()=>{
+    const cur=crReport(week);const sub={homes,notes:(d.notes||'').trim(),submittedDate:todayStr()};
+    if(cur)Object.assign(cur,sub);else S.creports.push(Object.assign({id:rid,contractorId:S.me.id,contractorName:S.me.name,week,status:'submitted',files:[],readyDate:'',ownerNote:''},sub));
+  });
+  toast(T('Report turned in. Thank you!'));window.scrollTo(0,0);
 }
 // A picture of the paper report: the report is turned in first, then the pictures go up with it.
 function crPickPhoto(){
