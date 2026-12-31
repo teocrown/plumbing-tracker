@@ -2121,6 +2121,24 @@ function timeOffReportRows(){
 
 // ---------- Reports (owners)
 const R={from:'',to:'',who:'',job:'',view:'who',data:null,loading:false,error:''};
+// Jobs sent to contractors that are not on a turned in weekly report yet. Once he turns in his report
+// with that house (that week or later), the job comes off this list.
+function cjReported(c){
+  const w=weekStart(c.date);
+  return (S.creports||[]).some(r=>r.contractorId===c.contractorId&&r.week>=w&&r.homes.some(h=>(c.jobId&&h.jobId===c.jobId)||String(h.address||'').toUpperCase()===String(c.address||'').toUpperCase()));
+}
+function cjOpenCard(){
+  if(!isOwner())return '';
+  const open=(S.cjobs||[]).filter(c=>!cjReported(c)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.contractorName<b.contractorName?-1:1));
+  if(!open.length)return '';
+  const t=todayStr();
+  return '<div class="list-card today-card"><div class="list-head">🧾 Jobs sent · waiting on report<span>'+open.length+'</span></div>'+open.map(c=>
+    '<div class="tline" style="padding:6px 0;border-bottom:1px solid var(--border)"><b style="color:var(--ink)">'+esc(c.contractorName)+'</b> '+
+    (c.jobId?'<span class="house-link" onclick="openDetail(\''+c.jobId+'\')">'+esc(c.address)+'</span>':esc(c.address))+
+    ' <span class="chip '+(c.date<t?'chip-amber':'chip-grey')+'">'+esc(fmtDay(c.date))+'</span>'+
+    (c.phase?' <span class="chip chip-blue">'+esc(C_PHASES[c.phase]||'')+'</span>':'')+
+    '<span style="margin-left:auto;display:inline-flex;gap:4px"><button class="icon-btn" title="Change" onclick="openCjModal(\''+c.id+'\')">✎</button><button class="icon-btn" title="Delete this job" onclick="delCj(\''+c.id+'\')">🗑</button></span></div>').join('')+'</div>';
+}
 function weekStart(iso){const p=iso.split('-');const d=new Date(+p[0],+p[1]-1,+p[2]);const dow=(d.getDay()+6)%7;return addDays(iso,-dow);}
 function setRange(k){
   const t=todayStr();const f=$('rep-from'),e=$('rep-to');if(f)f.value='';if(e)e.value='';
@@ -2240,7 +2258,7 @@ function renderInspTop(){
       ts.map(t=>{const job=t.jobId?getJob(t.jobId):null;return '<div class="tline'+(t.done?' done':'')+'">'+(t.done?'✓':'•')+' '+esc(t.text)+(job?' <span class="house-link" onclick="openDetail(\''+job.id+'\')">'+esc(job.address)+'</span>':'')+(t.date<today&&!t.done?' <span class="chip chip-red">from '+esc(fmtShort(t.date))+'</span>':'')+(!t.done&&t.cant?' <span class="chip chip-amber">⚠ '+esc(t.cant.byName)+': '+esc(t.cant.text)+'</span>':'')+'</div>';}).join('')+
       its.map(x=>{const done=itemFinished(x.it);return '<div class="tline'+(done?' done':'')+'">'+(done?'✓':'•')+' '+esc(x.it.text)+' <span class="house-link" onclick="openDetail(\''+x.j.id+'\')">'+esc(x.j.address)+'</span></div>';}).join('')+'</div>';
   });
-  el.innerHTML='<div class="list-card today-card"><div class="list-head">📝 Today · everyone\'s to dos<button class="btn btn-outline btn-sm" onclick="switchTab(\'team\')">Open to do lists</button></div>'+(h||'<div class="muted" style="padding:8px 0 10px">No to dos for today yet.</div>')+'</div>';
+  el.innerHTML='<div class="list-card today-card"><div class="list-head">📝 Today · everyone\'s to dos<button class="btn btn-outline btn-sm" onclick="switchTab(\'team\')">Open to do lists</button></div>'+(h||'<div class="muted" style="padding:8px 0 10px">No to dos for today yet.</div>')+'</div>'+cjOpenCard();
 }
 
 // ---------- Language for the contractor screens (English or Spanish, picked on each phone)
@@ -2506,7 +2524,7 @@ function coSetWeek(w){CO.week=w;CO.open='';CO.edit=null;render();}
 function renderContractors(){
   if(!isOwner()){$('contractors-body').innerHTML='';return;}
   const w=coWeek(),thisW=weekStart(todayStr());
-  let h='<div class="toolbar" style="margin-bottom:8px"><div class="section-title" style="margin:0">Weekly reports</div><button class="btn btn-primary" onclick="openCjModal()">+ Send a job</button></div>';
+  let h='<div class="toolbar" style="margin-bottom:8px"><div class="section-title" style="margin:0">Contractors</div><button class="btn btn-primary" onclick="openCjModal()">+ Send a job</button></div>'+cjOpenCard()+'<div class="section-title">Weekly reports</div>';
   h+='<div class="toolbar no-print" style="justify-content:flex-start"><button class="btn btn-outline" onclick="coSetWeek(\''+addDays(w,-7)+'\')">◀</button><b>Week of '+esc(fmtShort(w))+'</b><button class="btn btn-outline" onclick="coSetWeek(\''+addDays(w,7)+'\')">▶</button>'+(w!==thisW?'<button class="btn btn-outline" onclick="coSetWeek(\'\')">This week</button>':'')+'<span class="muted">Due Friday morning, '+esc(fmtShort(addDays(w,4)))+'</span></div>';
   const reps=(S.creports||[]).filter(r=>r.week===w);
   const people=contractorsList().slice();
